@@ -485,6 +485,30 @@ function openLessonForm(date, lesson) {
     });
     return;
   }
+  if (editing) {
+    const book = lesson.book || subjectBook(lesson.subject);
+    openForm({
+      ctx: app,
+      title: 'تعديل بيانات الدرس',
+      subtitle: `${subjectName(lesson.subject)} · الدرس ${lesson.no} · ${store.formatDate(lesson.date || date)} · ${book}`,
+      fields: [
+        { name: 'topic', label: 'العنوان', type: 'textarea', rows: 3, placeholder: 'موضوع الدرس' },
+        { name: 'reciter', label: 'القارئ', type: 'text', datalist: knownReciters(), placeholder: 'اسم القارئ' },
+        { name: 'url', label: 'الرابط', type: 'url', placeholder: 'https://t.me/…' }
+      ],
+      values: { topic: lesson.topic || '', reciter: lesson.reciter || '', url: lesson.url || '' },
+      submitLabel: 'حفظ التعديلات',
+      onSubmit: (data) => {
+        const saved = store.updateLesson(lesson.id, {
+          topic: data.topic, reciter: data.reciter, url: data.url
+        });
+        if (!saved) { app.toast('تعذّر حفظ التعديلات', 'error'); return false; }
+        app.toast('تم تحديث الدرس', 'ok');
+        return true;
+      }
+    });
+    return;
+  }
   openForm({
     ctx: app,
     title: editing ? 'تعديل الدرس' : 'إضافة درس',
@@ -1086,9 +1110,6 @@ function buildDayPanel(days) {
   if (note) panel.append(el('p', { class: 'day-panel__note' }, note));
 
   const crud = el('div', { class: 'day-panel__crud' });
-  const addLesson = el('button', { class: 'btn btn-primary btn-sm', type: 'button' },
-    icon('i-plus'), 'إضافة درس');
-  addLesson.addEventListener('click', () => openLessonForm(day.date, null));
   const editDay = el('button', { class: 'btn btn-ghost btn-sm', type: 'button' },
     icon('i-edit'), 'تعديل اليوم');
   editDay.addEventListener('click', () => openDayForm(day));
@@ -1097,7 +1118,7 @@ function buildDayPanel(days) {
     type: 'button'
   }, icon('i-trash'), 'حذف اليوم');
   deleteDay.addEventListener('click', () => deleteDayRecord(day));
-  crud.append(...(day.projected ? [editDay] : [addLesson, editDay, deleteDay]));
+  crud.append(...(day.projected ? [editDay] : [editDay, deleteDay]));
   panel.append(crud);
 
   if (day.lessons.length) {
@@ -1138,12 +1159,6 @@ function buildDayPanel(days) {
   } else {
     const empty = el('div', { class: 'day-panel__empty' });
     empty.append(el('p', null, day.stop ? (day.reason || 'توقف الدروس في هذا اليوم') : 'لا توجد دروس في هذا اليوم'));
-    if (!day.projected) {
-      const emptyAdd = el('button', { class: 'btn btn-primary btn-sm', type: 'button' },
-        icon('i-plus'), 'إضافة درس');
-      emptyAdd.addEventListener('click', () => openLessonForm(day.date, null));
-      empty.append(emptyAdd);
-    }
     panel.append(empty);
   }
 

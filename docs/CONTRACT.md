@@ -271,7 +271,7 @@ Behavior:
 preloadCards(); renderCard(canvas, { subjectKey, lessonNo, dateISO, title, bookTitle, scale });
 cardFilenameFor({subjectKey,dateISO}); downloadCardOne(); downloadCardsZip();
 ```
-- Template family selector in the thumbs screen: «القوالب الخضراء» / «بطاقة البث».
+- Template family selector in the thumbs screen: «بطاقات المونتاج» / «بطاقات النشر».
 - Dynamic: lesson number (top-left), title split into the subject's gold bubbles, date and lesson in the
   bottom pills. Static: sheikh photo, background, book cover, subject pill, book title/author.
 - أصول الفقه uses the مصطلح plate with a generated right panel (safe panel replacement) and its own book.

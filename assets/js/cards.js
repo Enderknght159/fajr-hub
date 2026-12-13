@@ -1,5 +1,5 @@
-/* دروس الفجر — بطاقة البث (cards.js)
-   قوالب «بطاقة البث»: صورة الشيخ وغلاف الكتاب مدمجان في اللوحة، وتُرسم فوقهما
+/* دروس الفجر — بطاقات النشر (cards.js)
+   قوالب «بطاقات النشر»: صورة الشيخ وغلاف الكتاب مدمجان في اللوحة، وتُرسم فوقهما
    لوحة رقم الدرس والعنوان والتاريخ. لوحة الكتاب تُعاد عند مقاربة كتاب مختلف.
    لا مكتبات خارجية؛ كل النصوص عبر fillText. */
 
@@ -154,7 +154,7 @@ async function doPreload() {
   } catch { /* fonts are best-effort */ }
 
   const response = await fetch(new URL('layout.json', CARD_BASE).href, { cache: 'no-cache' });
-  if (!response.ok) throw new Error('تعذّر تحميل قوالب بطاقة البث');
+  if (!response.ok) throw new Error('تعذّر تحميل قوالب بطاقات النشر');
   const layout = await response.json();
   Object.assign(CARD_LAYOUT, layout);
 
@@ -398,7 +398,7 @@ export function renderCard(canvas, {
 
   const plateKey = subject.plate;
   const layout = CARD_LAYOUT[plateKey];
-  if (!layout) throw new Error('لم تُحمَّل قوالب بطاقة البث بعد');
+  if (!layout) throw new Error('لم تُحمَّل قوالب بطاقات النشر بعد');
 
   const shownBook = (bookTitle && String(bookTitle).trim()) || subject.book;
   const heading = (title && String(title).trim()) || shownBook || subject.name;

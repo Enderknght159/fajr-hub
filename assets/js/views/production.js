@@ -1082,17 +1082,15 @@ function resolveSlotIndex(day, lesson) {
 function buildLessons(iso) {
   const node = el('div', { class: 'pd-slots' });
   const summary = el('span', { class: 'pd-slots__summary' });
-  const addBtn = el('button', { class: 'btn btn-ghost btn-xs pd-addlesson', type: 'button' }, icon('i-plus'), el('span', null, 'إضافة درس'));
-  addBtn.addEventListener('click', () => openLessonForm(iso, null));
 
   const head = el('div', { class: 'pd-slots__head' },
     el('span', { class: 'pd-slots__title' }, 'دروس اليوم'),
-    el('div', { class: 'pd-slots__tools' }, summary, addBtn)
+    el('div', { class: 'pd-slots__tools' }, summary)
   );
   node.append(head);
 
   const list = el('ul', { class: 'pd-slots__list' });
-  const emptyNode = el('p', { class: 'muted small pd-slots__empty' }, 'لا توجد دروس مسجّلة لهذا اليوم — أضف الدرس الأول من زر «إضافة درس».');
+  const emptyNode = el('p', { class: 'muted small pd-slots__empty' }, 'لا توجد دروس مسجّلة لهذا اليوم — تُولَّد الدروس حسب قواعد السلسلة.');
   node.append(list, emptyNode);
 
   const chipMap = new Map();

@@ -81,8 +81,8 @@ function openStopForm(stop) {
     title: editing ? 'تعديل فترة التوقف' : 'إضافة فترة توقف',
     subtitle: 'خلال الفترة تتوقف الدروس ولا يتقدم الترقيم، ثم يتابع من حيث توقف.',
     fields: [
-      { name: 'from', label: 'من تاريخ', type: 'date', required: true },
-      { name: 'to', label: 'إلى تاريخ', type: 'date' },
+      { name: 'from', label: 'من تاريخ', type: 'date', required: true, help: 'أول يوم توقف؛ تتوقف الدروس فيه وفي الأيام التالية حتى «إلى تاريخ».' },
+      { name: 'to', label: 'إلى تاريخ', type: 'date', help: 'آخر يوم توقف (شامل). اتركه فارغًا ليوم واحد.' },
       { name: 'reason', label: 'السبب', type: 'text', placeholder: 'مثال: سفر الشيخ حفظه الله' },
       {
         name: 'subject', label: 'النطاق', type: 'select',
@@ -145,7 +145,7 @@ function stopsCard() {
 function openEditorRuleForm(rule) {
   const editing = Boolean(rule && !rule.base);
   const map = (rule && rule.map) || {};
-  const fields = [{ name: 'from', label: 'ساري من تاريخ', type: 'date', required: true }];
+  const fields = [{ name: 'from', label: 'يبدأ التطبيق من تاريخ', type: 'date', required: true, help: 'يُعيَّن المونتير المحدد لكل يوم من هذا التاريخ فصاعدًا.' }];
   TEACHING.forEach((d) => {
     fields.push({
       name: `d${d}`, label: WEEKDAYS[d], type: 'select',
@@ -213,7 +213,7 @@ function openBookForm() {
     subtitle: 'يُطبَّق الكتاب على كل دروس المادة ابتداءً من التاريخ المحدد.',
     fields: [
       { name: 'subject', label: 'المادة', type: 'select', required: true, options: app.store.subjects.map((s) => ({ value: s.key, label: s.name })) },
-      { name: 'from', label: 'ساري من', type: 'date', required: true },
+      { name: 'from', label: 'يبدأ التطبيق من تاريخ', type: 'date', required: true, help: 'أول درس في هذا التاريخ أو بعده يأخذ الكتاب الجديد.' },
       { name: 'book', label: 'اسم الكتاب', type: 'text', required: true, datalist: app.store.subjects.map((s) => s.book).filter(Boolean) }
     ],
     values: { subject: app.store.subjects[0] ? app.store.subjects[0].key : '', from: app.store.todayISO(), book: '' },
@@ -233,7 +233,7 @@ function openResetForm() {
     subtitle: 'يبدأ الترقيم من الرقم المحدد في أول درس بعد التاريخ المحدد.',
     fields: [
       { name: 'subject', label: 'المادة', type: 'select', required: true, options: app.store.subjects.map((s) => ({ value: s.key, label: s.name })) },
-      { name: 'from', label: 'ساري من', type: 'date', required: true },
+      { name: 'from', label: 'يبدأ التطبيق من تاريخ', type: 'date', required: true, help: 'أول درس بعد هذا التاريخ يبدأ بالرقم المحدد، ثم يتقدم طبيعيًا.' },
       { name: 'no', label: 'يبدأ من الرقم', type: 'number', required: true, min: 1, max: 999 }
     ],
     values: { subject: app.store.subjects[0] ? app.store.subjects[0].key : '', from: app.store.todayISO(), no: 1 },

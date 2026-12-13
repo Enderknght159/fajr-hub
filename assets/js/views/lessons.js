@@ -402,15 +402,10 @@ export default {
     );
 
     refs.total = el('span', { class: 'badge badge--muted' }, `${fmt(store.lessons.length)} درسًا`);
-    const addLessonButton = el('button', { class: 'btn btn-primary btn-sm', type: 'button' });
-    addLessonButton.append(icon('i-plus'), 'إضافة درس');
-    addLessonButton.addEventListener('click', () => lessonForm({}));
 
     const head = el('div', { class: 'ls-head' },
       el('h1', { class: 'ls-title' }, 'الدروس'),
-      refs.total,
-      el('span', { class: 'spacer', 'aria-hidden': 'true' }),
-      addLessonButton
+      refs.total
     );
 
     refs.count = el('p', { class: 'ls-count', 'aria-live': 'polite' });
@@ -483,6 +478,33 @@ export default {
       const current = lesson || {};
       const books = facets.books.map((item) => item.name);
       const reciters = facets.reciters.map((item) => item.name);
+      if (editing) {
+        const subject = facets.subjects.get(lesson.subject);
+        const book = effectiveBook(lesson, facets.subjects);
+        openForm({
+          ctx,
+          title: 'تعديل بيانات الدرس',
+          subtitle: `${subject ? subject.name : lesson.subject} · الدرس ${fmt(lesson.no)} · ${store.formatDate(lesson.date)}${book ? ' · ' + book : ''}`,
+          fields: [
+            { name: 'topic', label: 'العنوان', type: 'textarea', rows: 3 },
+            { name: 'reciter', label: 'القارئ', type: 'text', datalist: reciters },
+            { name: 'url', label: 'الرابط', type: 'url' }
+          ],
+          values: { topic: lesson.topic || '', reciter: lesson.reciter || '', url: lesson.url || '' },
+          submitLabel: 'حفظ التعديلات',
+          onSubmit: (data) => {
+            const saved = store.updateLesson(lesson.id, {
+              topic: String(data.topic || '').trim(),
+              reciter: String(data.reciter || '').trim(),
+              url: String(data.url || '').trim()
+            });
+            if (!saved) { ctx.toast('تعذّر حفظ التعديلات', 'error'); return false; }
+            ctx.toast('تم تحديث الدرس', 'ok');
+            return true;
+          }
+        });
+        return;
+      }
       openForm({
         ctx,
         title: editing ? 'تعديل الدرس' : 'إضافة درس',

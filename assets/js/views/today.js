@@ -538,15 +538,11 @@ function buildHero() {
   const tools = el('div', { class: 'hero__tools' });
   const actions = el('div', { class: 'hero__actions' });
 
-  const addLesson = el('button', { class: 'btn btn-primary btn-sm', type: 'button' });
-  addLesson.append(icon('i-plus'), 'إضافة درس');
-  addLesson.addEventListener('click', () => openLessonForm(iso, null));
-
   const editDay = el('button', { class: 'btn btn-ghost btn-sm', type: 'button' });
   editDay.append(icon('i-edit'), 'تعديل اليوم');
   editDay.addEventListener('click', () => openDayForm(iso));
 
-  actions.append(addLesson, editDay);
+  actions.append(editDay);
   tools.append(actions);
 
   const nav = el('div', { class: 'hero__nav' });
@@ -745,12 +741,7 @@ function buildNoLesson() {
   const wrap = el('div', { class: 'empty' });
   wrap.append(icon('i-calendar'));
   wrap.append(el('h3', null, 'لا يوجد درس في هذا اليوم'));
-  wrap.append(el('p', null, note || 'أضف درسًا ليظهر هنا ضمن دروس هذا اليوم.'));
-
-  const add = el('button', { class: 'btn btn-primary btn-sm', type: 'button' });
-  add.append(icon('i-plus'), 'إضافة درس');
-  add.addEventListener('click', () => openLessonForm(iso, null));
-  wrap.append(el('div', { class: 'row' }, add));
+  wrap.append(el('p', null, note || 'تُضاف الدروس تلقائيًا حسب قواعد السلسلة.'));
   return wrap;
 }
 
@@ -774,6 +765,34 @@ function openLessonForm(date, lesson) {
           return false;
         }
         if (app && typeof app.toast === 'function') app.toast('تم حفظ عنوان الدرس القادم', 'ok');
+        return true;
+      }
+    });
+    return;
+  }
+
+  if (editing) {
+    const book = lesson.book || subjectName(lesson.subject);
+    openForm({
+      ctx: app,
+      title: 'تعديل بيانات الدرس',
+      subtitle: `${subjectName(lesson.subject)} · الدرس ${lesson.no} · ${store.formatDate(target)} · ${book}`,
+      fields: [
+        { name: 'topic', label: 'العنوان', type: 'textarea', rows: 3, placeholder: 'موضوع الدرس' },
+        { name: 'reciter', label: 'القارئ', type: 'text', placeholder: 'اسم القارئ' },
+        { name: 'url', label: 'الرابط', type: 'url', placeholder: 'https://t.me/…' }
+      ],
+      values: { topic: lesson.topic || '', reciter: lesson.reciter || '', url: lesson.url || '' },
+      submitLabel: 'حفظ التعديلات',
+      onSubmit: (data) => {
+        const saved = store.updateLesson(lesson.id, {
+          topic: data.topic, reciter: data.reciter, url: data.url
+        });
+        if (!saved) {
+          if (app && typeof app.toast === 'function') app.toast('تعذّر حفظ التعديلات', 'error');
+          return false;
+        }
+        if (app && typeof app.toast === 'function') app.toast('تم تحديث الدرس', 'ok');
         return true;
       }
     });

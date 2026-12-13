@@ -313,8 +313,8 @@ function createStudio(root, ctx) {
     reset.addEventListener('click', resetAll);
 
     const famSeg = el('div', { class: 'segmented thumbs-family', role: 'group', 'aria-label': 'نوع القالب' });
-    refs.btnGreen = el('button', { type: 'button', 'aria-pressed': family === 'green' ? 'true' : 'false' }, 'القوالب الخضراء');
-    refs.btnCard = el('button', { type: 'button', 'aria-pressed': family === 'card' ? 'true' : 'false' }, 'بطاقة البث');
+    refs.btnGreen = el('button', { type: 'button', 'aria-pressed': family === 'green' ? 'true' : 'false' }, 'بطاقات المونتاج');
+    refs.btnCard = el('button', { type: 'button', 'aria-pressed': family === 'card' ? 'true' : 'false' }, 'بطاقات النشر');
     refs.btnGreen.addEventListener('click', () => switchFamily('green'));
     refs.btnCard.addEventListener('click', () => switchFamily('card'));
     famSeg.append(refs.btnGreen, refs.btnCard);
@@ -345,7 +345,7 @@ function createStudio(root, ctx) {
       if (family === 'card') {
         const mod = await import('../cards.js');
         if (!mod || typeof mod.preloadCards !== 'function' || typeof mod.renderCard !== 'function') {
-          throw new Error('محرّك بطاقة البث غير متاح');
+          throw new Error('محرّك بطاقات النشر غير متاح');
         }
         await mod.preloadCards();
         C = mod;
