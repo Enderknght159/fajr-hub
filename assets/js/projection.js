@@ -293,6 +293,7 @@ export function dayView(data, rules, iso, overlay) {
   if (projected.lessons.length) {
     return {
       ...projected,
+      active: projected.lessons.length > 0,
       day_no: dayOverlay.day_no !== undefined ? dayOverlay.day_no : (base ? base.day_no : null),
       note: dayOverlay.note !== undefined ? dayOverlay.note : (base ? base.note || '' : ''),
       lessons: projected.lessons.map(decorate),

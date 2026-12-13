@@ -469,6 +469,22 @@ function saveLesson(date, lesson, data) {
 
 function openLessonForm(date, lesson) {
   const editing = Boolean(lesson);
+  if (lesson && lesson.projected) {
+    openForm({
+      ctx: app,
+      title: 'عنوان الدرس القادم',
+      subtitle: `${store.weekday(lesson.date || date)} · ${store.formatDate(lesson.date || date)} — ${subjectName(lesson.subject)} ${lesson.no}`,
+      fields: [{ name: 'topic', label: 'العنوان', type: 'textarea', rows: 3, placeholder: 'اكتب عنوان الدرس قبل وقوعه' }],
+      values: { topic: lesson.topic || '' },
+      onSubmit: (data) => {
+        const ok = store.setTitle(lesson.date || date, lesson.subject, data.topic);
+        if (!ok) { app.toast('تعذّر حفظ العنوان', 'error'); return false; }
+        app.toast('تم حفظ عنوان الدرس القادم', 'ok');
+        return true;
+      }
+    });
+    return;
+  }
   openForm({
     ctx: app,
     title: editing ? 'تعديل الدرس' : 'إضافة درس',
@@ -522,7 +538,7 @@ function openDayForm(day) {
       weekday: day.weekday,
       day_no: day.day_no,
       note: day.note || '',
-      has_lesson: store.production(day.date).has_lesson
+      has_lesson: day.production ? day.production.has_lesson : store.production(day.date).has_lesson
     }
     : { date: '', weekday: '', day_no: nextDayNo(), note: '', has_lesson: true };
 
@@ -684,6 +700,7 @@ function lessonMatches(lesson, tokens) {
 function currentDays(current) {
   const tokens = tokenize(current.q);
   return store.days
+    .map((day) => resolveDay(day.date, day))
     .filter((day) => day.date.slice(0, 7) === current.month)
     .filter((day) => {
       if (current.dow !== '') {
@@ -712,9 +729,19 @@ function monthTotals(monthDays) {
   return { lessons, active: monthDays.filter((day) => day.lessons.length).length };
 }
 
+function resolveDay(iso, day) {
+  if (day && Array.isArray(day.lessons) && day.lessons.length) return day;
+  if (iso > store.todayISO()) {
+    const view = store.dayView(iso);
+    if (view) return view;
+  }
+  return day;
+}
+
 function productionTone(day) {
   if (!day) return { tone: 'idle', label: 'لا بيانات' };
-  const production = store.production(day.date);
+  const production = day.production || store.production(day.date);
+  if (day.projected && production.has_lesson) return { tone: 'idle', label: 'قادم' };
   if (!production.has_lesson) return { tone: 'idle', label: 'لا يوجد درس' };
   if (!day.lessons.length) return { tone: 'idle', label: 'لا دروس' };
   if (production.published) return { tone: 'ok', label: 'تم النشر' };
@@ -739,7 +766,9 @@ function updateCounts(days) {
 /* ---------- header + toolbar ---------- */
 
 function buildHead() {
-  const monthDays = store.days.filter((day) => day.date.slice(0, 7) === state.month);
+  const monthDays = store.days
+    .filter((day) => day.date.slice(0, 7) === state.month)
+    .map((day) => resolveDay(day.date, day));
   const totals = monthTotals(monthDays);
 
   const head = el('header', { class: 'sched-head' });
@@ -862,7 +891,7 @@ function buildToolbar() {
 
 function buildCalendar(days) {
   const matched = new Set(days.map((day) => day.date));
-  const byDate = new Map(store.days.map((day) => [day.date, day]));
+  const byDate = new Map(store.days.map((day) => [day.date, resolveDay(day.date, day)]));
   const [year, monthIndex] = state.month.split('-').map(Number);
 
   const card = el('section', { class: 'card cal-card' });
@@ -1031,7 +1060,7 @@ function buildTableRow(day) {
 function buildDayPanel(days) {
   const panel = el('aside', { class: 'card day-panel' });
   const available = days.some((day) => day.date === state.date);
-  const day = available ? store.getDay(state.date) : null;
+  const day = available ? store.dayView(state.date) : null;
 
   if (!day) {
     panel.append(el('h2', null, available ? store.formatDate(state.date) : 'لا يوجد يوم محدد'));
@@ -1040,7 +1069,7 @@ function buildDayPanel(days) {
     return panel;
   }
 
-  const production = store.production(day.date);
+  const production = day.production || store.production(day.date);
   const status = productionTone(day);
   panel.append(el('p', { class: 'day-panel__weekday' }, store.weekday(day.date)));
   panel.append(el('h2', null, store.formatDate(day.date)));
@@ -1068,7 +1097,7 @@ function buildDayPanel(days) {
     type: 'button'
   }, icon('i-trash'), 'حذف اليوم');
   deleteDay.addEventListener('click', () => deleteDayRecord(day));
-  crud.append(addLesson, editDay, deleteDay);
+  crud.append(...(day.projected ? [editDay] : [addLesson, editDay, deleteDay]));
   panel.append(crud);
 
   if (day.lessons.length) {
@@ -1099,7 +1128,8 @@ function buildDayPanel(days) {
         title: 'حذف الدرس'
       }, icon('i-trash'));
       removeLesson.addEventListener('click', () => deleteLessonRow(lesson));
-      acts.append(editLesson, removeLesson);
+      acts.append(editLesson);
+      if (!lesson.projected) acts.append(removeLesson);
 
       row.append(body, acts);
       list.append(row);
@@ -1107,11 +1137,13 @@ function buildDayPanel(days) {
     panel.append(list);
   } else {
     const empty = el('div', { class: 'day-panel__empty' });
-    empty.append(el('p', null, 'لا توجد دروس في هذا اليوم'));
-    const emptyAdd = el('button', { class: 'btn btn-primary btn-sm', type: 'button' },
-      icon('i-plus'), 'إضافة درس');
-    emptyAdd.addEventListener('click', () => openLessonForm(day.date, null));
-    empty.append(emptyAdd);
+    empty.append(el('p', null, day.stop ? (day.reason || 'توقف الدروس في هذا اليوم') : 'لا توجد دروس في هذا اليوم'));
+    if (!day.projected) {
+      const emptyAdd = el('button', { class: 'btn btn-primary btn-sm', type: 'button' },
+        icon('i-plus'), 'إضافة درس');
+      emptyAdd.addEventListener('click', () => openLessonForm(day.date, null));
+      empty.append(emptyAdd);
+    }
     panel.append(empty);
   }
 
