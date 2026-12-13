@@ -1,0 +1,7130 @@
+[
+ {
+  "date": "2025-10-12",
+  "dayName": "الأحد",
+  "dayNo": 1,
+  "lessons": {
+   "tafsir": 1,
+   "hadith": 1,
+   "fikh": 1,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-10-13",
+  "dayName": "الاثنين",
+  "dayNo": 2,
+  "lessons": {
+   "tafsir": 2,
+   "hadith": 2,
+   "fikh": null,
+   "term": 1,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-10-14",
+  "dayName": "الثلاثاء",
+  "dayNo": 3,
+  "lessons": {
+   "tafsir": 3,
+   "hadith": 3,
+   "fikh": 2,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "كتاب تفسير آيات الأحكام",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-10-15",
+  "dayName": "الأربعاء",
+  "dayNo": 4,
+  "lessons": {
+   "tafsir": 4,
+   "hadith": 4,
+   "fikh": null,
+   "term": 2,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-10-16",
+  "dayName": "الخميس",
+  "dayNo": 5,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": 3,
+   "term": null,
+   "sufi": 1,
+   "nahw": 1
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "التعرف لمذهب أهل التصوف",
+   "nahw": "الإعراب عن قواعد الإعراب"
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-10-19",
+  "dayName": "الأحد",
+  "dayNo": 6,
+  "lessons": {
+   "tafsir": 5,
+   "hadith": 5,
+   "fikh": 4,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-10-20",
+  "dayName": "الإثنين",
+  "dayNo": 7,
+  "lessons": {
+   "tafsir": 6,
+   "hadith": 6,
+   "fikh": null,
+   "term": 3,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-10-21",
+  "dayName": "الثلاثاء",
+  "dayNo": 8,
+  "lessons": {
+   "tafsir": 7,
+   "hadith": 7,
+   "fikh": 5,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-10-22",
+  "dayName": "الأربعاء",
+  "dayNo": 9,
+  "lessons": {
+   "tafsir": 8,
+   "hadith": 8,
+   "fikh": null,
+   "term": 4,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-10-23",
+  "dayName": "الخميس",
+  "dayNo": 10,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": 6,
+   "term": null,
+   "sufi": 2,
+   "nahw": 2
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "التعرف لمذهب أهل التصوف",
+   "nahw": "الإعراب عن قواعد الإعراب"
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-10-26",
+  "dayName": "الأحد",
+  "dayNo": 11,
+  "lessons": {
+   "tafsir": 9,
+   "hadith": 9,
+   "fikh": 7,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-10-27",
+  "dayName": "الإثنين",
+  "dayNo": 12,
+  "lessons": {
+   "tafsir": 10,
+   "hadith": 10,
+   "fikh": null,
+   "term": 5,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-10-28",
+  "dayName": "الثلاثاء",
+  "dayNo": 13,
+  "lessons": {
+   "tafsir": 11,
+   "hadith": 11,
+   "fikh": 8,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-10-29",
+  "dayName": "الأربعاء",
+  "dayNo": 14,
+  "lessons": {
+   "tafsir": 12,
+   "hadith": 12,
+   "fikh": null,
+   "term": 6,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-10-30",
+  "dayName": "الخميس",
+  "dayNo": 15,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": 9,
+   "term": null,
+   "sufi": 3,
+   "nahw": 3
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "التعرف لمذهب أهل التصوف",
+   "nahw": "الإعراب عن قواعد الإعراب"
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-11-02",
+  "dayName": "الأحد",
+  "dayNo": 16,
+  "lessons": {
+   "tafsir": 13,
+   "hadith": 13,
+   "fikh": 10,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-11-03",
+  "dayName": "الإثنين",
+  "dayNo": 17,
+  "lessons": {
+   "tafsir": 14,
+   "hadith": 14,
+   "fikh": null,
+   "term": 7,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-11-04",
+  "dayName": "الثلاثاء",
+  "dayNo": 18,
+  "lessons": {
+   "tafsir": 15,
+   "hadith": 15,
+   "fikh": 11,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-11-05",
+  "dayName": "الأربعاء",
+  "dayNo": 19,
+  "lessons": {
+   "tafsir": 16,
+   "hadith": 16,
+   "fikh": null,
+   "term": 8,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-11-06",
+  "dayName": "الخميس",
+  "dayNo": 20,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": 12,
+   "term": null,
+   "sufi": 4,
+   "nahw": 4
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "التعرف لمذهب أهل التصوف",
+   "nahw": "الإعراب عن قواعد الإعراب"
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-11-09",
+  "dayName": "الأحد",
+  "dayNo": 21,
+  "lessons": {
+   "tafsir": 17,
+   "hadith": 17,
+   "fikh": 13,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-11-10",
+  "dayName": "الإثنين",
+  "dayNo": 22,
+  "lessons": {
+   "tafsir": 18,
+   "hadith": 18,
+   "fikh": null,
+   "term": 9,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-11-11",
+  "dayName": "الثلاثاء",
+  "dayNo": 23,
+  "lessons": {
+   "tafsir": 19,
+   "hadith": 19,
+   "fikh": 14,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-11-12",
+  "dayName": "الأربعاء",
+  "dayNo": 24,
+  "lessons": {
+   "tafsir": 20,
+   "hadith": 20,
+   "fikh": null,
+   "term": 10,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-11-13",
+  "dayName": "الخميس",
+  "dayNo": 25,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": 15,
+   "term": null,
+   "sufi": 5,
+   "nahw": 5
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "التعرف لمذهب أهل التصوف",
+   "nahw": "الإعراب عن قواعد الإعراب"
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-11-16",
+  "dayName": "الأحد",
+  "dayNo": 26,
+  "lessons": {
+   "tafsir": 21,
+   "hadith": 21,
+   "fikh": 16,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-11-17",
+  "dayName": "الإثنين",
+  "dayNo": 27,
+  "lessons": {
+   "tafsir": 22,
+   "hadith": 22,
+   "fikh": null,
+   "term": 11,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-11-18",
+  "dayName": "الثلاثاء",
+  "dayNo": 28,
+  "lessons": {
+   "tafsir": 23,
+   "hadith": 23,
+   "fikh": 17,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-11-19",
+  "dayName": "الأربعاء",
+  "dayNo": 29,
+  "lessons": {
+   "tafsir": 24,
+   "hadith": 24,
+   "fikh": null,
+   "term": 12,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-11-20",
+  "dayName": "الخميس",
+  "dayNo": 30,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": 18,
+   "term": null,
+   "sufi": 6,
+   "nahw": 6
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "التعرف لمذهب أهل التصوف",
+   "nahw": "الإعراب عن قواعد الإعراب"
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-11-23",
+  "dayName": "الأحد",
+  "dayNo": 31,
+  "lessons": {
+   "tafsir": 25,
+   "hadith": 25,
+   "fikh": 19,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-11-24",
+  "dayName": "الإثنين",
+  "dayNo": 32,
+  "lessons": {
+   "tafsir": 26,
+   "hadith": 26,
+   "fikh": null,
+   "term": 13,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-11-25",
+  "dayName": "الثلاثاء",
+  "dayNo": 33,
+  "lessons": {
+   "tafsir": 27,
+   "hadith": 27,
+   "fikh": 20,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-11-26",
+  "dayName": "الأربعاء",
+  "dayNo": 34,
+  "lessons": {
+   "tafsir": 28,
+   "hadith": 28,
+   "fikh": null,
+   "term": 14,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-11-27",
+  "dayName": "الخميس",
+  "dayNo": 35,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": 21,
+   "term": null,
+   "sufi": 7,
+   "nahw": 7
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "التعرف لمذهب أهل التصوف",
+   "nahw": "الإعراب عن قواعد الإعراب"
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-11-30",
+  "dayName": "الأحد",
+  "dayNo": 36,
+  "lessons": {
+   "tafsir": 29,
+   "hadith": 29,
+   "fikh": 22,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-12-01",
+  "dayName": "الإثنين",
+  "dayNo": 37,
+  "lessons": {
+   "tafsir": 30,
+   "hadith": 30,
+   "fikh": null,
+   "term": 15,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-12-02",
+  "dayName": "الثلاثاء",
+  "dayNo": 38,
+  "lessons": {
+   "tafsir": 31,
+   "hadith": 31,
+   "fikh": 23,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-12-03",
+  "dayName": "الأربعاء",
+  "dayNo": 39,
+  "lessons": {
+   "tafsir": 32,
+   "hadith": 32,
+   "fikh": null,
+   "term": 16,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-12-04",
+  "dayName": "الخميس",
+  "dayNo": 40,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": 24,
+   "term": null,
+   "sufi": 8,
+   "nahw": 8
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "التعرف لمذهب أهل التصوف",
+   "nahw": "الإعراب عن قواعد الإعراب"
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-12-07",
+  "dayName": "الأحد",
+  "dayNo": 41,
+  "lessons": {
+   "tafsir": 33,
+   "hadith": 33,
+   "fikh": 25,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-12-08",
+  "dayName": "الإثنين",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "ذكرى يوم النصر والتحرير 8-12-2024"
+ },
+ {
+  "date": "2025-12-09",
+  "dayName": "الثلاثاء",
+  "dayNo": 42,
+  "lessons": {
+   "tafsir": 34,
+   "hadith": 34,
+   "fikh": 26,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-12-10",
+  "dayName": "الأربعاء",
+  "dayNo": 43,
+  "lessons": {
+   "tafsir": 35,
+   "hadith": 35,
+   "fikh": null,
+   "term": 17,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-12-11",
+  "dayName": "الخميس",
+  "dayNo": 44,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": 27,
+   "term": null,
+   "sufi": 9,
+   "nahw": 9
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "التعرف لمذهب أهل التصوف",
+   "nahw": "الإعراب عن قواعد الإعراب"
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-12-14",
+  "dayName": "الأحد",
+  "dayNo": 45,
+  "lessons": {
+   "tafsir": 36,
+   "hadith": 36,
+   "fikh": 28,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-12-15",
+  "dayName": "الإثنين",
+  "dayNo": 46,
+  "lessons": {
+   "tafsir": 37,
+   "hadith": 37,
+   "fikh": null,
+   "term": 18,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-12-16",
+  "dayName": "الثلاثاء",
+  "dayNo": 47,
+  "lessons": {
+   "tafsir": 38,
+   "hadith": 38,
+   "fikh": 29,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-12-17",
+  "dayName": "الأربعاء",
+  "dayNo": 48,
+  "lessons": {
+   "tafsir": 39,
+   "hadith": 39,
+   "fikh": null,
+   "term": 19,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-12-18",
+  "dayName": "الخميس",
+  "dayNo": 49,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": 30,
+   "term": null,
+   "sufi": 10,
+   "nahw": 10
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "التعرف لمذهب أهل التصوف",
+   "nahw": "الإعراب عن قواعد الإعراب"
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-12-21",
+  "dayName": "الأحد",
+  "dayNo": 50,
+  "lessons": {
+   "tafsir": 40,
+   "hadith": 40,
+   "fikh": 31,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-12-22",
+  "dayName": "الإثنين",
+  "dayNo": 51,
+  "lessons": {
+   "tafsir": 41,
+   "hadith": 41,
+   "fikh": null,
+   "term": 20,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-12-23",
+  "dayName": "الثلاثاء",
+  "dayNo": 52,
+  "lessons": {
+   "tafsir": 42,
+   "hadith": 42,
+   "fikh": 32,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-12-24",
+  "dayName": "الأربعاء",
+  "dayNo": 53,
+  "lessons": {
+   "tafsir": 43,
+   "hadith": 43,
+   "fikh": null,
+   "term": 21,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-12-25",
+  "dayName": "الخميس",
+  "dayNo": 54,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": 33,
+   "term": null,
+   "sufi": 11,
+   "nahw": 11
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "التعرف لمذهب أهل التصوف",
+   "nahw": "الإعراب عن قواعد الإعراب"
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-12-28",
+  "dayName": "الأحد",
+  "dayNo": 55,
+  "lessons": {
+   "tafsir": 44,
+   "hadith": 44,
+   "fikh": 34,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-12-29",
+  "dayName": "الإثنين",
+  "dayNo": 56,
+  "lessons": {
+   "tafsir": 45,
+   "hadith": 45,
+   "fikh": null,
+   "term": 22,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-12-30",
+  "dayName": "الثلاثاء",
+  "dayNo": 57,
+  "lessons": {
+   "tafsir": 46,
+   "hadith": 46,
+   "fikh": 35,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2025-12-31",
+  "dayName": "الأربعاء",
+  "dayNo": 58,
+  "lessons": {
+   "tafsir": 47,
+   "hadith": 47,
+   "fikh": null,
+   "term": 23,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-01-01",
+  "dayName": "الخميس",
+  "dayNo": 59,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": 36,
+   "term": null,
+   "sufi": 12,
+   "nahw": 12
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "التعرف لمذهب أهل التصوف",
+   "nahw": "الإعراب عن قواعد الإعراب"
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-01-04",
+  "dayName": "الأحد",
+  "dayNo": 60,
+  "lessons": {
+   "tafsir": 48,
+   "hadith": 48,
+   "fikh": 37,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-01-05",
+  "dayName": "الإثنين",
+  "dayNo": 61,
+  "lessons": {
+   "tafsir": 49,
+   "hadith": 49,
+   "fikh": null,
+   "term": 24,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-01-06",
+  "dayName": "الثلاثاء",
+  "dayNo": 62,
+  "lessons": {
+   "tafsir": 50,
+   "hadith": 50,
+   "fikh": 38,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-01-07",
+  "dayName": "الأربعاء",
+  "dayNo": 63,
+  "lessons": {
+   "tafsir": 51,
+   "hadith": 51,
+   "fikh": null,
+   "term": 25,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-01-08",
+  "dayName": "الخميس",
+  "dayNo": 64,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": 39,
+   "term": null,
+   "sufi": 13,
+   "nahw": 13
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "التعرف لمذهب أهل التصوف",
+   "nahw": "الإعراب عن قواعد الإعراب"
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-01-11",
+  "dayName": "الأحد",
+  "dayNo": 65,
+  "lessons": {
+   "tafsir": 52,
+   "hadith": 52,
+   "fikh": 40,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-01-12",
+  "dayName": "الإثنين",
+  "dayNo": 66,
+  "lessons": {
+   "tafsir": 53,
+   "hadith": 53,
+   "fikh": null,
+   "term": 26,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-01-13",
+  "dayName": "الثلاثاء",
+  "dayNo": 67,
+  "lessons": {
+   "tafsir": 54,
+   "hadith": 54,
+   "fikh": 41,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-01-14",
+  "dayName": "الأربعاء",
+  "dayNo": 68,
+  "lessons": {
+   "tafsir": 55,
+   "hadith": 55,
+   "fikh": null,
+   "term": 27,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-01-15",
+  "dayName": "الخميس",
+  "dayNo": 69,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": 42,
+   "term": null,
+   "sufi": 14,
+   "nahw": 14
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "التعرف لمذهب أهل التصوف",
+   "nahw": "الإعراب عن قواعد الإعراب"
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-01-18",
+  "dayName": "الأحد",
+  "dayNo": 70,
+  "lessons": {
+   "tafsir": 56,
+   "hadith": 56,
+   "fikh": 43,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-01-19",
+  "dayName": "الإثنين",
+  "dayNo": 71,
+  "lessons": {
+   "tafsir": 57,
+   "hadith": 57,
+   "fikh": null,
+   "term": 28,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-01-20",
+  "dayName": "الثلاثاء",
+  "dayNo": 72,
+  "lessons": {
+   "tafsir": 58,
+   "hadith": 58,
+   "fikh": 44,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-01-21",
+  "dayName": "الأربعاء",
+  "dayNo": 73,
+  "lessons": {
+   "tafsir": 59,
+   "hadith": 59,
+   "fikh": null,
+   "term": 29,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-01-22",
+  "dayName": "الخميس",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "لا يوجد درس"
+ },
+ {
+  "date": "2026-01-25",
+  "dayName": "الأحد",
+  "dayNo": 74,
+  "lessons": {
+   "tafsir": 60,
+   "hadith": 60,
+   "fikh": 45,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-01-26",
+  "dayName": "الإثنين",
+  "dayNo": 75,
+  "lessons": {
+   "tafsir": 61,
+   "hadith": 61,
+   "fikh": null,
+   "term": 30,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-01-27",
+  "dayName": "الثلاثاء",
+  "dayNo": 76,
+  "lessons": {
+   "tafsir": 62,
+   "hadith": 62,
+   "fikh": 46,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-01-28",
+  "dayName": "الأربعاء",
+  "dayNo": 77,
+  "lessons": {
+   "tafsir": 63,
+   "hadith": 63,
+   "fikh": null,
+   "term": 31,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-01-29",
+  "dayName": "الخميس",
+  "dayNo": 78,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": 47,
+   "term": null,
+   "sufi": 15,
+   "nahw": 15
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "التعرف لمذهب أهل التصوف",
+   "nahw": "الإعراب عن قواعد الإعراب"
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-02-01",
+  "dayName": "الأحد",
+  "dayNo": 79,
+  "lessons": {
+   "tafsir": 64,
+   "hadith": 64,
+   "fikh": 48,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-02-02",
+  "dayName": "الإثنين",
+  "dayNo": 80,
+  "lessons": {
+   "tafsir": 65,
+   "hadith": 65,
+   "fikh": null,
+   "term": 32,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-02-03",
+  "dayName": "الثلاثاء",
+  "dayNo": 81,
+  "lessons": {
+   "tafsir": 66,
+   "hadith": 66,
+   "fikh": 49,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-02-04",
+  "dayName": "الأربعاء",
+  "dayNo": 82,
+  "lessons": {
+   "tafsir": 67,
+   "hadith": 67,
+   "fikh": null,
+   "term": 33,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-02-05",
+  "dayName": "الخميس",
+  "dayNo": 83,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": 50,
+   "term": null,
+   "sufi": 16,
+   "nahw": 16
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "التعرف لمذهب أهل التصوف",
+   "nahw": "الإعراب عن قواعد الإعراب"
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-02-08",
+  "dayName": "الأحد",
+  "dayNo": 84,
+  "lessons": {
+   "tafsir": 68,
+   "hadith": 68,
+   "fikh": 51,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-02-09",
+  "dayName": "الإثنين",
+  "dayNo": 85,
+  "lessons": {
+   "tafsir": 69,
+   "hadith": 69,
+   "fikh": null,
+   "term": 34,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-02-10",
+  "dayName": "الثلاثاء",
+  "dayNo": 86,
+  "lessons": {
+   "tafsir": 70,
+   "hadith": 70,
+   "fikh": 52,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-02-11",
+  "dayName": "الأربعاء",
+  "dayNo": 87,
+  "lessons": {
+   "tafsir": 71,
+   "hadith": 71,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-02-12",
+  "dayName": "الخميس",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر \nلسفر الشيخ وقدوم شهر رمضان الخير"
+ },
+ {
+  "date": "2026-02-15",
+  "dayName": "الأحد",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر \nلسفر الشيخ وقدوم شهر رمضان الخير"
+ },
+ {
+  "date": "2026-02-16",
+  "dayName": "الإثنين",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر \nلسفر الشيخ وقدوم شهر رمضان الخير"
+ },
+ {
+  "date": "2026-02-17",
+  "dayName": "الثلاثاء",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر \nلسفر الشيخ وقدوم شهر رمضان الخير"
+ },
+ {
+  "date": "2026-02-18",
+  "dayName": "الأربعاء",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر \nلسفر الشيخ وقدوم شهر رمضان الخير"
+ },
+ {
+  "date": "2026-02-19",
+  "dayName": "الخميس",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر \nلسفر الشيخ وقدوم شهر رمضان الخير"
+ },
+ {
+  "date": "2026-02-22",
+  "dayName": "الأحد",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر \nلسفر الشيخ وقدوم شهر رمضان الخير"
+ },
+ {
+  "date": "2026-02-23",
+  "dayName": "الإثنين",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر \nلسفر الشيخ وقدوم شهر رمضان الخير"
+ },
+ {
+  "date": "2026-02-24",
+  "dayName": "الثلاثاء",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر \nلسفر الشيخ وقدوم شهر رمضان الخير"
+ },
+ {
+  "date": "2026-02-25",
+  "dayName": "الأربعاء",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر \nلسفر الشيخ وقدوم شهر رمضان الخير"
+ },
+ {
+  "date": "2026-02-26",
+  "dayName": "الخميس",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر \nلسفر الشيخ وقدوم شهر رمضان الخير"
+ },
+ {
+  "date": "2026-03-01",
+  "dayName": "الأحد",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر \nلسفر الشيخ وقدوم شهر رمضان الخير"
+ },
+ {
+  "date": "2026-03-02",
+  "dayName": "الإثنين",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر \nلسفر الشيخ وقدوم شهر رمضان الخير"
+ },
+ {
+  "date": "2026-03-03",
+  "dayName": "الثلاثاء",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر \nلسفر الشيخ وقدوم شهر رمضان الخير"
+ },
+ {
+  "date": "2026-03-04",
+  "dayName": "الأربعاء",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر \nلسفر الشيخ وقدوم شهر رمضان الخير"
+ },
+ {
+  "date": "2026-03-05",
+  "dayName": "الخميس",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر \nلسفر الشيخ وقدوم شهر رمضان الخير"
+ },
+ {
+  "date": "2026-03-08",
+  "dayName": "الأحد",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر \nلسفر الشيخ وقدوم شهر رمضان الخير"
+ },
+ {
+  "date": "2026-03-09",
+  "dayName": "الإثنين",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر \nلسفر الشيخ وقدوم شهر رمضان الخير"
+ },
+ {
+  "date": "2026-03-10",
+  "dayName": "الثلاثاء",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر \nلسفر الشيخ وقدوم شهر رمضان الخير"
+ },
+ {
+  "date": "2026-03-11",
+  "dayName": "الأربعاء",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر \nلسفر الشيخ وقدوم شهر رمضان الخير"
+ },
+ {
+  "date": "2026-03-12",
+  "dayName": "الخميس",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر \nلسفر الشيخ وقدوم شهر رمضان الخير"
+ },
+ {
+  "date": "2026-03-15",
+  "dayName": "الأحد",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر \nلسفر الشيخ وقدوم شهر رمضان الخير"
+ },
+ {
+  "date": "2026-03-16",
+  "dayName": "الإثنين",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر \nلسفر الشيخ وقدوم شهر رمضان الخير"
+ },
+ {
+  "date": "2026-03-17",
+  "dayName": "الثلاثاء",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر \nلسفر الشيخ وقدوم شهر رمضان الخير"
+ },
+ {
+  "date": "2026-03-18",
+  "dayName": "الأربعاء",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر \nلسفر الشيخ وقدوم شهر رمضان الخير"
+ },
+ {
+  "date": "2026-03-19",
+  "dayName": "الخميس",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر \nلسفر الشيخ وقدوم شهر رمضان الخير"
+ },
+ {
+  "date": "2026-03-22",
+  "dayName": "الأحد",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر \nلسفر الشيخ وقدوم شهر رمضان الخير"
+ },
+ {
+  "date": "2026-03-23",
+  "dayName": "الإثنين",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر \nلسفر الشيخ وقدوم شهر رمضان الخير"
+ },
+ {
+  "date": "2026-03-24",
+  "dayName": "الثلاثاء",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر \nلسفر الشيخ وقدوم شهر رمضان الخير"
+ },
+ {
+  "date": "2026-03-25",
+  "dayName": "الأربعاء",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر \nلسفر الشيخ وقدوم شهر رمضان الخير"
+ },
+ {
+  "date": "2026-03-26",
+  "dayName": "الخميس",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر \nلسفر الشيخ وقدوم شهر رمضان الخير"
+ },
+ {
+  "date": "2026-03-29",
+  "dayName": "الأحد",
+  "dayNo": 88,
+  "lessons": {
+   "tafsir": 72,
+   "hadith": 72,
+   "fikh": 53,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-03-30",
+  "dayName": "الإثنين",
+  "dayNo": 89,
+  "lessons": {
+   "tafsir": 73,
+   "hadith": 73,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-03-31",
+  "dayName": "الثلاثاء",
+  "dayNo": 90,
+  "lessons": {
+   "tafsir": 74,
+   "hadith": 74,
+   "fikh": 54,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-04-01",
+  "dayName": "الأربعاء",
+  "dayNo": 91,
+  "lessons": {
+   "tafsir": 75,
+   "hadith": 75,
+   "fikh": null,
+   "term": 36,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-04-02",
+  "dayName": "الخميس",
+  "dayNo": 92,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": 55,
+   "term": null,
+   "sufi": 17,
+   "nahw": 17
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "التعرف لمذهب أهل التصوف",
+   "nahw": "الإعراب عن قواعد الإعراب"
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-04-05",
+  "dayName": "الأحد",
+  "dayNo": 93,
+  "lessons": {
+   "tafsir": 76,
+   "hadith": 76,
+   "fikh": 56,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-04-06",
+  "dayName": "الإثنين",
+  "dayNo": 94,
+  "lessons": {
+   "tafsir": 77,
+   "hadith": 77,
+   "fikh": null,
+   "term": 37,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-04-07",
+  "dayName": "الثلاثاء",
+  "dayNo": 95,
+  "lessons": {
+   "tafsir": 78,
+   "hadith": 78,
+   "fikh": 57,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-04-08",
+  "dayName": "الأربعاء",
+  "dayNo": 96,
+  "lessons": {
+   "tafsir": 79,
+   "hadith": 79,
+   "fikh": null,
+   "term": 38,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-04-09",
+  "dayName": "الخميس",
+  "dayNo": 97,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": 58,
+   "term": null,
+   "sufi": 18,
+   "nahw": 18
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "التعرف لمذهب أهل التصوف",
+   "nahw": "الإعراب عن قواعد الإعراب"
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-04-12",
+  "dayName": "الأحد",
+  "dayNo": 98,
+  "lessons": {
+   "tafsir": 80,
+   "hadith": 80,
+   "fikh": 59,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-04-13",
+  "dayName": "الإثنين",
+  "dayNo": 99,
+  "lessons": {
+   "tafsir": 81,
+   "hadith": 81,
+   "fikh": null,
+   "term": 39,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-04-14",
+  "dayName": "الثلاثاء",
+  "dayNo": 100,
+  "lessons": {
+   "tafsir": 82,
+   "hadith": 82,
+   "fikh": 60,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-04-15",
+  "dayName": "الأربعاء",
+  "dayNo": 101,
+  "lessons": {
+   "tafsir": 83,
+   "hadith": 83,
+   "fikh": null,
+   "term": 40,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-04-16",
+  "dayName": "الخميس",
+  "dayNo": 102,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": 61,
+   "term": null,
+   "sufi": 19,
+   "nahw": 19
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "التعرف لمذهب أهل التصوف",
+   "nahw": "الإعراب عن قواعد الإعراب"
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-04-19",
+  "dayName": "الأحد",
+  "dayNo": 103,
+  "lessons": {
+   "tafsir": 84,
+   "hadith": 84,
+   "fikh": 62,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-04-20",
+  "dayName": "الإثنين",
+  "dayNo": 104,
+  "lessons": {
+   "tafsir": 85,
+   "hadith": 85,
+   "fikh": null,
+   "term": 41,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-04-21",
+  "dayName": "الثلاثاء",
+  "dayNo": 105,
+  "lessons": {
+   "tafsir": 86,
+   "hadith": 86,
+   "fikh": 63,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-04-22",
+  "dayName": "الأربعاء",
+  "dayNo": 106,
+  "lessons": {
+   "tafsir": 87,
+   "hadith": 87,
+   "fikh": null,
+   "term": 42,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-04-23",
+  "dayName": "الخميس",
+  "dayNo": 107,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": 64,
+   "term": null,
+   "sufi": 20,
+   "nahw": 20
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "التعرف لمذهب أهل التصوف",
+   "nahw": "الإعراب عن قواعد الإعراب"
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-04-26",
+  "dayName": "الأحد",
+  "dayNo": 108,
+  "lessons": {
+   "tafsir": 88,
+   "hadith": 88,
+   "fikh": 65,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-04-27",
+  "dayName": "الإثنين",
+  "dayNo": 109,
+  "lessons": {
+   "tafsir": 89,
+   "hadith": 89,
+   "fikh": null,
+   "term": 43,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-04-28",
+  "dayName": "الثلاثاء",
+  "dayNo": 110,
+  "lessons": {
+   "tafsir": 90,
+   "hadith": 90,
+   "fikh": 66,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-04-29",
+  "dayName": "الأربعاء",
+  "dayNo": 111,
+  "lessons": {
+   "tafsir": 91,
+   "hadith": 91,
+   "fikh": null,
+   "term": 44,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-04-30",
+  "dayName": "الخميس",
+  "dayNo": 112,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": 67,
+   "term": null,
+   "sufi": 21,
+   "nahw": 21
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "التعرف لمذهب أهل التصوف",
+   "nahw": "الإعراب عن قواعد الإعراب"
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-05-03",
+  "dayName": "الأحد",
+  "dayNo": 113,
+  "lessons": {
+   "tafsir": 92,
+   "hadith": 92,
+   "fikh": 68,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-05-04",
+  "dayName": "الإثنين",
+  "dayNo": 114,
+  "lessons": {
+   "tafsir": 93,
+   "hadith": 93,
+   "fikh": null,
+   "term": 45,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-05-05",
+  "dayName": "الثلاثاء",
+  "dayNo": 115,
+  "lessons": {
+   "tafsir": 94,
+   "hadith": 94,
+   "fikh": 69,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-05-06",
+  "dayName": "الأربعاء",
+  "dayNo": 116,
+  "lessons": {
+   "tafsir": 95,
+   "hadith": 95,
+   "fikh": null,
+   "term": 46,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-05-07",
+  "dayName": "الخميس",
+  "dayNo": 117,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": 70,
+   "term": null,
+   "sufi": 22,
+   "nahw": 22
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "التعرف لمذهب أهل التصوف",
+   "nahw": "الإعراب عن قواعد الإعراب"
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-05-10",
+  "dayName": "الأحد",
+  "dayNo": 118,
+  "lessons": {
+   "tafsir": 96,
+   "hadith": 96,
+   "fikh": 71,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-05-11",
+  "dayName": "الإثنين",
+  "dayNo": 119,
+  "lessons": {
+   "tafsir": 97,
+   "hadith": 97,
+   "fikh": null,
+   "term": 47,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-05-12",
+  "dayName": "الثلاثاء",
+  "dayNo": 120,
+  "lessons": {
+   "tafsir": 98,
+   "hadith": 98,
+   "fikh": 72,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-05-13",
+  "dayName": "الأربعاء",
+  "dayNo": 121,
+  "lessons": {
+   "tafsir": 99,
+   "hadith": 99,
+   "fikh": null,
+   "term": 48,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-05-14",
+  "dayName": "الخميس",
+  "dayNo": 122,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": 73,
+   "term": null,
+   "sufi": 23,
+   "nahw": 23
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "التعرف لمذهب أهل التصوف",
+   "nahw": "الإعراب عن قواعد الإعراب"
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-05-17",
+  "dayName": "الأحد",
+  "dayNo": 123,
+  "lessons": {
+   "tafsir": 100,
+   "hadith": 100,
+   "fikh": 74,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-05-18",
+  "dayName": "الإثنين",
+  "dayNo": 124,
+  "lessons": {
+   "tafsir": 101,
+   "hadith": 101,
+   "fikh": null,
+   "term": 49,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-05-19",
+  "dayName": "الثلاثاء",
+  "dayNo": 125,
+  "lessons": {
+   "tafsir": 102,
+   "hadith": 102,
+   "fikh": 75,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-05-20",
+  "dayName": "الأربعاء",
+  "dayNo": 126,
+  "lessons": {
+   "tafsir": 103,
+   "hadith": 103,
+   "fikh": null,
+   "term": 50,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-05-21",
+  "dayName": "الخميس",
+  "dayNo": 127,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": 76,
+   "term": null,
+   "sufi": 24,
+   "nahw": 24
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "التعرف لمذهب أهل التصوف",
+   "nahw": "الإعراب عن قواعد الإعراب"
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-05-24",
+  "dayName": "الأحد",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر \nبمناسبة عيد الأضحى المبارك"
+ },
+ {
+  "date": "2026-05-25",
+  "dayName": "الإثنين",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر \nبمناسبة عيد الأضحى المبارك"
+ },
+ {
+  "date": "2026-05-26",
+  "dayName": "الثلاثاء",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر \nبمناسبة عيد الأضحى المبارك"
+ },
+ {
+  "date": "2026-05-27",
+  "dayName": "الأربعاء",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر \nبمناسبة عيد الأضحى المبارك"
+ },
+ {
+  "date": "2026-05-28",
+  "dayName": "الخميس",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر \nبمناسبة عيد الأضحى المبارك"
+ },
+ {
+  "date": "2026-05-31",
+  "dayName": "الأحد",
+  "dayNo": 128,
+  "lessons": {
+   "tafsir": 104,
+   "hadith": 104,
+   "fikh": 77,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-06-01",
+  "dayName": "الإثنين",
+  "dayNo": 129,
+  "lessons": {
+   "tafsir": 105,
+   "hadith": 105,
+   "fikh": null,
+   "term": 51,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-06-02",
+  "dayName": "الثلاثاء",
+  "dayNo": 130,
+  "lessons": {
+   "tafsir": 106,
+   "hadith": 106,
+   "fikh": 78,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-06-03",
+  "dayName": "الأربعاء",
+  "dayNo": 131,
+  "lessons": {
+   "tafsir": 107,
+   "hadith": 107,
+   "fikh": null,
+   "term": 52,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-06-04",
+  "dayName": "الخميس",
+  "dayNo": 132,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": 79,
+   "term": null,
+   "sufi": 25,
+   "nahw": 25
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "التعرف لمذهب أهل التصوف",
+   "nahw": "الإعراب عن قواعد الإعراب"
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-06-07",
+  "dayName": "الأحد",
+  "dayNo": 133,
+  "lessons": {
+   "tafsir": 108,
+   "hadith": 108,
+   "fikh": 80,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-06-08",
+  "dayName": "الإثنين",
+  "dayNo": 134,
+  "lessons": {
+   "tafsir": 109,
+   "hadith": 109,
+   "fikh": null,
+   "term": 53,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-06-09",
+  "dayName": "الثلاثاء",
+  "dayNo": 135,
+  "lessons": {
+   "tafsir": 110,
+   "hadith": 110,
+   "fikh": 81,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-06-10",
+  "dayName": "الأربعاء",
+  "dayNo": 136,
+  "lessons": {
+   "tafsir": 111,
+   "hadith": 111,
+   "fikh": null,
+   "term": 54,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-06-11",
+  "dayName": "الخميس",
+  "dayNo": 137,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": 82,
+   "term": null,
+   "sufi": 26,
+   "nahw": 1
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "التعرف لمذهب أهل التصوف",
+   "nahw": "قواعد اللغة العربية"
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-06-14",
+  "dayName": "الأحد",
+  "dayNo": 138,
+  "lessons": {
+   "tafsir": 112,
+   "hadith": 112,
+   "fikh": 83,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-06-15",
+  "dayName": "الإثنين",
+  "dayNo": 139,
+  "lessons": {
+   "tafsir": 113,
+   "hadith": 113,
+   "fikh": null,
+   "term": 55,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-06-16",
+  "dayName": "الثلاثاء",
+  "dayNo": 140,
+  "lessons": {
+   "tafsir": 114,
+   "hadith": 114,
+   "fikh": 84,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-06-17",
+  "dayName": "الأربعاء",
+  "dayNo": 141,
+  "lessons": {
+   "tafsir": 115,
+   "hadith": 115,
+   "fikh": null,
+   "term": 56,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-06-18",
+  "dayName": "الخميس",
+  "dayNo": 142,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": 85,
+   "term": null,
+   "sufi": 27,
+   "nahw": 2
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "التعرف لمذهب أهل التصوف",
+   "nahw": "قواعد اللغة العربية"
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-06-21",
+  "dayName": "الأحد",
+  "dayNo": 143,
+  "lessons": {
+   "tafsir": 116,
+   "hadith": 116,
+   "fikh": 86,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-06-22",
+  "dayName": "الإثنين",
+  "dayNo": 144,
+  "lessons": {
+   "tafsir": 117,
+   "hadith": 117,
+   "fikh": null,
+   "term": 57,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-06-23",
+  "dayName": "الثلاثاء",
+  "dayNo": 145,
+  "lessons": {
+   "tafsir": 118,
+   "hadith": 118,
+   "fikh": 87,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-06-24",
+  "dayName": "الأربعاء",
+  "dayNo": 146,
+  "lessons": {
+   "tafsir": 119,
+   "hadith": 119,
+   "fikh": null,
+   "term": 58,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-06-25",
+  "dayName": "الخميس",
+  "dayNo": 147,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": 88,
+   "term": null,
+   "sufi": 28,
+   "nahw": 3
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "التعرف لمذهب أهل التصوف",
+   "nahw": "قواعد اللغة العربية"
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-06-28",
+  "dayName": "الأحد",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر \nبسبب سفر الشيخ حفظه الله"
+ },
+ {
+  "date": "2026-06-29",
+  "dayName": "الإثنين",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر \nبسبب سفر الشيخ حفظه الله"
+ },
+ {
+  "date": "2026-06-30",
+  "dayName": "الثلاثاء",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر \nبسبب سفر الشيخ حفظه الله"
+ },
+ {
+  "date": "2026-07-01",
+  "dayName": "الأربعاء",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر \nبسبب سفر الشيخ حفظه الله"
+ },
+ {
+  "date": "2026-07-02",
+  "dayName": "الخميس",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر \nبسبب سفر الشيخ حفظه الله"
+ },
+ {
+  "date": "2026-07-05",
+  "dayName": "الأحد",
+  "dayNo": 148,
+  "lessons": {
+   "tafsir": 120,
+   "hadith": 120,
+   "fikh": 89,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-07-06",
+  "dayName": "الإثنين",
+  "dayNo": 149,
+  "lessons": {
+   "tafsir": 121,
+   "hadith": 121,
+   "fikh": null,
+   "term": 59,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-07-07",
+  "dayName": "الثلاثاء",
+  "dayNo": 150,
+  "lessons": {
+   "tafsir": 122,
+   "hadith": 122,
+   "fikh": 90,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-07-08",
+  "dayName": "الأربعاء",
+  "dayNo": 151,
+  "lessons": {
+   "tafsir": 123,
+   "hadith": 123,
+   "fikh": null,
+   "term": 60,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-07-09",
+  "dayName": "الخميس",
+  "dayNo": 152,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": 91,
+   "term": null,
+   "sufi": 29,
+   "nahw": 4
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "التعرف لمذهب أهل التصوف",
+   "nahw": "قواعد اللغة العربية"
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-07-12",
+  "dayName": "الأحد",
+  "dayNo": 153,
+  "lessons": {
+   "tafsir": 124,
+   "hadith": 124,
+   "fikh": 92,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-07-13",
+  "dayName": "الإثنين",
+  "dayNo": 154,
+  "lessons": {
+   "tafsir": 125,
+   "hadith": 125,
+   "fikh": null,
+   "term": 61,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-07-14",
+  "dayName": "الثلاثاء",
+  "dayNo": 155,
+  "lessons": {
+   "tafsir": 126,
+   "hadith": 126,
+   "fikh": 93,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-07-15",
+  "dayName": "الأربعاء",
+  "dayNo": 156,
+  "lessons": {
+   "tafsir": 127,
+   "hadith": 127,
+   "fikh": null,
+   "term": 62,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-07-16",
+  "dayName": "الخميس",
+  "dayNo": 157,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": 94,
+   "term": null,
+   "sufi": 30,
+   "nahw": 5
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "التعرف لمذهب أهل التصوف",
+   "nahw": "قواعد اللغة العربية"
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-07-19",
+  "dayName": "الأحد",
+  "dayNo": 158,
+  "lessons": {
+   "tafsir": 128,
+   "hadith": 128,
+   "fikh": 95,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-07-20",
+  "dayName": "الإثنين",
+  "dayNo": 159,
+  "lessons": {
+   "tafsir": 129,
+   "hadith": 129,
+   "fikh": null,
+   "term": 63,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-07-21",
+  "dayName": "الثلاثاء",
+  "dayNo": 160,
+  "lessons": {
+   "tafsir": 130,
+   "hadith": 130,
+   "fikh": 96,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-07-22",
+  "dayName": "الأربعاء",
+  "dayNo": 161,
+  "lessons": {
+   "tafsir": 131,
+   "hadith": 131,
+   "fikh": null,
+   "term": 64,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-07-23",
+  "dayName": "الخميس",
+  "dayNo": 162,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": 97,
+   "term": null,
+   "sufi": 31,
+   "nahw": 6
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "التعرف لمذهب أهل التصوف",
+   "nahw": "قواعد اللغة العربية"
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-07-26",
+  "dayName": "الأحد",
+  "dayNo": 163,
+  "lessons": {
+   "tafsir": 132,
+   "hadith": 132,
+   "fikh": 98,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-07-27",
+  "dayName": "الإثنين",
+  "dayNo": 164,
+  "lessons": {
+   "tafsir": 133,
+   "hadith": 133,
+   "fikh": null,
+   "term": 65,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-07-28",
+  "dayName": "الثلاثاء",
+  "dayNo": 165,
+  "lessons": {
+   "tafsir": 134,
+   "hadith": 134,
+   "fikh": 99,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-07-29",
+  "dayName": "الأربعاء",
+  "dayNo": 166,
+  "lessons": {
+   "tafsir": 135,
+   "hadith": 135,
+   "fikh": null,
+   "term": 66,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-07-30",
+  "dayName": "الخميس",
+  "dayNo": 167,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": 100,
+   "term": null,
+   "sufi": 32,
+   "nahw": 7
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "التعرف لمذهب أهل التصوف",
+   "nahw": "قواعد اللغة العربية"
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-08-02",
+  "dayName": "الأحد",
+  "dayNo": 168,
+  "lessons": {
+   "tafsir": 136,
+   "hadith": 136,
+   "fikh": 101,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-08-03",
+  "dayName": "الإثنين",
+  "dayNo": 169,
+  "lessons": {
+   "tafsir": 137,
+   "hadith": 137,
+   "fikh": null,
+   "term": 67,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-08-04",
+  "dayName": "الثلاثاء",
+  "dayNo": 170,
+  "lessons": {
+   "tafsir": 138,
+   "hadith": 138,
+   "fikh": 102,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-08-05",
+  "dayName": "الأربعاء",
+  "dayNo": 171,
+  "lessons": {
+   "tafsir": 139,
+   "hadith": 139,
+   "fikh": null,
+   "term": 68,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-08-06",
+  "dayName": "الخميس",
+  "dayNo": 172,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": 103,
+   "term": null,
+   "sufi": 33,
+   "nahw": 8
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "التعرف لمذهب أهل التصوف",
+   "nahw": "قواعد اللغة العربية"
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-08-09",
+  "dayName": "الأحد",
+  "dayNo": 173,
+  "lessons": {
+   "tafsir": 140,
+   "hadith": 140,
+   "fikh": 104,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-08-10",
+  "dayName": "الإثنين",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "زيارة الرئيس أحمد الشرع"
+ },
+ {
+  "date": "2026-08-11",
+  "dayName": "الثلاثاء",
+  "dayNo": 174,
+  "lessons": {
+   "tafsir": 141,
+   "hadith": 141,
+   "fikh": 105,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-08-12",
+  "dayName": "الأربعاء",
+  "dayNo": 175,
+  "lessons": {
+   "tafsir": 142,
+   "hadith": 142,
+   "fikh": null,
+   "term": 69,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-08-13",
+  "dayName": "الخميس",
+  "dayNo": 176,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": 106,
+   "term": null,
+   "sufi": 34,
+   "nahw": 9
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "التعرف لمذهب أهل التصوف",
+   "nahw": "قواعد اللغة العربية"
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-08-16",
+  "dayName": "الأحد",
+  "dayNo": 177,
+  "lessons": {
+   "tafsir": 143,
+   "hadith": 143,
+   "fikh": 107,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-08-17",
+  "dayName": "الإثنين",
+  "dayNo": 178,
+  "lessons": {
+   "tafsir": 144,
+   "hadith": 144,
+   "fikh": null,
+   "term": 70,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "نزهة النظر في شرح نخبة الفكر",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-08-18",
+  "dayName": "الثلاثاء",
+  "dayNo": 179,
+  "lessons": {
+   "tafsir": 145,
+   "hadith": 145,
+   "fikh": 108,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-08-19",
+  "dayName": "الأربعاء",
+  "dayNo": 180,
+  "lessons": {
+   "tafsir": 146,
+   "hadith": 146,
+   "fikh": null,
+   "term": 1,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "سلم الوصول إلى علم الأصول",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-08-20",
+  "dayName": "الخميس",
+  "dayNo": 181,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": 109,
+   "term": null,
+   "sufi": 35,
+   "nahw": 10
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "التعرف لمذهب أهل التصوف",
+   "nahw": "قواعد اللغة العربية"
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-08-23",
+  "dayName": "الأحد",
+  "dayNo": 182,
+  "lessons": {
+   "tafsir": 147,
+   "hadith": 147,
+   "fikh": 110,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-08-24",
+  "dayName": "الإثنين",
+  "dayNo": 183,
+  "lessons": {
+   "tafsir": 148,
+   "hadith": 148,
+   "fikh": null,
+   "term": 2,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "سلم الوصول إلى علم الأصول",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-08-25",
+  "dayName": "الثلاثاء",
+  "dayNo": 184,
+  "lessons": {
+   "tafsir": 149,
+   "hadith": 149,
+   "fikh": 111,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-08-26",
+  "dayName": "الأربعاء",
+  "dayNo": 185,
+  "lessons": {
+   "tafsir": 150,
+   "hadith": 150,
+   "fikh": null,
+   "term": 3,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "سلم الوصول إلى علم الأصول",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-08-27",
+  "dayName": "الخميس",
+  "dayNo": 186,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": 112,
+   "term": null,
+   "sufi": 36,
+   "nahw": 11
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "التعرف لمذهب أهل التصوف",
+   "nahw": "قواعد اللغة العربية"
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-08-31",
+  "dayName": "الإثنين",
+  "dayNo": 188,
+  "lessons": {
+   "tafsir": 152,
+   "hadith": 152,
+   "fikh": null,
+   "term": 4,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "سلم الوصول إلى علم الأصول",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-09-01",
+  "dayName": "الثلاثاء",
+  "dayNo": 189,
+  "lessons": {
+   "tafsir": 153,
+   "hadith": 153,
+   "fikh": 114,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-09-02",
+  "dayName": "الأربعاء",
+  "dayNo": 190,
+  "lessons": {
+   "tafsir": 154,
+   "hadith": 154,
+   "fikh": null,
+   "term": 5,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "سلم الوصول إلى علم الأصول",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-09-03",
+  "dayName": "الخميس",
+  "dayNo": 191,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": 115,
+   "term": null,
+   "sufi": 37,
+   "nahw": 12
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "التعرف لمذهب أهل التصوف",
+   "nahw": "قواعد اللغة العربية"
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-09-06",
+  "dayName": "الأحد",
+  "dayNo": 192,
+  "lessons": {
+   "tafsir": 155,
+   "hadith": 155,
+   "fikh": 116,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-09-07",
+  "dayName": "الإثنين",
+  "dayNo": 193,
+  "lessons": {
+   "tafsir": 156,
+   "hadith": 156,
+   "fikh": null,
+   "term": 6,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "سلم الوصول إلى علم الأصول",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-09-08",
+  "dayName": "الثلاثاء",
+  "dayNo": 194,
+  "lessons": {
+   "tafsir": 157,
+   "hadith": 157,
+   "fikh": 117,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-09-09",
+  "dayName": "الأربعاء",
+  "dayNo": 195,
+  "lessons": {
+   "tafsir": 158,
+   "hadith": 158,
+   "fikh": null,
+   "term": 7,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "سلم الوصول إلى علم الأصول",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-09-10",
+  "dayName": "الخميس",
+  "dayNo": 196,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": 118,
+   "term": null,
+   "sufi": 38,
+   "nahw": 13
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "التعرف لمذهب أهل التصوف",
+   "nahw": "قواعد اللغة العربية"
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-09-13",
+  "dayName": "الأحد",
+  "dayNo": 197,
+  "lessons": {
+   "tafsir": 159,
+   "hadith": 159,
+   "fikh": 119,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-09-14",
+  "dayName": "الإثنين",
+  "dayNo": 198,
+  "lessons": {
+   "tafsir": 160,
+   "hadith": 160,
+   "fikh": null,
+   "term": 8,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "سلم الوصول إلى علم الأصول",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-09-15",
+  "dayName": "الثلاثاء",
+  "dayNo": 199,
+  "lessons": {
+   "tafsir": 161,
+   "hadith": 161,
+   "fikh": 120,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-09-16",
+  "dayName": "الأربعاء",
+  "dayNo": 200,
+  "lessons": {
+   "tafsir": 162,
+   "hadith": 162,
+   "fikh": null,
+   "term": 9,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "سلم الوصول إلى علم الأصول",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-09-17",
+  "dayName": "الخميس",
+  "dayNo": 201,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": 121,
+   "term": null,
+   "sufi": 39,
+   "nahw": 14
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "التعرف لمذهب أهل التصوف",
+   "nahw": "قواعد اللغة العربية"
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-09-20",
+  "dayName": "الأحد",
+  "dayNo": 202,
+  "lessons": {
+   "tafsir": 163,
+   "hadith": 163,
+   "fikh": 122,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-09-21",
+  "dayName": "الإثنين",
+  "dayNo": 203,
+  "lessons": {
+   "tafsir": 164,
+   "hadith": 164,
+   "fikh": null,
+   "term": 10,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "سلم الوصول إلى علم الأصول",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-09-22",
+  "dayName": "الثلاثاء",
+  "dayNo": 204,
+  "lessons": {
+   "tafsir": 165,
+   "hadith": 165,
+   "fikh": 123,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-09-23",
+  "dayName": "الأربعاء",
+  "dayNo": 205,
+  "lessons": {
+   "tafsir": 166,
+   "hadith": 166,
+   "fikh": null,
+   "term": 11,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "سلم الوصول إلى علم الأصول",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-09-24",
+  "dayName": "الخميس",
+  "dayNo": 206,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": 124,
+   "term": null,
+   "sufi": 40,
+   "nahw": 15
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "التعرف لمذهب أهل التصوف",
+   "nahw": "قواعد اللغة العربية"
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-09-27",
+  "dayName": "الأحد",
+  "dayNo": 207,
+  "lessons": {
+   "tafsir": 167,
+   "hadith": 167,
+   "fikh": 125,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-09-28",
+  "dayName": "الإثنين",
+  "dayNo": 208,
+  "lessons": {
+   "tafsir": 168,
+   "hadith": 168,
+   "fikh": null,
+   "term": 12,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "سلم الوصول إلى علم الأصول",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-09-29",
+  "dayName": "الثلاثاء",
+  "dayNo": 209,
+  "lessons": {
+   "tafsir": 169,
+   "hadith": 169,
+   "fikh": 126,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-09-30",
+  "dayName": "الأربعاء",
+  "dayNo": 210,
+  "lessons": {
+   "tafsir": 170,
+   "hadith": 170,
+   "fikh": null,
+   "term": 13,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "سلم الوصول إلى علم الأصول",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-10-01",
+  "dayName": "الخميس",
+  "dayNo": 211,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": 127,
+   "term": null,
+   "sufi": 41,
+   "nahw": 16
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "التعرف لمذهب أهل التصوف",
+   "nahw": "قواعد اللغة العربية"
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-10-04",
+  "dayName": "الأحد",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر \nلسفر الشيخ بسبب مؤتمر"
+ },
+ {
+  "date": "2026-10-05",
+  "dayName": "الإثنين",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر \nلسفر الشيخ بسبب مؤتمر"
+ },
+ {
+  "date": "2026-10-06",
+  "dayName": "الثلاثاء",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر \nلسفر الشيخ بسبب مؤتمر"
+ },
+ {
+  "date": "2026-10-07",
+  "dayName": "الأربعاء",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر \nلسفر الشيخ بسبب مؤتمر"
+ },
+ {
+  "date": "2026-10-08",
+  "dayName": "الخميس",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر \nلسفر الشيخ بسبب مؤتمر"
+ },
+ {
+  "date": "2026-10-11",
+  "dayName": "الأحد",
+  "dayNo": 212,
+  "lessons": {
+   "tafsir": 171,
+   "hadith": 171,
+   "fikh": 128,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-10-12",
+  "dayName": "الإثنين",
+  "dayNo": 213,
+  "lessons": {
+   "tafsir": 172,
+   "hadith": 172,
+   "fikh": null,
+   "term": 14,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "سلم الوصول إلى علم الأصول",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-10-13",
+  "dayName": "الثلاثاء",
+  "dayNo": 214,
+  "lessons": {
+   "tafsir": 173,
+   "hadith": 173,
+   "fikh": 129,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-10-14",
+  "dayName": "الأربعاء",
+  "dayNo": 215,
+  "lessons": {
+   "tafsir": 174,
+   "hadith": 174,
+   "fikh": null,
+   "term": 15,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "سلم الوصول إلى علم الأصول",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-10-15",
+  "dayName": "الخميس",
+  "dayNo": 216,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": 130,
+   "term": null,
+   "sufi": 42,
+   "nahw": 17
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "التعرف لمذهب أهل التصوف",
+   "nahw": "قواعد اللغة العربية"
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-10-18",
+  "dayName": "الأحد",
+  "dayNo": 217,
+  "lessons": {
+   "tafsir": 175,
+   "hadith": 175,
+   "fikh": 131,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-10-19",
+  "dayName": "الإثنين",
+  "dayNo": 218,
+  "lessons": {
+   "tafsir": 176,
+   "hadith": 176,
+   "fikh": null,
+   "term": 16,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "سلم الوصول إلى علم الأصول",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-10-20",
+  "dayName": "الثلاثاء",
+  "dayNo": 219,
+  "lessons": {
+   "tafsir": 177,
+   "hadith": 177,
+   "fikh": 132,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-10-21",
+  "dayName": "الأربعاء",
+  "dayNo": 220,
+  "lessons": {
+   "tafsir": 178,
+   "hadith": 178,
+   "fikh": null,
+   "term": 17,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "سلم الوصول إلى علم الأصول",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-10-22",
+  "dayName": "الخميس",
+  "dayNo": 221,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": 133,
+   "term": null,
+   "sufi": 43,
+   "nahw": 18
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "التعرف لمذهب أهل التصوف",
+   "nahw": "قواعد اللغة العربية"
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-10-25",
+  "dayName": "الأحد",
+  "dayNo": 222,
+  "lessons": {
+   "tafsir": 179,
+   "hadith": 179,
+   "fikh": 134,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-10-26",
+  "dayName": "الإثنين",
+  "dayNo": 223,
+  "lessons": {
+   "tafsir": 180,
+   "hadith": 180,
+   "fikh": null,
+   "term": 18,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "سلم الوصول إلى علم الأصول",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-10-27",
+  "dayName": "الثلاثاء",
+  "dayNo": 224,
+  "lessons": {
+   "tafsir": 181,
+   "hadith": 181,
+   "fikh": 135,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-10-28",
+  "dayName": "الأربعاء",
+  "dayNo": 225,
+  "lessons": {
+   "tafsir": 182,
+   "hadith": 182,
+   "fikh": null,
+   "term": 19,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "سلم الوصول إلى علم الأصول",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-10-29",
+  "dayName": "الخميس",
+  "dayNo": 226,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": 136,
+   "term": null,
+   "sufi": 44,
+   "nahw": 19
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "التعرف لمذهب أهل التصوف",
+   "nahw": "قواعد اللغة العربية"
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-11-01",
+  "dayName": "الأحد",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر \nلعارض صحي بسيط للشيخ"
+ },
+ {
+  "date": "2026-11-02",
+  "dayName": "الإثنين",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر \nلعارض صحي بسيط للشيخ"
+ },
+ {
+  "date": "2026-11-03",
+  "dayName": "الثلاثاء",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر \nلعارض صحي بسيط للشيخ"
+ },
+ {
+  "date": "2026-11-04",
+  "dayName": "الأربعاء",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر \nلعارض صحي بسيط للشيخ"
+ },
+ {
+  "date": "2026-11-05",
+  "dayName": "الخميس",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر \nلعارض صحي بسيط للشيخ"
+ },
+ {
+  "date": "2026-11-08",
+  "dayName": "الأحد",
+  "dayNo": 227,
+  "lessons": {
+   "tafsir": 183,
+   "hadith": 183,
+   "fikh": 137,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-11-09",
+  "dayName": "الإثنين",
+  "dayNo": 228,
+  "lessons": {
+   "tafsir": 184,
+   "hadith": 184,
+   "fikh": null,
+   "term": 20,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "سلم الوصول إلى علم الأصول",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-11-10",
+  "dayName": "الثلاثاء",
+  "dayNo": 229,
+  "lessons": {
+   "tafsir": 185,
+   "hadith": 185,
+   "fikh": 138,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-11-11",
+  "dayName": "الأربعاء",
+  "dayNo": 230,
+  "lessons": {
+   "tafsir": 186,
+   "hadith": 186,
+   "fikh": null,
+   "term": 21,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "سلم الوصول إلى علم الأصول",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-11-12",
+  "dayName": "الخميس",
+  "dayNo": 231,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": 139,
+   "term": null,
+   "sufi": 45,
+   "nahw": 20
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "التعرف لمذهب أهل التصوف",
+   "nahw": "قواعد اللغة العربية"
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-11-15",
+  "dayName": "الأحد",
+  "dayNo": 232,
+  "lessons": {
+   "tafsir": 187,
+   "hadith": 187,
+   "fikh": 140,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-11-16",
+  "dayName": "الإثنين",
+  "dayNo": 233,
+  "lessons": {
+   "tafsir": 188,
+   "hadith": 188,
+   "fikh": null,
+   "term": 22,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "سلم الوصول إلى علم الأصول",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-11-17",
+  "dayName": "الثلاثاء",
+  "dayNo": 234,
+  "lessons": {
+   "tafsir": 189,
+   "hadith": 189,
+   "fikh": 141,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-11-18",
+  "dayName": "الأربعاء",
+  "dayNo": 235,
+  "lessons": {
+   "tafsir": 190,
+   "hadith": 190,
+   "fikh": null,
+   "term": 23,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "سلم الوصول إلى علم الأصول",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-11-19",
+  "dayName": "الخميس",
+  "dayNo": 236,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": 142,
+   "term": null,
+   "sufi": 46,
+   "nahw": 21
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "التعرف لمذهب أهل التصوف",
+   "nahw": "قواعد اللغة العربية"
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-11-22",
+  "dayName": "الأحد",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر - لسفر الشيخ"
+ },
+ {
+  "date": "2026-11-23",
+  "dayName": "الإثنين",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر - لسفر الشيخ"
+ },
+ {
+  "date": "2026-11-24",
+  "dayName": "الثلاثاء",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر - لسفر الشيخ"
+ },
+ {
+  "date": "2026-11-25",
+  "dayName": "الأربعاء",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر - لسفر الشيخ"
+ },
+ {
+  "date": "2026-11-26",
+  "dayName": "الخميس",
+  "dayNo": null,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": "توقف دروس الفجر - لسفر الشيخ"
+ },
+ {
+  "date": "2026-11-29",
+  "dayName": "الأحد",
+  "dayNo": 237,
+  "lessons": {
+   "tafsir": 191,
+   "hadith": 191,
+   "fikh": 143,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-11-30",
+  "dayName": "الإثنين",
+  "dayNo": 238,
+  "lessons": {
+   "tafsir": 192,
+   "hadith": 192,
+   "fikh": null,
+   "term": 24,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "سلم الوصول إلى علم الأصول",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-12-01",
+  "dayName": "الثلاثاء",
+  "dayNo": 239,
+  "lessons": {
+   "tafsir": 193,
+   "hadith": 193,
+   "fikh": 144,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-12-02",
+  "dayName": "الأربعاء",
+  "dayNo": 240,
+  "lessons": {
+   "tafsir": 194,
+   "hadith": 194,
+   "fikh": null,
+   "term": 25,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "",
+   "term": "سلم الوصول إلى علم الأصول",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-12-03",
+  "dayName": "الخميس",
+  "dayNo": 241,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": 145,
+   "term": null,
+   "sufi": 47,
+   "nahw": 22
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "التعرف لمذهب أهل التصوف",
+   "nahw": "قواعد اللغة العربية"
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-12-06",
+  "dayName": "الأحد",
+  "dayNo": 242,
+  "lessons": {
+   "tafsir": 195,
+   "hadith": 195,
+   "fikh": 146,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "كتاب تفسير آيات الأحكام",
+   "hadith": "طرح التثريب في شرح التقريب",
+   "fikh": "فتح المعين بشرح قرة العين",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-12-07",
+  "dayName": "الإثنين",
+  "dayNo": 243,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-12-08",
+  "dayName": "الثلاثاء",
+  "dayNo": 244,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-12-09",
+  "dayName": "الأربعاء",
+  "dayNo": 245,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-12-10",
+  "dayName": "الخميس",
+  "dayNo": 246,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-12-13",
+  "dayName": "الأحد",
+  "dayNo": 247,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-12-14",
+  "dayName": "الإثنين",
+  "dayNo": 248,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-12-15",
+  "dayName": "الثلاثاء",
+  "dayNo": 249,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-12-16",
+  "dayName": "الأربعاء",
+  "dayNo": 250,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-12-17",
+  "dayName": "الخميس",
+  "dayNo": 251,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-12-20",
+  "dayName": "الأحد",
+  "dayNo": 252,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-12-21",
+  "dayName": "الإثنين",
+  "dayNo": 253,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-12-22",
+  "dayName": "الثلاثاء",
+  "dayNo": 254,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-12-23",
+  "dayName": "الأربعاء",
+  "dayNo": 255,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-12-24",
+  "dayName": "الخميس",
+  "dayNo": 256,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-12-27",
+  "dayName": "الأحد",
+  "dayNo": 257,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-12-28",
+  "dayName": "الإثنين",
+  "dayNo": 258,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-12-29",
+  "dayName": "الثلاثاء",
+  "dayNo": 259,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-12-30",
+  "dayName": "الأربعاء",
+  "dayNo": 260,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2026-12-31",
+  "dayName": "الخميس",
+  "dayNo": 261,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2027-01-03",
+  "dayName": "الأحد",
+  "dayNo": 262,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2027-01-04",
+  "dayName": "الإثنين",
+  "dayNo": 263,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2027-01-05",
+  "dayName": "الثلاثاء",
+  "dayNo": 264,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2027-01-06",
+  "dayName": "الأربعاء",
+  "dayNo": 265,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ },
+ {
+  "date": "2027-01-07",
+  "dayName": "الخميس",
+  "dayNo": 266,
+  "lessons": {
+   "tafsir": null,
+   "hadith": null,
+   "fikh": null,
+   "term": null,
+   "sufi": null,
+   "nahw": null
+  },
+  "books": {
+   "tafsir": "",
+   "hadith": "",
+   "fikh": "",
+   "term": "",
+   "sufi": "",
+   "nahw": ""
+  },
+  "note": ""
+ }
+]
