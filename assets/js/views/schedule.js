@@ -1,6 +1,8 @@
 /* دروس الفجر — views/schedule.js
    شاشة «الجدول»: تقويم شهري (شبكة أو جدول) مع فلاتر اليوم والمادة والبحث،
-   ولوحة تفاصيل اليوم المحدد. */
+   ولوحة تفاصيل اليوم المحدد، وإنشاء/تعديل/حذف الأيام والدروس. */
+
+import { openForm, confirmDelete, toastUndo } from '../forms.js';
 
 const STYLE_ID = 'v-schedule-style';
 
@@ -210,7 +212,7 @@ const CSS = `
   line-height: 1.6;
 }
 .v-schedule .day-panel__lessons { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
-.v-schedule .drow { display: flex; gap: 9px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.v-schedule .drow { display: flex; align-items: flex-start; gap: 9px; padding: 9px 0; border-bottom: 1px solid var(--line); }
 .v-schedule .drow__no {
   display: grid;
   place-items: center;
@@ -224,7 +226,7 @@ const CSS = `
   font-size: 11.5px;
   font-variant-numeric: tabular-nums;
 }
-.v-schedule .drow__body { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.v-schedule .drow__body { display: flex; flex: 1 1 auto; flex-direction: column; gap: 1px; min-width: 0; }
 .v-schedule .drow__subject { font-size: 10.5px; color: var(--accent-ink, var(--muted)); }
 .v-schedule .drow__topic { font-size: 13.5px; line-height: 1.5; color: var(--ink); }
 .v-schedule .drow__topic.is-empty { color: var(--muted-2); }
@@ -238,6 +240,24 @@ const CSS = `
 .v-schedule .day-panel__prod .row { gap: 5px; }
 .v-schedule .day-panel__actions { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 2px; }
 .v-schedule .day-panel__actions .btn { flex: 1; }
+.v-schedule .day-panel__crud { display: flex; flex-wrap: wrap; gap: 6px; }
+.v-schedule .day-panel__crud .btn { flex: 1 1 auto; }
+.v-schedule .day-panel__crud .day-panel__delete { color: var(--danger); }
+.v-schedule .day-panel__crud .day-panel__delete:hover {
+  border-color: var(--danger);
+  background: var(--danger-tint);
+}
+.v-schedule .drow__acts { display: flex; flex: none; gap: 4px; }
+.v-schedule .drow__btn {
+  width: 28px;
+  height: 28px;
+  min-height: 28px;
+  border-radius: 8px;
+}
+.v-schedule .drow__btn .i { width: 15px; height: 15px; }
+.v-schedule .drow__btn.is-danger { color: var(--danger); }
+.v-schedule .day-panel__empty p { margin-bottom: 8px; }
+.v-schedule .sched-add { min-height: 38px; }
 .v-schedule .day-panel__empty { padding: 18px 0; text-align: center; color: var(--muted); font-size: 13px; }
 
 .v-schedule .sched-table { font-size: 13.5px; }
@@ -288,6 +308,7 @@ const CSS = `
   .v-schedule .sched-table td { white-space: normal; }
   .v-schedule .sched-table td.note-cell { max-width: none; }
   .v-schedule .day-panel__actions .btn { flex: 1 1 100%; }
+  .v-schedule .day-panel__crud .btn { flex: 1 1 100%; }
 }
 `;
 
@@ -295,6 +316,7 @@ let store = null;
 let el = null;
 let router = null;
 let fmt = null;
+let app = null; // ctx
 
 let rootEl = null;
 let styleEl = null;
@@ -362,6 +384,233 @@ function subjectName(key) {
 function subjectBook(key) {
   const subject = store.subject(key);
   return subject && subject.book ? subject.book : '';
+}
+
+/* ---------- نماذج الإنشاء والتعديل ---------- */
+
+function knownBooks() {
+  const books = new Set();
+  store.subjects.forEach((subject) => {
+    if (subject.book) books.add(String(subject.book).trim());
+  });
+  store.lessons.forEach((lesson) => {
+    const book = String(lesson.book || '').trim();
+    if (book) books.add(book);
+  });
+  return [...books].filter(Boolean).sort((a, b) => a.localeCompare(b, 'ar'));
+}
+
+function knownReciters() {
+  const reciters = new Set();
+  store.lessons.forEach((lesson) => {
+    const reciter = String(lesson.reciter || '').trim();
+    if (reciter) reciters.add(reciter);
+  });
+  return [...reciters].sort((a, b) => a.localeCompare(b, 'ar'));
+}
+
+function nextDayNo() {
+  let max = 0;
+  store.days.forEach((day) => {
+    const value = Number(day.day_no);
+    if (Number.isFinite(value) && value > max) max = value;
+  });
+  return max + 1;
+}
+
+function freeSubject(isoDate) {
+  const day = store.getDay(isoDate);
+  const used = new Set(day ? day.lessons.map((lesson) => lesson.subject) : []);
+  const free = store.subjects.find((subject) => !used.has(subject.key));
+  return free ? free.key : '';
+}
+
+/* forms.js لا يعيد عناصر التحكّم، فنربط «التاريخ ← اليوم» من الورقة المفتوحة. */
+function wireDayForm() {
+  const sheets = document.querySelectorAll('.modal.form-sheet');
+  const sheet = sheets.length ? sheets[sheets.length - 1] : null;
+  if (!sheet) return;
+  const dateInput = sheet.querySelector('input[name="date"]');
+  const weekday = sheet.querySelector('select[name="weekday"]');
+  if (!dateInput || !weekday) return;
+  const sync = () => {
+    const iso = String(dateInput.value || '');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return;
+    const name = store.weekday(iso);
+    if (name) weekday.value = name;
+  };
+  dateInput.addEventListener('input', sync);
+  dateInput.addEventListener('change', sync);
+  if (dateInput.value) sync();
+}
+
+function saveLesson(date, lesson, data) {
+  const payload = {
+    subject: data.subject,
+    no: data.no,
+    book: data.book,
+    topic: data.topic,
+    reciter: data.reciter,
+    url: data.url
+  };
+  const saved = lesson ? store.updateLesson(lesson.id, payload) : store.addLesson({ ...payload, date });
+  if (!saved) {
+    app.toast(lesson ? 'تعذّر حفظ التعديلات' : 'تعذّر إضافة الدرس', 'error');
+    return false;
+  }
+  const day = store.getDay(saved.date);
+  const same = day
+    ? day.lessons.filter((item) => item.subject === saved.subject && Number(item.no) === Number(saved.no))
+    : [];
+  if (same.length > 1) app.toast('يوجد أكثر من درس بنفس المادة والرقم في هذا اليوم', 'info');
+  app.toast(lesson ? 'تم تحديث الدرس' : 'تمت إضافة الدرس', 'ok');
+  return true;
+}
+
+function openLessonForm(date, lesson) {
+  const editing = Boolean(lesson);
+  openForm({
+    ctx: app,
+    title: editing ? 'تعديل الدرس' : 'إضافة درس',
+    subtitle: `${store.weekday(date)} · ${store.formatDate(date)}`,
+    fields: [
+      {
+        name: 'subject',
+        label: 'المادة',
+        type: 'select',
+        required: true,
+        options: store.subjects.map((subject) => ({ value: subject.key, label: subject.name }))
+      },
+      { name: 'no', label: 'رقم الدرس', type: 'number', required: true, min: 1, max: 999, step: 1 },
+      { name: 'book', label: 'الكتاب', type: 'text', datalist: knownBooks(), placeholder: 'اسم الكتاب' },
+      { name: 'topic', label: 'العنوان', type: 'textarea', rows: 3, placeholder: 'موضوع الدرس' },
+      { name: 'reciter', label: 'القارئ', type: 'text', datalist: knownReciters(), placeholder: 'اسم القارئ' },
+      { name: 'url', label: 'الرابط', type: 'url', placeholder: 'https://t.me/…' }
+    ],
+    values: editing
+      ? {
+        subject: lesson.subject,
+        no: lesson.no,
+        book: lesson.book || '',
+        topic: lesson.topic || '',
+        reciter: lesson.reciter || '',
+        url: lesson.url || ''
+      }
+      : { subject: freeSubject(date), no: '', book: '', topic: '', reciter: '', url: '' },
+    submitLabel: editing ? 'حفظ التعديلات' : 'إضافة الدرس',
+    onSubmit: (data) => saveLesson(date, lesson, data)
+  });
+}
+
+async function deleteLessonRow(lesson) {
+  const ok = await confirmDelete({
+    ctx: app,
+    title: 'حذف الدرس',
+    message: 'سيُحذف هذا الدرس من هذا اليوم.',
+    detail: `${subjectName(lesson.subject)} · الدرس ${fmt(lesson.no)}`,
+    onConfirm: () => { store.deleteLesson(lesson.id); }
+  });
+  if (!ok) return;
+  toastUndo(app, 'تم حذف الدرس', () => { store.undo(); });
+}
+
+function openDayForm(day) {
+  const editing = Boolean(day);
+  const values = editing
+    ? {
+      date: day.date,
+      weekday: day.weekday,
+      day_no: day.day_no,
+      note: day.note || '',
+      has_lesson: store.production(day.date).has_lesson
+    }
+    : { date: '', weekday: '', day_no: nextDayNo(), note: '', has_lesson: true };
+
+  openForm({
+    ctx: app,
+    title: editing ? 'تعديل اليوم' : 'إضافة يوم',
+    subtitle: editing
+      ? `${store.weekday(day.date)} · ${store.formatDate(day.date)}`
+      : 'أنشئ يومًا جديدًا في الجدول.',
+    fields: [
+      {
+        name: 'date',
+        label: 'التاريخ',
+        type: 'date',
+        required: !editing,
+        disabled: editing,
+        help: editing ? 'لا يمكن تغيير تاريخ اليوم بعد إنشائه.' : 'اختر تاريخ اليوم الجديد.'
+      },
+      {
+        name: 'weekday',
+        label: 'اليوم',
+        type: 'select',
+        options: WEEKDAYS.map((name) => ({ value: name, label: name })),
+        help: 'يُملأ تلقائيًا من التاريخ.'
+      },
+      { name: 'day_no', label: 'رقم اليوم', type: 'number', required: true, min: 1, max: 999, step: 1 },
+      { name: 'note', label: 'ملاحظات', type: 'textarea', rows: 3 },
+      { name: 'has_lesson', label: 'يوجد درس', type: 'switch' }
+    ],
+    values,
+    submitLabel: editing ? 'حفظ التعديلات' : 'إضافة اليوم',
+    onSubmit: (data) => {
+      const iso = String(editing ? day.date : data.date || '');
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) {
+        app.toast('اختر تاريخًا صحيحًا', 'error');
+        return false;
+      }
+      const weekdayName = String(data.weekday || '').trim() || store.weekday(iso);
+      if (editing) {
+        const updated = store.updateDay(iso, {
+          weekday: weekdayName,
+          day_no: data.day_no,
+          note: data.note
+        });
+        if (!updated) {
+          app.toast('تعذّر تحديث اليوم', 'error');
+          return false;
+        }
+        store.updateProduction(iso, { has_lesson: Boolean(data.has_lesson) });
+        app.toast('تم تحديث اليوم', 'ok');
+        return true;
+      }
+      if (store.getDay(iso)) {
+        app.toast('هذا اليوم موجود في الجدول مسبقًا', 'error');
+        return false;
+      }
+      const created = store.addDay({
+        date: iso,
+        weekday: weekdayName,
+        day_no: data.day_no,
+        note: data.note
+      });
+      if (!created) {
+        app.toast('تعذّر إنشاء اليوم', 'error');
+        return false;
+      }
+      store.updateProduction(iso, { has_lesson: Boolean(data.has_lesson) });
+      app.toast('تمت إضافة اليوم', 'ok');
+      go({ ...state, month: iso.slice(0, 7), date: iso });
+      return true;
+    }
+  });
+  wireDayForm();
+}
+
+async function deleteDayRecord(day) {
+  const count = day.lessons ? day.lessons.length : 0;
+  const ok = await confirmDelete({
+    ctx: app,
+    title: 'حذف اليوم',
+    message: count
+      ? 'سيُحذف هذا اليوم مع كل دروسه من الجدول.'
+      : 'سيُحذف هذا اليوم من الجدول.',
+    detail: `${store.weekday(day.date)} · ${store.formatDate(day.date)}${count ? ` — ${fmt(count)} دروس` : ''}`,
+    onConfirm: () => { store.deleteDay(day.date); }
+  });
+  if (!ok) return;
+  toastUndo(app, 'تم حذف اليوم', () => { store.undo(); });
 }
 
 function hasFilters(current) {
@@ -465,8 +714,9 @@ function monthTotals(monthDays) {
 
 function productionTone(day) {
   if (!day) return { tone: 'idle', label: 'لا بيانات' };
-  if (!day.lessons.length) return { tone: 'idle', label: 'لا دروس' };
   const production = store.production(day.date);
+  if (!production.has_lesson) return { tone: 'idle', label: 'لا يوجد درس' };
+  if (!day.lessons.length) return { tone: 'idle', label: 'لا دروس' };
   if (production.published) return { tone: 'ok', label: 'تم النشر' };
   if (production.edited || production.uploaded) return { tone: 'warn', label: 'قيد الإنتاج' };
   return { tone: 'late', label: 'بانتظار المونتاج' };
@@ -540,6 +790,12 @@ function buildHead() {
 
   nav.append(prev, current, next, input);
   tools.append(nav);
+
+  const rulesBtn = el('button', { class: 'btn btn-primary btn-sm sched-add', type: 'button' },
+    icon('i-edit'), 'قواعد السلسلة');
+  rulesBtn.addEventListener('click', () => app.router.go('rules'));
+  tools.append(rulesBtn);
+
   head.append(tools);
   return head;
 }
@@ -800,6 +1056,21 @@ function buildDayPanel(days) {
   const note = store.note(day.date);
   if (note) panel.append(el('p', { class: 'day-panel__note' }, note));
 
+  const crud = el('div', { class: 'day-panel__crud' });
+  const addLesson = el('button', { class: 'btn btn-primary btn-sm', type: 'button' },
+    icon('i-plus'), 'إضافة درس');
+  addLesson.addEventListener('click', () => openLessonForm(day.date, null));
+  const editDay = el('button', { class: 'btn btn-ghost btn-sm', type: 'button' },
+    icon('i-edit'), 'تعديل اليوم');
+  editDay.addEventListener('click', () => openDayForm(day));
+  const deleteDay = el('button', {
+    class: 'btn btn-ghost btn-sm day-panel__delete',
+    type: 'button'
+  }, icon('i-trash'), 'حذف اليوم');
+  deleteDay.addEventListener('click', () => deleteDayRecord(day));
+  crud.append(addLesson, editDay, deleteDay);
+  panel.append(crud);
+
   if (day.lessons.length) {
     const list = el('div', { class: 'day-panel__lessons' });
     day.lessons.forEach((lesson) => {
@@ -812,12 +1083,36 @@ function buildDayPanel(days) {
       const book = lesson.book || subjectBook(lesson.subject);
       const metaParts = [book, lesson.reciter].filter(Boolean);
       if (metaParts.length) body.append(el('span', { class: 'drow__meta' }, metaParts.join(' · ')));
-      row.append(body);
+
+      const acts = el('div', { class: 'drow__acts' });
+      const editLesson = el('button', {
+        class: 'icon-btn drow__btn',
+        type: 'button',
+        'aria-label': `تعديل درس ${subjectName(lesson.subject)}`,
+        title: 'تعديل الدرس'
+      }, icon('i-edit'));
+      editLesson.addEventListener('click', () => openLessonForm(day.date, lesson));
+      const removeLesson = el('button', {
+        class: 'icon-btn drow__btn is-danger',
+        type: 'button',
+        'aria-label': `حذف درس ${subjectName(lesson.subject)}`,
+        title: 'حذف الدرس'
+      }, icon('i-trash'));
+      removeLesson.addEventListener('click', () => deleteLessonRow(lesson));
+      acts.append(editLesson, removeLesson);
+
+      row.append(body, acts);
       list.append(row);
     });
     panel.append(list);
   } else {
-    panel.append(el('p', { class: 'day-panel__empty' }, 'لا توجد دروس في هذا اليوم.'));
+    const empty = el('div', { class: 'day-panel__empty' });
+    empty.append(el('p', null, 'لا توجد دروس في هذا اليوم'));
+    const emptyAdd = el('button', { class: 'btn btn-primary btn-sm', type: 'button' },
+      icon('i-plus'), 'إضافة درس');
+    emptyAdd.addEventListener('click', () => openLessonForm(day.date, null));
+    empty.append(emptyAdd);
+    panel.append(empty);
   }
 
   const prodBlock = el('div', { class: 'day-panel__prod' });
@@ -944,6 +1239,7 @@ export default {
   icon: 'i-schedule',
 
   mount(root, ctx) {
+    app = ctx;
     store = ctx.store;
     el = ctx.el;
     router = ctx.router;
@@ -978,5 +1274,6 @@ export default {
     bodyEl = null;
     countsActive = null;
     countsLessons = null;
+    app = null;
   }
 };

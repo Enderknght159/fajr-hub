@@ -1,7 +1,10 @@
 /* دروس الفجر — views/media.js
    شاشة «الخطب والفتاوى»: تبويبان (خطب الجمعة / أرشيف الفتاوى) مع بحث عربي مُطبَّع،
-   فلاتر مشتقّة من البيانات نفسها، ترقيم صفحات، وحالة محفوظة في رابط الصفحة.
+   فلاتر مشتقّة من البيانات نفسها، ترقيم صفحات، وحالة محفوظة في رابط الصفحة،
+   وإضافة وتعديل وحذف عبر صندوق النماذج المشترك (forms.js).
    كل نص من البيانات يُدرج كعُقد نصّية، والتظليل يُبنى عقدةً بعقدة. */
+
+import { openForm, confirmDelete, toastUndo } from '../forms.js';
 
 const STYLE_ID = 'v-media-style';
 const PAGE_SIZE = { sermons: 20, fatwas: 30 };
@@ -30,7 +33,11 @@ const board = {
   fatwas: freshFatwas()
 };
 
-const ui = { panel: null, toolbar: null, results: null, tabs: [] };
+/* سجلات أُضيفت للتوّ: تُعرض أولًا ولا يحجبها الفلتر الحالي. */
+const pinned = { sermons: new Set(), fatwas: new Set() };
+
+const ui = { panel: null, toolbar: null, results: null, tabs: [], summary: null, unsub: null };
+let refreshFrame = 0;
 
 /* ---------- الحالة ---------- */
 
@@ -342,6 +349,190 @@ function parseAxes(value) {
     .filter(Boolean);
 }
 
+/* ---------- الإضافة والتعديل ---------- */
+
+function monthFromDate(iso) {
+  const index = Number(String(iso || '').slice(5, 7)) - 1;
+  return AR_MONTHS[index] || '';
+}
+
+function preacherNames() {
+  const counts = countBy(app.store.sermons || [], (item) => item.preacher);
+  return [...counts.keys()].sort(byCount(counts));
+}
+
+function categoryChoices(current) {
+  const names = new Set();
+  (app.store.fatwas || []).forEach((item) => {
+    if (item.category) names.add(item.category);
+  });
+  if (current) names.add(current);
+  names.delete('أخرى');
+  const list = [...names].sort((a, b) => String(a).localeCompare(String(b), 'ar'));
+  list.push('أخرى');
+  return list.map((name) => ({ value: name, label: name }));
+}
+
+function sermonFields() {
+  return [
+    { name: 'date', label: 'التاريخ', type: 'date', required: true },
+    { name: 'month', label: 'الشهر', type: 'text', help: 'يُملأ تلقائيًا من التاريخ ويمكن تعديله.' },
+    { name: 'preacher', label: 'الخطيب', type: 'text', datalist: preacherNames() },
+    { name: 'title', label: 'عنوان الخطبة', type: 'text', required: true },
+    { name: 'idea', label: 'فكرة الخطبة', type: 'text' },
+    { name: 'link', label: 'رابط الخطبة', type: 'url', placeholder: 'https://…' },
+    {
+      name: 'axes', label: 'محاور الخطبة', type: 'textarea', rows: 4,
+      help: 'كل محور في سطر؛ ويمكن أن يبدأ المحور بنقطة.'
+    }
+  ];
+}
+
+function fatwaFields(item) {
+  return [
+    { name: 'date', label: 'التاريخ', type: 'date', required: true },
+    { name: 'no', label: 'رقم الدرس', type: 'text', placeholder: 'درس الفتوى' },
+    { name: 'mufti', label: 'المفتي', type: 'text' },
+    { name: 'text', label: 'نص السؤال / الفتوى', type: 'textarea', rows: 4, required: true },
+    {
+      name: 'category', label: 'التصنيف الرئيسي', type: 'select',
+      options: categoryChoices(item && item.category)
+    },
+    { name: 'subcategory', label: 'التصنيف الفرعي', type: 'text' },
+    { name: 'summary', label: 'خلاصة الجواب', type: 'textarea', rows: 3 },
+    { name: 'link', label: 'رابط المقطع', type: 'url', placeholder: 'https://…' }
+  ];
+}
+
+/* صندوق النماذج يبني حقوله متزامنًا، فيمكن ربط الشهر بالتاريخ بعده. */
+function bindMonthFromDate() {
+  const sheets = document.querySelectorAll('#modal-host .form-sheet');
+  const sheet = sheets.length ? sheets[sheets.length - 1] : null;
+  if (!sheet) return;
+  const dateInput = sheet.querySelector('.form-field[data-field="date"] input');
+  const monthInput = sheet.querySelector('.form-field[data-field="month"] input');
+  if (!dateInput || !monthInput) return;
+  dateInput.addEventListener('change', () => {
+    const name = monthFromDate(dateInput.value);
+    if (name) monthInput.value = name;
+  });
+}
+
+function openSermonForm(item) {
+  const editing = Boolean(item);
+  openForm({
+    ctx: app,
+    title: editing ? 'تعديل الخطبة' : 'إضافة خطبة',
+    values: editing ? item : { date: app.store.todayISO() },
+    fields: sermonFields(),
+    submitLabel: editing ? 'حفظ التعديلات' : 'حفظ الخطبة',
+    onSubmit(data) {
+      const payload = {
+        date: data.date,
+        month: data.month || monthFromDate(data.date),
+        preacher: data.preacher,
+        title: data.title,
+        idea: data.idea,
+        link: data.link,
+        axes: data.axes
+      };
+      const saved = editing
+        ? app.store.updateSermon(item.id, payload)
+        : app.store.addSermon(payload);
+      if (!saved) {
+        app.toast(editing ? 'تعذّر حفظ التعديلات' : 'تعذّر حفظ الخطبة', 'error');
+        return false;
+      }
+      if (!editing) pinned.sermons.add(saved.id);
+      app.toast('تم الحفظ', 'ok');
+      rebuildPanel();
+      return true;
+    }
+  });
+  bindMonthFromDate();
+}
+
+function openFatwaForm(item) {
+  const editing = Boolean(item);
+  openForm({
+    ctx: app,
+    title: editing ? 'تعديل الفتوى' : 'إضافة فتوى',
+    values: editing ? item : { date: app.store.todayISO(), no: 'درس الفتوى' },
+    fields: fatwaFields(item),
+    submitLabel: editing ? 'حفظ التعديلات' : 'حفظ الفتوى',
+    onSubmit(data) {
+      const saved = editing
+        ? app.store.updateFatwa(item.id, data)
+        : app.store.addFatwa(data);
+      if (!saved) {
+        app.toast(editing ? 'تعذّر حفظ التعديلات' : 'تعذّر حفظ الفتوى', 'error');
+        return false;
+      }
+      if (!editing) pinned.fatwas.add(saved.id);
+      app.toast('تم الحفظ', 'ok');
+      rebuildPanel();
+      return true;
+    }
+  });
+}
+
+async function deleteSermon(item) {
+  const ok = await confirmDelete({
+    ctx: app,
+    title: 'حذف الخطبة',
+    message: 'ستُحذف هذه الخطبة من الأرشيف. يمكن التراجع بعد الحذف.',
+    detail: item.title || item.date,
+    onConfirm: () => {
+      if (!app.store.deleteSermon(item.id)) throw new Error('تعذّر حذف الخطبة');
+    }
+  });
+  if (!ok) return;
+  pinned.sermons.delete(item.id);
+  rebuildPanel();
+  toastUndo(app, 'تم حذف الخطبة', () => {
+    if (app.store.undo()) rebuildPanel();
+  });
+}
+
+async function deleteFatwa(item) {
+  const ok = await confirmDelete({
+    ctx: app,
+    title: 'حذف الفتوى',
+    message: 'ستُحذف هذه الفتوى من الأرشيف. يمكن التراجع بعد الحذف.',
+    detail: item.text || item.date,
+    onConfirm: () => {
+      if (!app.store.deleteFatwa(item.id)) throw new Error('تعذّر حذف الفتوى');
+    }
+  });
+  if (!ok) return;
+  pinned.fatwas.delete(item.id);
+  rebuildPanel();
+  toastUndo(app, 'تم حذف الفتوى', () => {
+    if (app.store.undo()) rebuildPanel();
+  });
+}
+
+function cardActions(tab, item) {
+  const group = el('div', { class: 'm-card__actions' });
+  const edit = el('button', {
+    class: 'btn btn-xs btn-ghost m-icon-btn', type: 'button', title: 'تعديل', 'aria-label': 'تعديل'
+  }, icon('i-edit'));
+  edit.addEventListener('click', () => {
+    if (tab === 'sermons') openSermonForm(item);
+    else openFatwaForm(item);
+  });
+  const remove = el('button', {
+    class: 'btn btn-xs btn-ghost m-icon-btn m-icon-btn--danger',
+    type: 'button', title: 'حذف', 'aria-label': 'حذف'
+  }, icon('i-trash'));
+  remove.addEventListener('click', () => {
+    if (tab === 'sermons') deleteSermon(item);
+    else deleteFatwa(item);
+  });
+  group.append(edit, remove);
+  return group;
+}
+
 /* ---------- البطاقات ---------- */
 
 function sermonCard(item, tokens) {
@@ -349,6 +540,7 @@ function sermonCard(item, tokens) {
   const meta = el('div', { class: 'm-card__meta' });
   meta.append(dateTag(item.date));
   if (item.preacher) meta.append(el('span', { class: 'm-preacher' }, highlight(item.preacher, tokens)));
+  meta.append(cardActions('sermons', item));
   card.append(meta);
 
   card.append(el('h3', { class: 'm-card__title' }, highlight(item.title || 'بدون عنوان', tokens)));
@@ -376,6 +568,7 @@ function fatwaCard(item, tokens) {
   const meta = el('div', { class: 'm-card__meta' });
   meta.append(categoryBadge(item.category), dateTag(item.date));
   if (item.mufti) meta.append(el('span', null, highlight(item.mufti, tokens)));
+  meta.append(cardActions('fatwas', item));
   card.append(meta);
 
   card.append(el('p', { class: 'm-ftext' }, highlight(item.text || '—', tokens)));
@@ -416,6 +609,14 @@ function emptyState(tab) {
     const clear = el('button', { class: 'btn btn-ghost btn-sm', type: 'button' }, icon('i-close'), 'مسح الفلاتر');
     clear.addEventListener('click', () => clearFilters(tab));
     box.append(clear);
+  } else {
+    const add = el('button', { class: 'btn btn-primary btn-sm', type: 'button' },
+      icon('i-plus'), el('span', null, tab === 'sermons' ? 'إضافة خطبة' : 'إضافة فتوى'));
+    add.addEventListener('click', () => {
+      if (tab === 'sermons') openSermonForm();
+      else openFatwaForm();
+    });
+    box.append(add);
   }
   return box;
 }
@@ -450,10 +651,19 @@ function loadMoreRow(tab, shown, total) {
   return row;
 }
 
+function pinnedFirst(list, set) {
+  if (!set.size) return list;
+  const front = [];
+  const rest = [];
+  list.forEach((item) => (set.has(item.id) ? front : rest).push(item));
+  return front.concat(rest);
+}
+
 function renderSermons() {
   const conf = board.sermons;
   const tokens = queryTokens(conf.q);
-  const list = sortedSermons().filter((item) => sermonMatches(item, conf, tokens));
+  const matched = sortedSermons().filter((item) => pinned.sermons.has(item.id) || sermonMatches(item, conf, tokens));
+  const list = pinnedFirst(matched, pinned.sermons);
   const visible = list.slice(0, conf.limit);
 
   ui.results.textContent = '';
@@ -474,7 +684,8 @@ function renderFatwas() {
   const conf = board.fatwas;
   const tokens = queryTokens(conf.q);
   const all = sortedFatwas();
-  const list = all.filter((item) => fatwaMatches(item, conf, tokens));
+  const matched = all.filter((item) => pinned.fatwas.has(item.id) || fatwaMatches(item, conf, tokens));
+  const list = pinnedFirst(matched, pinned.fatwas);
   const visible = list.slice(0, conf.limit);
 
   ui.results.textContent = '';
@@ -533,6 +744,7 @@ function searchField(conf, placeholder) {
   input.addEventListener('input', () => {
     conf.q = input.value;
     conf.limit = PAGE_SIZE[board.tab];
+    pinned[board.tab].clear();
     if (queueRender) queueRender();
     if (queueUrl) queueUrl();
   });
@@ -556,6 +768,7 @@ function addSelect(container, { key, label, entries, placeholder, conf, onPick }
 
 function onFilterChange(conf) {
   conf.limit = PAGE_SIZE[board.tab];
+  pinned[board.tab].clear();
   renderResults();
   if (queueUrl) queueUrl();
 }
@@ -605,19 +818,49 @@ function buildToolbar() {
   }
 
   const actions = el('div', { class: 'm-actions' });
+  const add = el('button', { class: 'btn btn-primary btn-sm', type: 'button' },
+    icon('i-plus'), el('span', null, board.tab === 'sermons' ? 'إضافة خطبة' : 'إضافة فتوى'));
+  add.addEventListener('click', () => {
+    if (board.tab === 'sermons') openSermonForm();
+    else openFatwaForm();
+  });
   const clear = el('button', { class: 'btn btn-ghost btn-sm', type: 'button' },
     icon('i-close'), el('span', null, 'مسح الفلاتر'));
   clear.addEventListener('click', () => clearFilters(board.tab));
-  actions.append(clear);
+  actions.append(add, clear);
   wrap.append(actions);
   return wrap;
 }
 
+function refreshCounts() {
+  const sermons = (app.store.sermons || []).length;
+  const fatwas = (app.store.fatwas || []).length;
+  ui.tabs.forEach((button) => {
+    const count = button.dataset.tab === 'fatwas' ? fatwas : sermons;
+    const node = button.querySelector('.m-count');
+    if (node) node.textContent = app.fmt(count);
+  });
+  if (ui.summary) {
+    ui.summary.textContent = `أرشيف جامع الشيخ عبد الكريم الرفاعي: ${app.fmt(sermons)} خطبة جمعة `
+      + `و${app.fmt(fatwas)} فتوى، مع بحث وفلاتر.`;
+  }
+}
+
 function rebuildPanel() {
-  if (!ui.toolbar || !ui.results) return;
+  if (!app || !ui.toolbar || !ui.results) return;
+  refreshCounts();
   ui.toolbar.textContent = '';
   ui.toolbar.append(buildToolbar());
   renderResults();
+}
+
+/* تغيير المتجر (حفظ/حذف/تراجع) يعيد بناء اللوحة مرة واحدة في الإطار التالي. */
+function scheduleRefresh() {
+  if (refreshFrame) return;
+  refreshFrame = requestAnimationFrame(() => {
+    refreshFrame = 0;
+    rebuildPanel();
+  });
 }
 
 function clearFilters(tab) {
@@ -625,6 +868,7 @@ function clearFilters(tab) {
   Object.assign(board[tab], tab === 'sermons'
     ? freshSermons()
     : freshFatwas());
+  pinned[tab].clear();
   rebuildPanel();
   writeUrl();
   const input = ui.panel && ui.panel.querySelector('.m-search .input');
@@ -662,10 +906,11 @@ function buildShell() {
   const fatwas = (app.store.fatwas || []).length;
   const view = el('div', { class: 'v-media' });
 
+  ui.summary = el('p', { class: 'muted' },
+    `أرشيف جامع الشيخ عبد الكريم الرفاعي: ${app.fmt(sermons)} خطبة جمعة و${app.fmt(fatwas)} فتوى، مع بحث وفلاتر.`);
   view.append(el('header', { class: 'm-head' },
     el('h1', null, 'الخطب والفتاوى'),
-    el('p', { class: 'muted' },
-      `أرشيف جامع الشيخ عبد الكريم الرفاعي: ${app.fmt(sermons)} خطبة جمعة و${app.fmt(fatwas)} فتوى، مع بحث وفلاتر.`)
+    ui.summary
   ));
 
   ui.tabs = [
@@ -724,6 +969,11 @@ const STYLES = `
 }
 .v-media .m-search .input { padding-inline-start: 40px; }
 .v-media .m-actions { grid-column: 1 / -1; display: flex; justify-content: flex-end; }
+.v-media .m-card__actions { display: inline-flex; align-items: center; gap: 4px; margin-inline-start: auto; }
+.v-media .m-icon-btn { width: 32px; height: 32px; padding: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 9px; }
+.v-media .m-icon-btn .i { width: 16px; height: 16px; }
+.v-media .m-icon-btn--danger { color: var(--danger); }
+.v-media .m-icon-btn--danger:hover { background: rgba(180,68,47,.08); }
 .v-media .m-results { display: flex; flex-direction: column; gap: 12px; outline: none; }
 .v-media .m-note { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .v-media .m-kpi {
@@ -834,8 +1084,13 @@ function mount(root, ctx) {
   injectStyles();
 
   ui.tabs = [];
+  pinned.sermons.clear();
+  pinned.fatwas.clear();
+  refreshFrame = 0;
   root.append(buildShell());
   rebuildPanel();
+
+  ui.unsub = app.store.subscribe(scheduleRefresh);
 
   if (!/[?&]tab=/.test(String(location.hash || ''))) writeUrl();
 
@@ -850,12 +1105,19 @@ function mount(root, ctx) {
 function unmount() {
   if (queueRender && queueRender.cancel) queueRender.cancel();
   if (queueUrl && queueUrl.cancel) queueUrl.cancel();
+  if (refreshFrame) cancelAnimationFrame(refreshFrame);
+  refreshFrame = 0;
+  if (typeof ui.unsub === 'function') ui.unsub();
+  ui.unsub = null;
   queueRender = null;
   queueUrl = null;
   ui.panel = null;
   ui.toolbar = null;
   ui.results = null;
+  ui.summary = null;
   ui.tabs = [];
+  pinned.sermons.clear();
+  pinned.fatwas.clear();
   app = null;
   el = null;
   h = null;

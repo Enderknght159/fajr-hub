@@ -179,4 +179,103 @@ Every screen must be usable at 360px width.
 - Generate a التفسير thumbnail and compare its layout with
   `telegram data parser/docs/sources/التفسير_6-12-2026.png`; the sample's lesson number (47) is
   illustrative, not the sheet value for that date.
+
+---
+
+# v2 — Full CRUD + forms + card template
+
+## Stable IDs (added to `data/app-data.json` by `tools/build_data.py`)
+- `day.id` = date.
+- `day.lessons[].id` = `l-<date>-<subject>-<no>`; if that repeats on the same day, append `-2`, `-3`.
+- `sermons[].id` = `s-<date>-<8-char hash of title>`.
+- `fatwas[].id` = `f-<date>-<8-char hash of text>`.
+- `production.has_lesson` = boolean. Default true when the day has lessons or `status` contains «يوجد»;
+  false otherwise. Keep `status` in sync (`يوجد درس` / `لا يوجد درس`).
+
+## Overlay v2 (`localStorage['fajr.hub.overlay.v2']`)
+```json
+{
+  "version": 2,
+  "days": { "2026-12-13": { "note": "", "weekday": "الأحد", "day_no": 246, "deleted": false } },
+  "production": { "2026-12-13": { "has_lesson": true, "edited": true } },
+  "slots": { "2026-12-13": [ { "subject": "tafsir", "no": 198, "edited": true } ] },
+  "lessons": { "l-2026-12-13-tafsir-198": { "date": "...", "subject": "tafsir", "no": 198, "...": "..." } },
+  "lessonDeletes": ["l-..."],
+  "sermons": { "s-...": { "...": "..." } },
+  "sermonDeletes": ["s-..."],
+  "fatwas": { "f-...": { "...": "..." } },
+  "fatwaDeletes": ["f-..."],
+  "editors": null,
+  "prefs": { "hiddenSubjects": [] }
+}
+```
+- Migrate v1 (`fajr.hub.overlay.v1`): production/slots/prefs verbatim; `notes[iso]` → `days[iso].note`.
+- `store.days`, `.lessons`, `.sermons`, `.fatwas`, `.editors` are **derived** from base + overlay on every
+  mutation (325 days/748 lessons is cheap), excluding deleted records and deleted days.
+- New records get `id = 'x-' + crypto.randomUUID()`.
+- Every mutation pushes the previous overlay JSON onto an in-memory undo stack (max 20).
+- `store.exportOverlay()` returns v2 JSON; `importOverlay` accepts v1/v2.
+
+## Store v2 API (additive; keep every existing method)
+```js
+addDay({date, weekday, day_no, note}) -> day
+updateDay(date, patch) -> day
+deleteDay(date)                 // soft delete; also hides its lessons
+addLesson({date, subject, no, book, topic, reciter, url}) -> lesson
+updateLesson(id, patch) -> lesson
+deleteLesson(id)
+updateProduction(date, patch)   // includes has_lesson
+setSlot(date, index, patch)
+addSermon(data) -> sermon
+updateSermon(id, patch) -> sermon
+deleteSermon(id)
+addFatwa(data) -> fatwa
+updateFatwa(id, patch) -> fatwa
+deleteFatwa(id)
+setEditors(list) / addEditor(name) / renameEditor(old, new) / deleteEditor(name)
+snapshot() -> string            // current overlay JSON
+undo() -> boolean               // restore last snapshot
+resetOverlay()
+```
+
+## `assets/js/forms.js` — shared CRUD UX kit
+Exports:
+```js
+openForm({ ctx, title, subtitle, fields, values, submitLabel, onSubmit, danger, wide }) -> { close }
+confirmDelete({ ctx, title, message, detail, onConfirm })
+toastUndo(ctx, message, onUndo)      // toast with «تراجع»
+```
+Field spec: `{ name, label, type, required, help, placeholder, options, min, max, step, rows, datalist, disabled }`.
+Types: `text`, `textarea`, `number`, `date`, `select`, `switch`, `url`, `tel`.
+Behavior:
+- Modal on desktop, bottom sheet under 640px; sticky footer; scrollable body.
+- 1 column on mobile, 2 columns for short fields on desktop (name/date, number/subject).
+- Inline validation on submit; required mark; focus first invalid; error text under the field.
+- Submit button shows «جارٍ الحفظ…» and is disabled while `onSubmit` runs; `onSubmit` may return `false` to keep open.
+- Conflict warnings: if a lesson for (date, subject) already exists, show a non-blocking warning.
+- `Ctrl/Cmd+Enter` submits; `Esc` cancels. Accessible labels, `aria-invalid`, `aria-describedby`.
+- Destructive actions: danger button + typed confirmation only for deleting a whole day with lessons.
+- Forms must never inject user text through innerHTML.
+
+## UX rules for the CRUD screens
+- Every list screen gets a primary «إضافة» button in its toolbar; every row/card gets edit + delete actions.
+- Delete always confirms, then shows an undo toast («تم الحذف — تراجع»).
+- Save shows a toast and closes the form; the list updates without a full reload.
+- The production screen shows a prominent **switch** «يوجد درس / لا يوجد درس» per day (replaces the status text). Turning it off disables the stage toggles and shows «لا يوجد درس» in schedule/today.
+- Empty states always include a CTA to add the first record.
+- No `innerHTML` with data; no `transition: all`; flat colors; 360px first.
+
+## Card template (photo + book cover)
+`assets/js/cards.js` + cleaned plates in `assets/cards/<subject>.webp` (1920×1078).
+```js
+preloadCards(); renderCard(canvas, { subjectKey, lessonNo, dateISO, title, bookTitle, scale });
+cardFilenameFor({subjectKey,dateISO}); downloadCardOne(); downloadCardsZip();
+```
+- Template family selector in the thumbs screen: «القوالب الخضراء» / «بطاقة البث».
+- Dynamic: lesson number (top-left), title split into the subject's gold bubbles, date and lesson in the
+  bottom pills. Static: sheikh photo, background, book cover, subject pill, book title/author.
+- أصول الفقه uses the مصطلح plate with a generated right panel (safe panel replacement) and its own book.
+- Nahw cycle 2 (book changed) uses the same panel replacement.
+- Title overflow: shrink to fit, then truncate with «…»; never overflow the bubble.
+
 - 360px and 1440px layouts both pass.

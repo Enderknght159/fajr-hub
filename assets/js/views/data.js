@@ -1,9 +1,11 @@
 /* دروس الفجر — views/data.js
-   «البيانات»: حالة المصدر، النسخ الاحتياطي المحلي، التصدير، وخطة الكتابة إلى Google Sheets. */
+   «البيانات»: حالة المصدر، إدارة المونتيرين، التعديلات المحلية (تراجع/مسح/تصدير/استيراد)،
+   تصدير CSV، وخطة الكتابة إلى Google Sheets. */
 
-const OVERLAY_KEY = 'fajr.hub.overlay.v1';
+import { openForm, confirmDelete, toastUndo } from '../forms.js';
+
 const SAVE_KEY = 'fajr.hub.data.saved.v1';
-const VERSION = '1.0.0';
+const VERSION = '2.0.0';
 const GITHUB_URL = 'https://github.com/Enderknght159/fajr-hub';
 
 const STYLE = `
@@ -16,8 +18,12 @@ const STYLE = `
 .v-data__head p { margin-top: 2px; font-size: 13px; }
 .v-data__toolbar { margin: 0; }
 .v-data__card { display: flex; flex-direction: column; gap: 12px; }
-.v-data__card > .card__head { margin-bottom: 0; }
+.v-data__card > .card__head { margin-bottom: 0; flex-wrap: wrap; }
 .v-data__card > .card__head .section-title { margin-bottom: 0; }
+.v-data__head-main {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+  min-width: 0;
+}
 .v-data__lead { margin: 0; font-size: 13px; line-height: 1.75; color: var(--muted); }
 .v-data__facts { display: flex; flex-wrap: wrap; gap: 10px 28px; }
 .v-data__fact { display: flex; flex-direction: column; gap: 2px; min-width: 150px; }
@@ -80,6 +86,31 @@ const STYLE = `
 .v-data__actions .btn { flex: 1 1 170px; }
 .v-data__btn-danger { color: var(--danger); border-color: rgba(180, 68, 47, .35); }
 .v-data__btn-danger:hover { background: var(--danger-tint); border-color: var(--danger); }
+.v-data__btn-danger:disabled { color: var(--muted); border-color: var(--line); }
+.v-data__people { display: flex; flex-direction: column; }
+.v-data__person {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 0; border-top: 1px solid var(--line);
+}
+.v-data__person:first-child { border-top: 0; padding-top: 2px; }
+.v-data__person-body {
+  display: flex; flex-direction: column; gap: 2px;
+  flex: 1 1 auto; min-width: 0;
+}
+.v-data__person-name {
+  font-size: 14px; color: var(--green-ink);
+  overflow-wrap: anywhere;
+}
+.v-data__person-meta {
+  font-size: 11.5px; color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.v-data__person-actions { display: flex; gap: 6px; flex: none; }
+.v-data__person-remove:hover {
+  color: var(--danger);
+  border-color: rgba(180, 68, 47, .4);
+  background: var(--danger-tint);
+}
 .v-data__export { display: flex; flex-direction: column; }
 .v-data__export-row {
   display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
@@ -125,6 +156,7 @@ const STYLE = `
 @media (max-width: 479.98px) {
   .v-data__actions .btn { flex-basis: 100%; }
   .v-data__export-row .btn { flex: none; }
+  .v-data__person { align-items: flex-start; }
 }
 `;
 
@@ -173,8 +205,26 @@ function stamp(iso) {
   }
 }
 
-function overlayStats() {
-  const raw = safeGet(OVERLAY_KEY);
+function overlayInfo(store) {
+  const plain = (value) => (value && typeof value === 'object' && !Array.isArray(value) ? value : {});
+  const listLength = (value) => (Array.isArray(value) ? value.length : 0);
+  let parsed = {};
+  let raw = '';
+  try {
+    raw = store.snapshot();
+    parsed = JSON.parse(raw) || {};
+  } catch (err) {
+    parsed = {};
+  }
+  const dates = new Set();
+  ['days', 'production', 'slots'].forEach((key) => {
+    Object.keys(plain(parsed[key])).forEach((iso) => dates.add(iso));
+  });
+  const lessons = Object.keys(plain(parsed.lessons)).length + listLength(parsed.lessonDeletes);
+  const sermons = Object.keys(plain(parsed.sermons)).length + listLength(parsed.sermonDeletes);
+  const fatwas = Object.keys(plain(parsed.fatwas)).length + listLength(parsed.fatwaDeletes);
+  const editorsCustom = Array.isArray(parsed.editors);
+  const editors = editorsCustom ? parsed.editors.length : 0;
   let bytes = 0;
   if (raw) {
     try {
@@ -183,21 +233,34 @@ function overlayStats() {
       bytes = raw.length;
     }
   }
-  const dates = new Set();
-  if (raw) {
-    try {
-      const parsed = JSON.parse(raw);
-      ['production', 'slots', 'notes'].forEach((key) => {
-        const section = parsed && parsed[key];
-        if (section && typeof section === 'object' && !Array.isArray(section)) {
-          Object.keys(section).forEach((iso) => dates.add(iso));
-        }
-      });
-    } catch (err) {
-      /* ملف التخزين تالف — يبقى العدّ صفرًا */
-    }
-  }
-  return { bytes, editedDays: dates.size, present: Boolean(raw) };
+  return {
+    days: dates.size,
+    lessons,
+    sermons,
+    fatwas,
+    editors,
+    present: Boolean(dates.size || lessons || sermons || fatwas || editorsCustom),
+    bytes
+  };
+}
+
+function editorUsage(store) {
+  const map = new Map();
+  const touch = (value) => {
+    const name = String(value || '').trim();
+    if (!name) return null;
+    if (!map.has(name)) map.set(name, { name, as_editor: 0, as_publisher: 0 });
+    return map.get(name);
+  };
+  (store.editors || []).forEach(touch);
+  (store.days || []).forEach((day) => {
+    const production = store.production(day.date);
+    const editor = touch(production.editor);
+    if (editor) editor.as_editor += 1;
+    const publisher = touch(production.publisher);
+    if (publisher) publisher.as_publisher += 1;
+  });
+  return map;
 }
 
 function formatBytes(bytes) {
@@ -282,7 +345,7 @@ export default {
     const head = el('div', { class: 'v-data__head' });
     const titles = el('div', null,
       el('h1', { id: 'data-title' }, 'البيانات'),
-      el('p', { class: 'muted' }, 'حالة المصدر، النسخ الاحتياطي المحلي، والتصدير.')
+      el('p', { class: 'muted' }, 'حالة المصدر، المونتيرون، التعديلات المحلية، والتصدير.')
     );
     const netBadge = el('span', { class: 'badge' }, navigator.onLine === false ? 'غير متصل' : 'متصل');
     if (navigator.onLine === false) netBadge.classList.add('badge--danger');
@@ -397,11 +460,167 @@ export default {
     sourceCard.append(links);
     wrap.append(sourceCard);
 
-    /* ----- 2. local progress ----- */
+    /* ----- 2. editors ----- */
+
+    function openEditorForm(editor) {
+      const editing = Boolean(editor);
+      openForm({
+        ctx,
+        title: editing ? 'تعديل المونتير' : 'إضافة منتج',
+        subtitle: editing
+          ? 'سيُحدَّث الاسم في كل أيام الإنتاج المسندة إليه.'
+          : 'سيظهر الاسم في قوائم المونتير والناشر بشاشة الإنتاج.',
+        fields: [{
+          name: 'name',
+          label: 'اسم المونتير',
+          type: 'text',
+          required: true,
+          placeholder: 'الاسم الكامل'
+        }],
+        values: { name: editing ? editor : '' },
+        submitLabel: editing ? 'حفظ' : 'إضافة',
+        onSubmit(data) {
+          const name = String(data.name || '').trim();
+          if (!name) return false;
+          const others = store.editors.filter((item) => item !== editor);
+          if (others.includes(name)) {
+            toast('هذا الاسم موجود مسبقًا في القائمة', 'error');
+            return false;
+          }
+          if (editing) {
+            if (name === editor) {
+              toast('لم يتغيّر الاسم', 'info');
+              return false;
+            }
+            store.renameEditor(editor, name);
+            toast('تم تحديث اسم المونتير', 'ok');
+            toastUndo(ctx, `تم تغيير الاسم إلى «${name}»`, () => store.undo());
+          } else {
+            store.addEditor(name);
+            toast('تمت إضافة المونتير', 'ok');
+          }
+          return true;
+        }
+      });
+    }
+
+    function deleteEditorFlow(entry) {
+      const used = entry.as_editor + entry.as_publisher;
+      if (!used) {
+        confirmDelete({
+          ctx,
+          title: 'حذف المونتير',
+          message: `هل تريد حذف «${entry.name}» من قائمة المونتيرين؟`,
+          detail: 'لم يُسند إليه أي يوم في متابعة الإنتاج.',
+          onConfirm: () => {
+            if (!store.deleteEditor(entry.name)) throw new Error('تعذّر حذف الاسم');
+          }
+        }).then((ok) => {
+          if (ok) toastUndo(ctx, 'تم حذف المونتير', () => store.undo());
+        });
+        return;
+      }
+      openForm({
+        ctx,
+        title: `حذف «${entry.name}»`,
+        subtitle: `مسند إلى ${fmt(used)} يومًا في متابعة الإنتاج. اختر كيف تريد معالجة هذه الأيام.`,
+        fields: [{
+          name: 'mode',
+          label: 'طريقة الحذف',
+          type: 'select',
+          required: true,
+          options: [
+            { value: 'keep', label: 'حذف الاسم فقط — تبقى الإسنادات كما هي' },
+            { value: 'blank', label: 'نقل الإسنادات إلى «—» ثم الحذف' }
+          ]
+        }],
+        values: { mode: 'keep' },
+        submitLabel: 'حذف',
+        onSubmit(data) {
+          if (data.mode === 'blank') {
+            store.renameEditor(entry.name, '—');
+            store.deleteEditor('—');
+            toast('نُقلت الإسنادات إلى «—» وحُذف الاسم', 'ok');
+            toastUndo(ctx, 'تم حذف المونتير', () => {
+              store.undo();
+              store.undo();
+            });
+          } else {
+            store.deleteEditor(entry.name);
+            toast('تم حذف الاسم من القائمة', 'ok');
+            toastUndo(ctx, 'تم حذف المونتير', () => store.undo());
+          }
+          return true;
+        }
+      });
+    }
+
+    const editorsCard = el('div', { class: 'card v-data__card' });
+    const editorsCount = el('span', { class: 'badge' });
+    const editorsHead = el('div', { class: 'card__head' });
+    const editorsHeadMain = el('div', { class: 'v-data__head-main' },
+      el('h2', { class: 'section-title' }, 'المونتيرون'),
+      editorsCount
+    );
+    const addEditorButton = el('button', { class: 'btn btn-primary btn-sm', type: 'button' },
+      el('span', { html: icon('i-plus') }), 'إضافة منتج');
+    addEditorButton.addEventListener('click', () => openEditorForm(''));
+    editorsHead.append(editorsHeadMain, addEditorButton);
+    editorsCard.append(editorsHead);
+    editorsCard.append(el('p', { class: 'v-data__lead' },
+      'الأسماء المتاحة لقوائم المونتير والناشر في شاشة الإنتاج. الإضافة وإعادة التسمية والحذف تُحفظ محليًا.'
+    ));
+    const editorsBody = el('div', { class: 'v-data__people' });
+    editorsCard.append(editorsBody);
+    wrap.append(editorsCard);
+
+    function renderEditors() {
+      const list = store.editors || [];
+      editorsCount.textContent = fmt(list.length);
+      editorsBody.replaceChildren();
+      if (!list.length) {
+        editorsBody.append(el('p', { class: 'muted small' },
+          'لا يوجد مونتيرون بعد. أضف أول اسم عبر «إضافة منتج».'));
+        return;
+      }
+      const usage = editorUsage(store);
+      list.forEach((name) => {
+        const entry = usage.get(name) || { name, as_editor: 0, as_publisher: 0 };
+        const row = el('div', { class: 'v-data__person' });
+        const body = el('div', { class: 'v-data__person-body' });
+        body.append(
+          el('span', { class: 'v-data__person-name' }, entry.name),
+          el('span', { class: 'v-data__person-meta' },
+            `مونتاج: ${fmt(entry.as_editor)} · نشر: ${fmt(entry.as_publisher)}`)
+        );
+        const actions = el('div', { class: 'v-data__person-actions' });
+        const rename = el('button', {
+          class: 'icon-btn',
+          type: 'button',
+          'aria-label': `إعادة تسمية ${entry.name}`,
+          title: 'إعادة تسمية'
+        });
+        rename.append(el('span', { html: icon('i-edit') }));
+        rename.addEventListener('click', () => openEditorForm(entry.name));
+        const remove = el('button', {
+          class: 'icon-btn v-data__person-remove',
+          type: 'button',
+          'aria-label': `حذف ${entry.name}`,
+          title: 'حذف'
+        });
+        remove.append(el('span', { html: icon('i-trash') }));
+        remove.addEventListener('click', () => deleteEditorFlow(entry));
+        actions.append(rename, remove);
+        row.append(body, actions);
+        editorsBody.append(row);
+      });
+    }
+
+    /* ----- 3. local edits + backup ----- */
 
     const localCard = el('div', { class: 'card v-data__card' });
     localCard.append(el('div', { class: 'card__head' },
-      el('h2', { class: 'section-title' }, 'تقدّمك المحلي'),
+      el('h2', { class: 'section-title' }, 'التعديلات المحلية'),
       el('span', { class: 'badge badge--muted' }, 'هذا المتصفح فقط')
     ));
     const localBody = el('div', { class: 'stack' });
@@ -415,33 +634,30 @@ export default {
       tabindex: '-1'
     });
 
-    function renderLocal() {
+    function renderOverlay() {
       localBody.replaceChildren();
-      const info = overlayStats();
+      const info = overlayInfo(store);
       const savedIso = safeGet(SAVE_KEY);
       const saved = stamp(savedIso);
 
       localBody.append(el('p', { class: 'v-data__lead' },
-        'علامات الإنتاج والملاحظات التي تعدّلها تُحفظ في هذا المتصفح (localStorage) ولا تُرسل إلى أي خادم. '
-        + 'النسخة الاحتياطية هي وسيلتك الوحيدة لنقلها إلى جهاز آخر.'
+        'تعديلات المونتيرين والدروس والخطب والفتاوى والملاحظات تُحفظ في هذا المتصفح (localStorage) '
+        + 'ولا تُرسل إلى أي خادم. تبقى محلية حتى يُضاف رابط الكتابة إلى Google Sheets.'
       ));
 
       const mini = el('div', { class: 'v-data__mini' });
+      const miniItem = (value, label) => el('div', { class: 'v-data__mini-item' },
+        el('strong', null, value),
+        el('span', null, label)
+      );
       mini.append(
-        el('div', { class: 'v-data__mini-item' },
-          el('strong', null, formatBytes(info.bytes)),
-          el('span', null, 'حجم التخزين المحلي')
-        ),
-        el('div', { class: 'v-data__mini-item' },
-          el('strong', null, fmt(info.editedDays)),
-          el('span', null, 'أيام عليها تعديلات')
-        ),
-        el('div', { class: 'v-data__mini-item' },
-          el('strong', { dir: 'ltr' },
-            savedIso && saved.time ? `${saved.date} · ${saved.time}` : 'غير مسجَّل'
-          ),
-          el('span', null, 'آخر حفظ محلي معروف')
-        )
+        miniItem(fmt(info.days), 'أيام معدّلة'),
+        miniItem(fmt(info.lessons), 'دروس معدّلة'),
+        miniItem(fmt(info.sermons), 'خطب معدّلة'),
+        miniItem(fmt(info.fatwas), 'فتاوى معدّلة'),
+        miniItem(fmt(info.editors), 'مونتيرون معدّلون'),
+        miniItem(formatBytes(info.bytes), 'حجم التعديلات'),
+        miniItem(savedIso && saved.time ? `${saved.date} · ${saved.time}` : 'غير مسجَّل', 'آخر حفظ محلي')
       );
       localBody.append(mini);
 
@@ -457,7 +673,7 @@ export default {
         );
         if (ok) {
           markSaved();
-          renderLocal();
+          renderOverlay();
           toast('تم تنزيل النسخة الاحتياطية', 'ok');
         } else {
           toast('تعذّر إنشاء ملف النسخة الاحتياطية', 'error');
@@ -468,22 +684,31 @@ export default {
         el('span', { html: icon('i-upload') }), 'استيراد نسخة');
       importButton.addEventListener('click', () => fileInput.click());
 
-      const clearButton = el('button', { class: 'btn btn-ghost btn-sm v-data__btn-danger', type: 'button' },
-        el('span', { html: icon('i-trash') }), 'مسح التعديلات المحلية');
-      clearButton.addEventListener('click', async () => {
+      const undoButton = el('button', { class: 'btn btn-ghost btn-sm', type: 'button' },
+        el('span', { html: icon('i-refresh') }), 'تراجع عن آخر تعديل');
+      undoButton.disabled = !info.present;
+      undoButton.addEventListener('click', () => {
+        if (store.undo()) toast('تم التراجع عن آخر تعديل', 'ok');
+        else toast('لا يوجد تعديل يمكن التراجع عنه', 'info');
+      });
+
+      const resetButton = el('button', { class: 'btn btn-ghost btn-sm v-data__btn-danger', type: 'button' },
+        el('span', { html: icon('i-trash') }), 'مسح كل التعديلات');
+      resetButton.addEventListener('click', async () => {
         const confirmed = await confirmDialog(
-          'سيتم مسح كل تعديلات الإنتاج والملاحظات المحفوظة في هذا المتصفح، ولا يمكن التراجع. هل تريد المتابعة؟'
+          'سيتم مسح كل التعديلات المحلية (الأيام والدروس والخطب والفتاوى والمونتيرين) في هذا المتصفح، '
+          + 'ولا يمكن التراجع. هل تريد المتابعة؟'
         );
         if (!confirmed) return;
-        safeRemove(OVERLAY_KEY);
+        store.resetOverlay();
         safeRemove(SAVE_KEY);
-        toast('تم مسح التعديلات المحلية — ستُعاد البيانات الأصلية', 'ok');
+        toast('تم مسح كل التعديلات — ستُعاد البيانات الأصلية', 'ok');
         setTimeout(() => {
           if (!disposed) location.reload();
         }, 600);
       });
 
-      actions.append(exportButton, importButton, clearButton);
+      actions.append(exportButton, importButton, undoButton, resetButton);
       localBody.append(actions);
       localBody.append(el('p', { class: 'muted small' },
         'الاستيراد يدمج الملف مع تعديلاتك الحالية ولا يستبدلها.'
@@ -498,7 +723,6 @@ export default {
         const ok = store.importOverlay(text);
         if (ok) {
           markSaved();
-          renderLocal();
           toast('تم استيراد النسخة الاحتياطية ودمجها مع تعديلاتك', 'ok');
         } else {
           toast('تعذّر الاستيراد — تأكد أن الملف نسخة احتياطية صالحة', 'error');
@@ -510,10 +734,9 @@ export default {
       fileInput.value = '';
     });
     localCard.append(fileInput);
-    renderLocal();
     wrap.append(localCard);
 
-    /* ----- 3. exports ----- */
+    /* ----- 4. exports ----- */
 
     const exportCard = el('div', { class: 'card v-data__card' });
     exportCard.append(el('div', { class: 'card__head' },
@@ -607,7 +830,7 @@ export default {
     exportCard.append(exportList);
     wrap.append(exportCard);
 
-    /* ----- 4. roadmap ----- */
+    /* ----- 5. roadmap ----- */
 
     const roadmapCard = el('div', { class: 'card v-data__card' });
     roadmapCard.append(
@@ -621,7 +844,7 @@ export default {
     [
       {
         title: 'الكتابة المباشرة إلى Google Sheets',
-        body: 'عبر Apps Script Web App: تُرسل علامات الإنتاج والملاحظات إلى الجدول مباشرة. سيُضاف رابط الكتابة لاحقاً بعد تجهيز الوصول الآمن.'
+        body: 'عبر Apps Script Web App: تُرسل الإضافات والتعديلات إلى الجدول مباشرة. حتى يُضاف رابط الكتابة، تبقى كل عمليات الإضافة والتعديل والحذف محلية في متصفحك.'
       },
       {
         title: 'مزامنة تلقائية بين الأجهزة',
@@ -640,7 +863,7 @@ export default {
     roadmapCard.append(steps);
     wrap.append(roadmapCard);
 
-    /* ----- 5. about ----- */
+    /* ----- 6. about ----- */
 
     const aboutCard = el('div', { class: 'card v-data__card' });
     aboutCard.append(
@@ -659,11 +882,15 @@ export default {
 
     root.append(wrap);
 
-    /* ----- live local stats ----- */
+    /* ----- live re-render ----- */
+
+    renderEditors();
+    renderOverlay();
 
     unsubscribe = store.subscribe(() => {
       markSaved();
-      renderLocal();
+      renderEditors();
+      renderOverlay();
     });
 
     this._cleanup = () => {

@@ -2,7 +2,7 @@
    Cache-first for the app shell, network-first for data/app-data.json.
    Bump VERSION when shell files change. */
 
-const VERSION = 'fajr-hub-v1';
+const VERSION = 'fajr-hub-v2';
 const SHELL_CACHE = `${VERSION}-shell`;
 const DATA_CACHE = `${VERSION}-data`;
 
@@ -15,6 +15,13 @@ const SHELL = [
   './assets/js/core.js',
   './assets/js/store.js',
   './assets/js/thumbnails.js',
+  './assets/js/cards.js',
+  './assets/js/forms.js',
+  './assets/js/projection.js',
+  './assets/js/views/rules.js',
+  './assets/cards/layout.json',
+  './assets/img/icon-192.png',
+  './assets/img/icon-512.png',
   './assets/img/emblem.png',
   './assets/img/bg.webp',
   './assets/fonts/HacenAlgeriaHD.ttf',

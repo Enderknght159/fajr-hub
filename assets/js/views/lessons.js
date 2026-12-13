@@ -2,7 +2,10 @@
    The lessons browser: a sticky toolbar over all 748 records, derived book and
    reciter facets, three sort orders, stacked cards on phones and a table from
    900px up, paged results and a details modal. The hash is the source of truth,
-   so every filtered view is a deep link. */
+   so every filtered view is a deep link. Create, edit and delete run through the
+   shared forms kit; every mutation re-renders the current filtered page. */
+
+import { openForm, confirmDelete, toastUndo } from '../forms.js';
 
 const PAGE = 60;
 const WIDE_QUERY = '(min-width: 900px)';
@@ -180,6 +183,24 @@ const STYLES = `
 }
 .v-lessons .ls-icon-link:hover { border-color: var(--green); background: var(--green-tint); }
 .v-lessons .ls-icon-link .i { width: 16px; height: 16px; }
+.v-lessons .ls-card__top .ls-icon-link { margin-inline-start: 0; }
+.v-lessons .ls-card__top .ls-row-actions { margin-inline-start: auto; }
+.v-lessons .ls-row-actions { display: inline-flex; align-items: center; gap: 4px; flex: none; }
+.v-lessons .ls-act {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--green-deep);
+}
+.v-lessons .ls-act:hover { border-color: var(--green); background: var(--green-tint); }
+.v-lessons .ls-act--danger { color: var(--danger); }
+.v-lessons .ls-act--danger:hover { border-color: var(--danger); background: rgba(180, 68, 47, .1); }
+.v-lessons .ls-act .i { width: 15px; height: 15px; }
 .v-lessons .ls-topic {
   width: 100%;
   padding: 0;
@@ -380,9 +401,16 @@ export default {
       actions
     );
 
+    refs.total = el('span', { class: 'badge badge--muted' }, `${fmt(store.lessons.length)} درسًا`);
+    const addLessonButton = el('button', { class: 'btn btn-primary btn-sm', type: 'button' });
+    addLessonButton.append(icon('i-plus'), 'إضافة درس');
+    addLessonButton.addEventListener('click', () => lessonForm({}));
+
     const head = el('div', { class: 'ls-head' },
       el('h1', { class: 'ls-title' }, 'الدروس'),
-      el('span', { class: 'badge badge--muted' }, `${fmt(store.lessons.length)} درسًا`)
+      refs.total,
+      el('span', { class: 'spacer', 'aria-hidden': 'true' }),
+      addLessonButton
     );
 
     refs.count = el('p', { class: 'ls-count', 'aria-live': 'polite' });
@@ -428,6 +456,108 @@ export default {
 
     const detailRow = (list, label, value) => {
       list.append(el('dt', null, label), el('dd', null, value));
+    };
+
+    const removeLesson = async (lesson) => {
+      if (!lesson) return;
+      const subject = facets.subjects.get(lesson.subject);
+      const ok = await confirmDelete({
+        ctx,
+        title: 'حذف الدرس',
+        message: `سيُحذف درس ${subject ? subject.name : ''} رقم ${fmt(lesson.no)} بتاريخ ${store.formatDate(lesson.date)}.`,
+        detail: 'يمكن التراجع عن الحذف فورًا من الإشعار.',
+        onConfirm: () => true
+      });
+      if (!ok) return;
+      if (!store.deleteLesson(lesson.id)) {
+        ctx.toast('تعذّر حذف الدرس', 'error');
+        return;
+      }
+      toastUndo(ctx, 'تم حذف الدرس', () => {
+        if (store.undo()) ctx.toast('تم التراجع عن الحذف', 'ok');
+      });
+    };
+
+    const lessonForm = ({ lesson = null, defaults = {} } = {}) => {
+      const editing = Boolean(lesson);
+      const current = lesson || {};
+      const books = facets.books.map((item) => item.name);
+      const reciters = facets.reciters.map((item) => item.name);
+      openForm({
+        ctx,
+        title: editing ? 'تعديل الدرس' : 'إضافة درس',
+        subtitle: editing ? 'عدّل الحقول ثم احفظ.' : 'أضف درسًا جديدًا إلى الأرشيف والجدول.',
+        submitLabel: editing ? 'حفظ التعديل' : 'إضافة الدرس',
+        fields: [
+          {
+            name: 'subject', label: 'المادة', type: 'select', required: true,
+            options: store.subjects.map((item) => ({ value: item.key, label: item.name }))
+          },
+          { name: 'no', label: 'رقم الدرس', type: 'number', required: true, min: 1, max: 999 },
+          { name: 'date', label: 'التاريخ', type: 'date', required: true },
+          { name: 'book', label: 'الكتاب', type: 'text', datalist: books },
+          { name: 'topic', label: 'العنوان', type: 'textarea', rows: 3 },
+          { name: 'reciter', label: 'القارئ', type: 'text', datalist: reciters },
+          { name: 'url', label: 'الرابط', type: 'url' }
+        ],
+        values: {
+          subject: current.subject || defaults.subject || (store.subjects[0] && store.subjects[0].key) || '',
+          no: current.no === null || current.no === undefined ? '' : current.no,
+          date: current.date || defaults.date || store.todayISO(),
+          book: current.book || '',
+          topic: current.topic || '',
+          reciter: current.reciter || '',
+          url: current.url || ''
+        },
+        onSubmit: (data) => {
+          const payload = {
+            date: String(data.date || '').trim(),
+            subject: String(data.subject || '').trim(),
+            no: Number(data.no),
+            book: String(data.book || '').trim(),
+            topic: String(data.topic || '').trim(),
+            reciter: String(data.reciter || '').trim(),
+            url: String(data.url || '').trim()
+          };
+          if (!payload.date || !payload.subject || !Number.isFinite(payload.no)) {
+            ctx.toast('أكمل الحقول المطلوبة', 'error');
+            return false;
+          }
+          const saved = editing ? store.updateLesson(lesson.id, payload) : store.addLesson(payload);
+          if (!saved) {
+            ctx.toast('تعذّر حفظ الدرس', 'error');
+            return false;
+          }
+          ctx.toast(editing ? 'تم تحديث الدرس' : 'تمت إضافة الدرس', 'ok');
+          const visible = store.filterLessons({
+            q: state.q, subject: state.subject, reciter: state.reciter, from: state.from, to: state.to
+          }).some((item) => item.id === saved.id);
+          if (!visible) ctx.toast('قد لا يظهر الدرس ضمن الفلتر الحالي', 'info');
+          return true;
+        }
+      });
+    };
+
+    const rowActions = (lesson) => {
+      const wrap = el('div', { class: 'ls-row-actions' });
+      const edit = el('button', {
+        class: 'ls-act', type: 'button', title: 'تعديل', 'aria-label': 'تعديل الدرس'
+      }, icon('i-edit'));
+      edit.addEventListener('click', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        lessonForm({ lesson });
+      });
+      const remove = el('button', {
+        class: 'ls-act ls-act--danger', type: 'button', title: 'حذف', 'aria-label': 'حذف الدرس'
+      }, icon('i-trash'));
+      remove.addEventListener('click', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        removeLesson(lesson);
+      });
+      wrap.append(edit, remove);
+      return wrap;
     };
 
     const openDetails = (lesson) => {
@@ -491,6 +621,20 @@ export default {
               ctx.router.go(`production?date=${encodeURIComponent(lesson.date)}`);
             }
           },
+          {
+            label: 'تعديل',
+            kind: 'ghost',
+            onClick: () => {
+              lessonForm({ lesson });
+            }
+          },
+          {
+            label: 'حذف',
+            kind: 'danger',
+            onClick: () => {
+              removeLesson(lesson);
+            }
+          },
           { label: 'إغلاق', kind: 'ghost' }
         ]
       });
@@ -523,6 +667,7 @@ export default {
         link.append(icon('i-link'));
         top.append(link);
       }
+      top.append(rowActions(lesson));
 
       const topic = el('button', {
         class: `ls-topic${topicText ? '' : ' ls-topic--empty'}`,
@@ -590,7 +735,8 @@ export default {
         titleCell,
         el('td', { class: 'ls-cell-book' }, el('span', { class: 'ls-ellipsis', title: book }, book || '—')),
         el('td', { class: 'ls-cell-reciter' }, el('span', { class: 'ls-ellipsis', title: reciter }, reciter || '—')),
-        linkCell
+        linkCell,
+        el('td', { class: 'ls-cell-actions' }, rowActions(lesson))
       );
       return row;
     };
@@ -603,7 +749,7 @@ export default {
 
     const tableNode = (list, offset) => {
       const headRow = el('tr');
-      ['التاريخ', 'المادة', 'الدرس', 'العنوان', 'الكتاب', 'القارئ', 'الرابط'].forEach((label) => {
+      ['التاريخ', 'المادة', 'الدرس', 'العنوان', 'الكتاب', 'القارئ', 'الرابط', 'إجراءات'].forEach((label) => {
         headRow.append(el('th', { scope: 'col' }, label));
       });
       const tbody = el('tbody');
@@ -714,6 +860,7 @@ export default {
     const refresh = () => {
       view.rows = sortRows(filterRows(), state.sort, facets.order);
       view.limit = PAGE;
+      if (refs.total) refs.total.textContent = `${fmt(store.lessons.length)} درسًا`;
       renderSummary();
       renderList();
     };

@@ -4,6 +4,7 @@
 Run: python tools/build_data.py
 """
 import datetime as dt
+import hashlib
 import json
 import re
 import sys
@@ -47,7 +48,7 @@ PROD_DEFAULTS = {
     "needs_edit": False, "edited": False, "uploaded": False, "published": False,
     "audio_published": False, "archived": False, "editor": "", "publisher": "",
     "archive_location": "", "status": "", "reel_ideas": False,
-    "content_archive": False, "content_link": "",
+    "content_archive": False, "content_link": "", "has_lesson": False,
 }
 TRUE_WORDS = {"نعم", "تم", "صح", "true", "yes", "y", "1", "✔", "✓", "مونتاج", "جاهز"}
 
@@ -416,21 +417,63 @@ def main():
     out_days = []
     for iso in sorted(days):
         day = days[iso]
+        prod = dict(production.get(iso, PROD_DEFAULTS))
+        has_lesson = bool(day["lessons"]) or ("يوجد" in prod.get("status", "")
+                                             and "لا يوجد" not in prod.get("status", ""))
+        prod["has_lesson"] = has_lesson
+        prod["status"] = "يوجد درس" if has_lesson else "لا يوجد درس"
         out_days.append({
-            "date": day["date"], "weekday": day["weekday"], "day_no": day["day_no"],
+            "id": day["date"], "date": day["date"],
+            "weekday": day["weekday"], "day_no": day["day_no"],
             "active": day["active"], "note": day["note"],
             "lessons": day["lessons"],
-            "production": dict(production.get(iso, PROD_DEFAULTS)),
+            "production": prod,
             "slots": slots.get(iso, []),
         })
+
+    # ---- stable lesson ids (l-<date>-<subject>-<no>, suffix on repeat)
+    lesson_ids_taken = set()
+    for day in out_days:
+        for lesson in day["lessons"]:
+            number = lesson["no"] if lesson["no"] is not None else lesson.get("no_sheet")
+            base_id = f"l-{day['date']}-{lesson['subject']}-{number}"
+            lesson_id = base_id
+            suffix = 2
+            while lesson_id in lesson_ids_taken:
+                lesson_id = f"{base_id}-{suffix}"
+                suffix += 1
+            lesson_ids_taken.add(lesson_id)
+            lesson["id"] = lesson_id
 
     lessons_flat = []
     for day in out_days:
         for lesson in day["lessons"]:
-            lessons_flat.append({
-                "date": day["date"], "weekday": day["weekday"], "day_no": day["day_no"],
-                **lesson,
-            })
+            entry = {
+                "id": lesson["id"], "date": day["date"],
+                "weekday": day["weekday"], "day_no": day["day_no"],
+            }
+            entry.update(lesson)
+            lessons_flat.append(entry)
+
+    # ---- stable sermon / fatwa ids
+    def with_ids(items, prefix, hash_field):
+        taken = set()
+        output = []
+        for item in items:
+            raw = as_text(item.get(hash_field))
+            digest = hashlib.sha1(raw.encode("utf-8")).hexdigest()[:8]
+            base_id = f"{prefix}-{item['date']}-{digest}"
+            item_id = base_id
+            suffix = 2
+            while item_id in taken:
+                item_id = f"{base_id}-{suffix}"
+                suffix += 1
+            taken.add(item_id)
+            output.append({"id": item_id, **item})
+        return output
+
+    sermons = with_ids(sermons, "s", "title")
+    fatwas = with_ids(fatwas, "f", "text")
 
     editors = []
     for iso in sorted(production):
@@ -477,6 +520,25 @@ def main():
         if not day.get("date") or not day.get("weekday") or day.get("day_no") is None:
             failures.append(f"bad day {day.get('date')}")
             break
+        if day.get("id") != day["date"]:
+            failures.append(f"bad day id {day.get('date')}")
+            break
+        if not isinstance(day["production"].get("has_lesson"), bool):
+            failures.append(f"missing has_lesson {day['date']}")
+            break
+    all_lesson_ids = [l.get("id") for l in reloaded["lessons"]]
+    if any(not lid for lid in all_lesson_ids):
+        failures.append("lesson without id")
+    if len(set(all_lesson_ids)) != len(all_lesson_ids):
+        failures.append("duplicate lesson ids")
+    if any(not s.get("id") for s in reloaded["sermons"]):
+        failures.append("sermon without id")
+    if len({s["id"] for s in reloaded["sermons"]}) != len(reloaded["sermons"]):
+        failures.append("duplicate sermon ids")
+    if any(not f.get("id") for f in reloaded["fatwas"]):
+        failures.append("fatwa without id")
+    if len({f["id"] for f in reloaded["fatwas"]}) != len(reloaded["fatwas"]):
+        failures.append("duplicate fatwa ids")
     seen = set()
     for day in reloaded["days"]:
         for lesson in day["lessons"]:

@@ -12,6 +12,8 @@ const CSS = `
 .v-thumbs .thumbs-sub{margin:0;max-width:88ch;font-size:13px;line-height:1.7;color:var(--muted);}
 .v-thumbs .thumbs-controls{display:flex;align-items:center;flex-wrap:wrap;gap:10px;}
 .v-thumbs .thumbs-controls .spacer{flex:1;}
+.v-thumbs .thumbs-family{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-width:0;max-width:100%;}
+.v-thumbs .thumbs-family .segmented{max-width:100%;}
 .v-thumbs .thumbs-hint{margin:0;font-size:12px;line-height:1.6;color:var(--muted);}
 .v-thumbs .thumbs-progress{font-size:12.5px;line-height:1.6;color:var(--green-deep);}
 .v-thumbs .thumbs-progress:empty{display:none;}
@@ -35,7 +37,8 @@ const CSS = `
 .v-thumbs .thumbs-item__head{display:flex;align-items:center;flex-wrap:wrap;gap:8px;}
 .v-thumbs .thumbs-item__name{font-size:14px;color:var(--green-ink);cursor:pointer;}
 .v-thumbs .thumbs-item__topic{margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px;line-height:1.65;color:var(--muted);}
-.v-thumbs .thumbs-item__book{display:flex;align-items:center;gap:8px;max-width:520px;}
+.v-thumbs .thumbs-item__fields{display:flex;flex-direction:column;gap:6px;min-width:0;}
+.v-thumbs .thumbs-item__book{display:flex;align-items:center;gap:8px;min-width:0;max-width:520px;}
 .v-thumbs .thumbs-item__book .input{min-height:38px;font-size:13px;}
 .v-thumbs .thumbs-item__booklabel{flex:none;font-size:11.5px;color:var(--muted);}
 .v-thumbs .thumbs-previews{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));}
@@ -66,6 +69,7 @@ const CSS = `
 .v-thumbs .thumbs-blank .i{width:30px;height:30px;color:var(--gold-deep);}
 @media (max-width:520px){.v-thumbs .thumbs-item__book{flex-direction:column;align-items:stretch;}}
 @media (max-width:480px){.v-thumbs .thumbs-two{grid-template-columns:1fr;}}
+@media (max-width:400px){.v-thumbs .thumbs-family .segmented{width:100%;}.v-thumbs .thumbs-family .segmented button{flex:1;min-height:36px;}}
 @media (min-width:560px){.v-thumbs .thumbs-search{grid-template-columns:minmax(0,1fr) 180px;}}
 @media (min-width:900px){.v-thumbs .thumbs-split{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}}
 `;
@@ -98,7 +102,9 @@ function createStudio(root, ctx) {
 
   let running = false;
   let T = null;
+  let C = null;
   let styleEl = null;
+  let family = 'green';
   let mode = 'day';
   let dateISO = '';
   let items = [];
@@ -306,8 +312,16 @@ function createStudio(root, ctx) {
     reset.append(icon('i-refresh'), 'إعادة ضبط');
     reset.addEventListener('click', resetAll);
 
+    const famSeg = el('div', { class: 'segmented thumbs-family', role: 'group', 'aria-label': 'نوع القالب' });
+    refs.btnGreen = el('button', { type: 'button', 'aria-pressed': family === 'green' ? 'true' : 'false' }, 'القوالب الخضراء');
+    refs.btnCard = el('button', { type: 'button', 'aria-pressed': family === 'card' ? 'true' : 'false' }, 'بطاقة البث');
+    refs.btnGreen.addEventListener('click', () => switchFamily('green'));
+    refs.btnCard.addEventListener('click', () => switchFamily('card'));
+    famSeg.append(refs.btnGreen, refs.btnCard);
+
     const controls = el('div', { class: 'thumbs-controls' },
       seg,
+      famSeg,
       reset,
       el('span', { class: 'spacer' }),
       el('span', { class: 'thumbs-hint' }, 'المقاس ', el('span', { class: 'ltr' }, '1920×1080'), ' — PNG')
@@ -328,6 +342,15 @@ function createStudio(root, ctx) {
 
   async function bootEngine() {
     try {
+      if (family === 'card') {
+        const mod = await import('../cards.js');
+        if (!mod || typeof mod.preloadCards !== 'function' || typeof mod.renderCard !== 'function') {
+          throw new Error('محرّك بطاقة البث غير متاح');
+        }
+        await mod.preloadCards();
+        C = mod;
+        return true;
+      }
       const mod = await ctx.thumbs;
       if (!mod || typeof mod.preload !== 'function' || typeof mod.renderThumb !== 'function') {
         throw new Error('محرّك الصور غير متاح');
@@ -336,7 +359,8 @@ function createStudio(root, ctx) {
       T = mod;
       return true;
     } catch (err) {
-      T = null;
+      if (family === 'card') C = null;
+      else T = null;
       if (running) renderEngineError(err);
       return false;
     }
@@ -375,6 +399,7 @@ function createStudio(root, ctx) {
 
   function readURL() {
     const params = readParams();
+    family = params.get('family') === 'card' ? 'card' : 'green';
     const wantDate = params.get('date') || '';
     const wantSubject = params.get('subject') || '';
     const wantNo = params.get('no') || '';
@@ -390,11 +415,12 @@ function createStudio(root, ctx) {
 
   function writeURLNow() {
     if (!running) return;
+    const fam = family === 'card' ? '&family=card' : '';
     let path = 'thumbs';
     if (mode === 'day' && validISO(dateISO)) {
-      path = `thumbs?date=${dateISO}`;
+      path = `thumbs?date=${dateISO}${fam}`;
     } else if (mode === 'lesson' && selection) {
-      path = `thumbs?subject=${encodeURIComponent(selection.subject)}&no=${encodeURIComponent(selection.no)}&date=${selection.date}`;
+      path = `thumbs?subject=${encodeURIComponent(selection.subject)}&no=${encodeURIComponent(selection.no)}&date=${selection.date}${fam}`;
     } else {
       return;
     }
@@ -409,6 +435,23 @@ function createStudio(root, ctx) {
     }
     if (refs.dayPane) refs.dayPane.hidden = mode !== 'day';
     if (refs.lessonPane) refs.lessonPane.hidden = mode !== 'lesson';
+    applyFamily();
+  }
+
+  function applyFamily() {
+    if (refs.btnGreen) refs.btnGreen.setAttribute('aria-pressed', family === 'green' ? 'true' : 'false');
+    if (refs.btnCard) refs.btnCard.setAttribute('aria-pressed', family === 'card' ? 'true' : 'false');
+  }
+
+  async function switchFamily(next) {
+    if (family === next || busy) return;
+    family = next;
+    applyFamily();
+    refs.body.replaceChildren(loadingCard());
+    const ok = await bootEngine();
+    if (!running || !ok) return;
+    buildBody();
+    writeURLNow();
   }
 
   function switchMode(next) {
@@ -557,7 +600,8 @@ function createStudio(root, ctx) {
     items = lessons.map((lesson, index) => {
       const info = subjectInfo(lesson.subject);
       const book = (lesson.book && String(lesson.book).trim()) || info.book || '';
-      return { index, lesson, info, book, selected: true };
+      const title = (lesson.topic && String(lesson.topic).trim()) || book || info.name;
+      return { index, lesson, info, book, title, selected: true };
     });
   }
 
@@ -625,6 +669,15 @@ function createStudio(root, ctx) {
       queueDayPreview();
     });
 
+    const title = el('input', {
+      class: 'input', type: 'text', value: item.title,
+      'aria-label': `عنوان درس ${item.info.name}`
+    });
+    title.addEventListener('input', () => {
+      item.title = title.value;
+      queueDayPreview();
+    });
+
     row.append(
       check,
       el('div', { class: 'thumbs-item__body' },
@@ -632,7 +685,10 @@ function createStudio(root, ctx) {
           el('label', { class: 'thumbs-item__name', for: checkId }, `${item.info.name} · الدرس (${fmt(item.lesson.no)})`),
           badge
         ),
-        el('p', { class: 'thumbs-item__topic' }, item.lesson.topic || 'بدون موضوع مسجّل'),
+        el('div', { class: 'thumbs-item__book' },
+          el('span', { class: 'thumbs-item__booklabel' }, 'العنوان'),
+          title
+        ),
         el('div', { class: 'thumbs-item__book' },
           el('span', { class: 'thumbs-item__booklabel' }, 'الكتاب'),
           book
@@ -656,7 +712,9 @@ function createStudio(root, ctx) {
   }
 
   function nameFor(item, counts) {
-    const base = T.filenameFor({ subjectKey: item.lesson.subject, dateISO });
+    const base = family === 'card' && C
+      ? `بطاقة_${C.cardFilenameFor({ subjectKey: item.lesson.subject, dateISO })}`
+      : T.filenameFor({ subjectKey: item.lesson.subject, dateISO });
     const total = counts.get(item.lesson.subject) || 1;
     if (total <= 1) return base;
     return base.replace(/\.png$/i, `_الدرس-${item.lesson.no}.png`);
@@ -668,7 +726,7 @@ function createStudio(root, ctx) {
       lessonNo: item.lesson.no,
       dateISO,
       book: item.book,
-      title: item.info.name,
+      title: item.title || item.info.name,
       filename: nameFor(item, subjectCounts(selectedItems()))
     };
   }
@@ -738,6 +796,19 @@ function createStudio(root, ctx) {
 
   function drawInto(canvas, opts, scale) {
     try {
+      if (family === 'card') {
+        if (!C) return false;
+        C.renderCard(canvas, {
+          subjectKey: opts.subjectKey,
+          lessonNo: opts.lessonNo,
+          dateISO: opts.dateISO,
+          title: opts.title,
+          bookTitle: opts.book,
+          scale
+        });
+        return true;
+      }
+      if (!T) return false;
       T.renderThumb(canvas, {
         subjectKey: opts.subjectKey,
         lessonNo: opts.lessonNo,
@@ -806,12 +877,23 @@ function createStudio(root, ctx) {
     updateBusyUI();
     setProgress('جارٍ التوليد…');
     try {
-      await T.downloadOne({
-        subjectKey: opts.subjectKey,
-        lessonNo: opts.lessonNo,
-        dateISO: opts.dateISO,
-        bookTitle: opts.book
-      }, opts.filename);
+      if (family === 'card') {
+        if (!C) throw new Error('محرّك البطاقة غير جاهز');
+        await C.downloadCardOne({
+          subjectKey: opts.subjectKey,
+          lessonNo: opts.lessonNo,
+          dateISO: opts.dateISO,
+          title: opts.title,
+          bookTitle: opts.book
+        }, opts.filename);
+      } else {
+        await T.downloadOne({
+          subjectKey: opts.subjectKey,
+          lessonNo: opts.lessonNo,
+          dateISO: opts.dateISO,
+          bookTitle: opts.book
+        }, opts.filename);
+      }
       if (!running) return;
       setProgress('');
       toast('تم تنزيل الصورة المصغرة', 'ok');
@@ -843,10 +925,17 @@ function createStudio(root, ctx) {
         subjectKey: item.lesson.subject,
         lessonNo: item.lesson.no,
         dateISO,
+        title: item.title,
         bookTitle: item.book,
+        book: item.book,
         filename: nameFor(item, counts)
       }));
-      await T.downloadZip(payload, `ثمبنيلات_${dmy(dateISO)}.zip`);
+      if (family === 'card') {
+        if (!C) throw new Error('محرّك البطاقة غير جاهز');
+        await C.downloadCardsZip(payload, `بطاقات_${dmy(dateISO)}.zip`);
+      } else {
+        await T.downloadZip(payload, `ثمبنيلات_${dmy(dateISO)}.zip`);
+      }
       if (!running) return;
       setProgress('');
       toast(`تم تنزيل ${fmt(chosen.length)} صورة في ملف ZIP`, 'ok');
@@ -877,12 +966,23 @@ function createStudio(root, ctx) {
         if (!running) return;
         setProgress(`جارٍ التوليد… (${fmt(i + 1)}/${fmt(chosen.length)})`);
         const item = chosen[i];
-        await T.downloadOne({
-          subjectKey: item.lesson.subject,
-          lessonNo: item.lesson.no,
-          dateISO,
-          bookTitle: item.book
-        }, nameFor(item, counts));
+        if (family === 'card') {
+          if (!C) throw new Error('محرّك البطاقة غير جاهز');
+          await C.downloadCardOne({
+            subjectKey: item.lesson.subject,
+            lessonNo: item.lesson.no,
+            dateISO,
+            title: item.title,
+            bookTitle: item.book
+          }, nameFor(item, counts));
+        } else {
+          await T.downloadOne({
+            subjectKey: item.lesson.subject,
+            lessonNo: item.lesson.no,
+            dateISO,
+            bookTitle: item.book
+          }, nameFor(item, counts));
+        }
         await sleep(400);
       }
       if (!running) return;
@@ -1020,7 +1120,9 @@ function createStudio(root, ctx) {
       draft = {
         no: selection.no === null || selection.no === undefined ? '' : String(selection.no),
         date: selection.date || dateISO,
-        book: (selection.book && String(selection.book).trim()) || info.book || ''
+        book: (selection.book && String(selection.book).trim()) || info.book || '',
+        title: (selection.topic && String(selection.topic).trim())
+          || (selection.book && String(selection.book).trim()) || info.name
       };
     } else {
       draft = null;
@@ -1040,13 +1142,20 @@ function createStudio(root, ctx) {
 
   function currentLessonOpts() {
     const info = selection ? subjectInfo(selection.subject) : { name: '' };
+    const dateValue = draft && validISO(draft.date) ? draft.date : (selection ? selection.date : '');
+    let filename = '';
+    if (selection) {
+      filename = family === 'card' && C
+        ? C.cardFilenameFor({ subjectKey: selection.subject, dateISO: dateValue })
+        : (T ? T.filenameFor({ subjectKey: selection.subject, dateISO: dateValue }) : '');
+    }
     return {
       subjectKey: selection ? selection.subject : '',
       lessonNo: lessonNumber(),
-      dateISO: draft && validISO(draft.date) ? draft.date : (selection ? selection.date : ''),
+      dateISO: dateValue,
       book: draft ? draft.book : '',
-      title: info.name,
-      filename: selection ? T.filenameFor({ subjectKey: selection.subject, dateISO: draft.date }) : ''
+      title: draft ? draft.title : info.name,
+      filename
     };
   }
 
@@ -1086,6 +1195,9 @@ function createStudio(root, ctx) {
     const bookInput = el('input', {
       id: 'th-book', class: 'input', type: 'text', value: draft.book
     });
+    const titleInput = el('input', {
+      id: 'th-title', class: 'input', type: 'text', value: draft.title || ''
+    });
 
     numberInput.addEventListener('input', () => {
       draft.no = numberInput.value;
@@ -1099,6 +1211,10 @@ function createStudio(root, ctx) {
     bookInput.addEventListener('input', () => {
       draft.book = bookInput.value;
       refreshLessonLabels();
+      queueLessonPreview();
+    });
+    titleInput.addEventListener('input', () => {
+      draft.title = titleInput.value;
       queueLessonPreview();
     });
 
@@ -1127,6 +1243,11 @@ function createStudio(root, ctx) {
         el('label', { for: 'th-book' }, 'عنوان الكتاب'),
         bookInput,
         el('span', { class: 'field__meta' }, `الكتاب المدمج في القالب: ${info.book || '—'}`)
+      ),
+      el('div', { class: 'field' },
+        el('label', { for: 'th-title' }, 'عنوان الدرس'),
+        titleInput,
+        el('span', { class: 'field__meta' }, 'يُستخدم في فقاعات البطاقة؛ اتركه فارغًا لاستخدام العنوان المسجّل.')
       ),
       el('div', { class: 'row' }, download, restore, statusNode())
     );
@@ -1164,10 +1285,10 @@ function createStudio(root, ctx) {
   async function start() {
     running = true;
     injectStyle();
+    readURL();
     buildShell();
     const ok = await bootEngine();
     if (!running || !ok) return;
-    readURL();
     buildBody();
   }
 

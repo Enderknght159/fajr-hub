@@ -1,8 +1,15 @@
 /* دروس الفجر — views/production.js
-   «الإنتاج»: مؤشرات المونتاج/الرفع/النشر، جدول المتأخرات لكل مونتير، وقائمة الأيام
-   مع تعديل مباشر (optimistic) يُحفظ في overlay المتصفح عبر store. */
+   «الإنتاج»: مفتاح «يوجد درس / لا يوجد درس» لكل يوم، تعديل كل حقول الإنتاج،
+   إضافة/تعديل/حذف يوم ودرس، مؤشرات المونتاج/الرفع/النشر، جدول المتأخرات لكل مونتير.
+   كل كتابة تُحفظ في overlay المتصفح عبر store. */
+
+import { openForm, confirmDelete, toastUndo } from '../forms.js';
 
 const PAGE = 25;
+const HAS_YES = 'يوجد درس';
+const HAS_NO = 'لا يوجد درس';
+
+const WEEKDAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
 
 const STAGES = [
   { key: 'edited', label: 'مونتاج' },
@@ -15,13 +22,12 @@ const FLAGS = [
   { key: 'content_archive', label: 'أرشفة المحتوى' }
 ];
 
-const STATUS_LABEL = { pending: 'معلّق', progress: 'جارٍ', done: 'مكتمل' };
-
 const STATUS_OPTIONS = [
   { value: '', label: 'الكل' },
   { value: 'pending', label: 'معلّق' },
   { value: 'progress', label: 'جارٍ' },
-  { value: 'done', label: 'مكتمل' }
+  { value: 'done', label: 'مكتمل' },
+  { value: 'none', label: 'لا يوجد درس' }
 ];
 
 const MONTH_FORMATTER = (() => {
@@ -183,6 +189,7 @@ const CSS = `
   gap: 4px 12px;
 }
 .v-production .pd-listhead .section-title { margin-bottom: 0; }
+.v-production .pd-listhead__side { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .v-production .pd-count {
   font-size: 12px;
   color: var(--muted);
@@ -190,7 +197,7 @@ const CSS = `
 }
 .v-production .pd-cols {
   display: grid;
-  grid-template-columns: 132px minmax(160px, 1fr) 126px 126px 110px 82px 122px;
+  grid-template-columns: 132px minmax(150px, 1fr) 126px 126px 118px 156px;
   gap: 10px;
   align-items: center;
   padding: 8px 14px;
@@ -218,7 +225,7 @@ const CSS = `
 .v-production .pd-day:last-child { border-bottom: 0; }
 .v-production .pd-grid {
   display: grid;
-  grid-template-columns: 132px minmax(160px, 1fr) 126px 126px 110px 82px 122px;
+  grid-template-columns: 132px minmax(150px, 1fr) 126px 126px 118px 156px;
   gap: 10px;
   align-items: center;
   padding: 10px 14px;
@@ -253,6 +260,8 @@ const CSS = `
   color: var(--green-deep);
   font-weight: 700;
 }
+.v-production .pd-chip:disabled { opacity: .45; cursor: not-allowed; }
+.v-production .pd-chip:disabled:hover { border-color: var(--line-strong); color: var(--muted); }
 .v-production .pd-dot {
   width: 7px;
   height: 7px;
@@ -269,6 +278,8 @@ const CSS = `
   border-radius: 9px;
   font-size: 12px;
 }
+.v-production .pd-input:disabled,
+.v-production .pd-select:disabled { opacity: .7; }
 .v-production .pd-select {
   padding-inline-end: 26px;
   background-position: left 7px center;
@@ -277,17 +288,84 @@ const CSS = `
 }
 .v-production .pd-input { font-variant-numeric: tabular-nums; }
 .v-production .pd-cell--actions { display: flex; flex-direction: column; gap: 4px; }
-.v-production .pd-actions__row { display: flex; gap: 4px; }
+.v-production .pd-actions__row { display: flex; gap: 4px; flex-wrap: wrap; }
 .v-production .pd-bulk { font-size: 10.5px; padding: 0 5px; min-height: 27px; gap: 4px; }
 .v-production .pd-bulk .i { width: 12px; height: 12px; }
 .v-production .pd-actions__row .btn { flex: 1 1 auto; min-height: 27px; padding: 0 6px; font-size: 11px; }
 .v-production .pd-actions__row .pd-iconbtn { flex: 0 0 28px; }
-.v-production .pd-iconbtn.has-note {
-  background: var(--gold-soft);
-  border-color: var(--gold-deep);
-  color: var(--gold-deep);
-}
 .v-production .pd-iconbtn .i { width: 14px; height: 14px; }
+.v-production .pd-iconbtn.is-danger:hover { border-color: var(--danger); color: var(--danger); }
+
+/* has-lesson switch bar */
+.v-production .pd-togglebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  padding: 6px 14px;
+  background: var(--cream-2);
+  border-bottom: 1px dashed var(--line);
+}
+.v-production .pd-togglebar__side { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.v-production .pd-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 32px;
+  cursor: pointer;
+}
+.v-production .pd-switch__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.v-production .pd-switch__track {
+  position: relative;
+  flex: none;
+  width: 46px;
+  height: 26px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: rgba(0, 104, 67, .16);
+  transition: background-color .18s ease, border-color .18s ease;
+}
+.v-production .pd-switch__track::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  inset-inline-start: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: var(--shadow-sm);
+  transition: transform .18s ease;
+}
+.v-production .pd-switch__input:checked + .pd-switch__track {
+  background: var(--green);
+  border-color: var(--green);
+}
+.v-production .pd-switch__input:checked + .pd-switch__track::after { transform: translateX(-18px); }
+[dir="ltr"] .v-production .pd-switch__input:checked + .pd-switch__track::after { transform: translateX(18px); }
+.v-production .pd-switch__input:focus-visible + .pd-switch__track {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.v-production .pd-switch__text {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--green-deep);
+  white-space: nowrap;
+}
+.v-production .pd-switch.is-off .pd-switch__text { color: var(--muted); }
+.v-production .pd-statuschip { min-height: 21px; padding: 0 8px; font-size: 10.5px; }
+.v-production .pd-togglebar__hint { font-size: 10.5px; color: var(--muted-2); }
 
 /* detail */
 .v-production .pd-detail { border-top: 1px dashed var(--line); background: var(--cream-2); padding: 12px 14px 14px; }
@@ -322,17 +400,22 @@ const CSS = `
 .v-production .pd-note.is-empty { color: var(--muted); }
 .v-production .pd-note + .btn { align-self: flex-start; }
 
-/* slots */
+/* lessons inside a day */
 .v-production .pd-slots { grid-column: 1 / -1; border-top: 1px dashed var(--line); padding-top: 10px; }
 .v-production .pd-slots__head {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 6px 8px;
   margin-bottom: 7px;
 }
 .v-production .pd-slots__title { font-size: 12px; font-weight: 700; color: var(--green-ink); }
+.v-production .pd-slots__tools { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .v-production .pd-slots__summary { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.v-production .pd-addlesson { min-height: 26px; padding: 0 8px; font-size: 11px; }
+.v-production .pd-addlesson .i { width: 13px; height: 13px; }
+.v-production .pd-slots__empty { margin: 0; }
 .v-production .pd-slots__list {
   list-style: none;
   margin: 0;
@@ -355,6 +438,16 @@ const CSS = `
 .v-production .pd-slot__name { display: inline-flex; align-items: baseline; gap: 5px; font-size: 12px; }
 .v-production .pd-slot__no { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .v-production .pd-slot__toggles { display: flex; flex-wrap: wrap; gap: 4px; }
+.v-production .pd-slot__actions { display: inline-flex; align-items: center; gap: 2px; flex: none; }
+.v-production .pd-slot__actions .btn {
+  flex: none;
+  width: 26px;
+  min-height: 24px;
+  padding: 0;
+  justify-content: center;
+}
+.v-production .pd-slot__actions .i { width: 13px; height: 13px; }
+.v-production .pd-slot.is-off { opacity: .8; }
 .v-production .pd-chip--xs { min-height: 25px; padding: 1px 7px; font-size: 10.5px; gap: 4px; }
 .v-production .pd-chip--xs .pd-dot { width: 6px; height: 6px; }
 .v-production .pd-detail__foot { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
@@ -362,6 +455,7 @@ const CSS = `
 /* pagination + empty + focus */
 .v-production .pd-more { align-self: center; margin-top: 2px; }
 .v-production .empty { padding: 36px 20px; }
+.v-production .pd-emptyactions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .v-production .pd-day.is-focus {
   outline: 2px solid var(--gold-deep);
   outline-offset: -2px;
@@ -415,8 +509,9 @@ const CSS = `
   }
   .v-production .pd-cell--actions { flex-direction: row; align-items: center; flex-wrap: wrap; }
   .v-production .pd-bulk { flex: 1 1 auto; min-height: 30px; font-size: 11.5px; }
-  .v-production .pd-actions__row { flex: 0 0 auto; }
+  .v-production .pd-actions__row { flex: 0 0 auto; margin-inline-start: auto; }
   .v-production .pd-actions__row .btn { min-height: 30px; font-size: 11.5px; }
+  .v-production .pd-actions__row .pd-iconbtn { flex: 0 0 30px; }
   .v-production .pd-detail { padding: 12px 14px 14px; }
 }
 
@@ -426,6 +521,8 @@ const CSS = `
   .v-production .pd-cell--stages { grid-column: auto; }
   .v-production .pd-cell--date,
   .v-production .pd-cell--actions { grid-column: 1 / -1; }
+  .v-production .pd-togglebar { padding: 8px 12px; }
+  .v-production .pd-switch__text { font-size: 13.5px; }
 }
 
 @media (max-width: 700px) {
@@ -537,9 +634,7 @@ function hashParams() {
 
 function monthKeys() {
   const keys = new Set();
-  ctx.store.days.forEach((day) => {
-    if (day.active) keys.add(day.date.slice(0, 7));
-  });
+  ctx.store.days.forEach((day) => keys.add(day.date.slice(0, 7)));
   return [...keys].sort().reverse();
 }
 
@@ -549,10 +644,20 @@ function monthLabel(key) {
   return key;
 }
 
+function archiveOptions() {
+  const seen = new Set(['الهارد الأسود']);
+  ctx.store.days.forEach((day) => {
+    const value = day.production && day.production.archive_location;
+    if (value) seen.add(value);
+  });
+  return [...seen];
+}
+
 /* ---------- data views ---------- */
 
 function classify(iso, production) {
   const p = production || ctx.store.production(iso);
+  if (!p.has_lesson) return 'none';
   if (p.published) return 'done';
   if (p.edited || p.uploaded || p.audio_published || p.archived) return 'progress';
   const day = ctx.store.getDay(iso);
@@ -567,7 +672,6 @@ function classify(iso, production) {
 function visibleDays() {
   const query = latinDigits(state.q).trim();
   return ctx.store.days.filter((day) => {
-    if (!day.active) return false;
     if (state.month && day.date.slice(0, 7) !== state.month) return false;
     const production = ctx.store.production(day.date);
     if (state.editor && (production.editor || '') !== state.editor) return false;
@@ -597,9 +701,9 @@ function computeStats() {
   ctx.store.days.forEach((day) => {
     if (day.date > today) return;
     stats.total += 1;
-    if (!day.active) return;
-    stats.active += 1;
     const production = ctx.store.production(day.date);
+    if (!production.has_lesson) return;
+    stats.active += 1;
     if (production.edited) stats.edited += 1;
     if (production.uploaded) stats.uploaded += 1;
     if (production.published) stats.published += 1;
@@ -629,10 +733,18 @@ function saveField(iso, key, value) {
   const current = ctx.store.production(iso)[key] || '';
   if (String(current) === String(value || '')) return;
   write(() => ctx.store.setProduction(iso, { [key]: value }));
-  toastSaved();
+  ctx.toast('تم الحفظ محلياً', 'ok');
+}
+
+function setHasLesson(iso, next) {
+  write(() => ctx.store.updateProduction(iso, { has_lesson: Boolean(next) }));
+  syncRowByIso(iso);
+  updateStats();
+  ctx.toast(next ? `«${HAS_YES}» — ${ctx.store.formatDate(iso)}` : `«${HAS_NO}» — ${ctx.store.formatDate(iso)}`, 'ok');
 }
 
 function toggleStage(iso, stage) {
+  if (!ctx.store.production(iso).has_lesson) return;
   const next = !ctx.store.production(iso)[stage.key];
   write(() => ctx.store.setProduction(iso, { [stage.key]: next }));
   syncRowByIso(iso);
@@ -640,15 +752,16 @@ function toggleStage(iso, stage) {
   toastSaved();
 }
 
-function toggleFlag(iso, key, chip) {
-  const next = chip.getAttribute('aria-pressed') !== 'true';
+function toggleFlag(iso, key) {
+  const next = !ctx.store.production(iso)[key];
   write(() => ctx.store.setProduction(iso, { [key]: next }));
-  chip.setAttribute('aria-pressed', String(next));
   syncRowByIso(iso);
   toastSaved();
 }
 
 function markDayDone(iso) {
+  const production = ctx.store.production(iso);
+  if (!production.has_lesson) return;
   const day = ctx.store.getDay(iso);
   const slots = day && Array.isArray(day.slots) ? day.slots : [];
   write(() => {
@@ -667,38 +780,6 @@ function markDayDone(iso) {
   toastSaved();
 }
 
-function openNote(iso) {
-  const area = el('textarea', {
-    class: 'input',
-    rows: '5',
-    placeholder: 'اكتب ملاحظة عن هذا اليوم…',
-    'aria-label': 'ملاحظة اليوم'
-  });
-  area.value = ctx.store.note(iso) || '';
-  const body = el('div', { class: 'field' },
-    el('label', null, 'ملاحظة اليوم'),
-    area,
-    el('p', { class: 'field__meta' }, 'تُحفظ على هذا الجهاز داخل نسخة المتصفح. صدّر نسخة احتياطية للاحتفاظ بها.')
-  );
-  ctx.openModal({
-    title: `ملاحظة · ${ctx.store.formatDate(iso)}`,
-    body,
-    actions: [
-      { label: 'إلغاء', kind: 'ghost' },
-      {
-        label: 'حفظ الملاحظة',
-        kind: 'primary',
-        onClick: () => {
-          write(() => ctx.store.setNote(iso, area.value.trim()));
-          syncRowByIso(iso);
-          toastSaved();
-        }
-      }
-    ]
-  });
-  setTimeout(() => area.focus(), 40);
-}
-
 function exportProgress() {
   try {
     const blob = new Blob([ctx.store.exportOverlay()], { type: 'application/json' });
@@ -715,6 +796,255 @@ function exportProgress() {
     console.error('[production] export failed', err);
     ctx.toast('تعذّر إنشاء ملف التصدير', 'error');
   }
+}
+
+/* ---------- forms ---------- */
+
+function editorOptions(current) {
+  const names = [...ctx.store.editors];
+  if (current && !names.includes(current)) names.unshift(current);
+  return [{ value: '', label: '—' }, ...names.map((name) => ({ value: name, label: name }))];
+}
+
+function productionPatchFrom(source, production) {
+  return {
+    editor: String(source.editor || ''),
+    publisher: String(source.publisher || ''),
+    archive_location: String(source.archive_location || '').trim(),
+    content_link: String(source.content_link || '').trim(),
+    status: source.status === HAS_NO ? HAS_NO : (production.has_lesson || source.status === HAS_YES ? HAS_YES : HAS_NO),
+    needs_edit: Boolean(source.needs_edit),
+    reel_ideas: Boolean(source.reel_ideas),
+    content_archive: Boolean(source.content_archive),
+    audio_published: Boolean(source.audio_published),
+    archived: Boolean(source.archived)
+  };
+}
+
+function openDayForm(iso) {
+  const day = ctx.store.getDay(iso);
+  if (!day) return;
+  const production = ctx.store.production(iso);
+  const values = {
+    weekday: day.weekday || ctx.store.weekday(iso),
+    day_no: day.day_no,
+    status: production.has_lesson ? HAS_YES : HAS_NO,
+    editor: production.editor || '',
+    publisher: production.publisher || '',
+    archive_location: production.archive_location || '',
+    content_link: production.content_link || '',
+    needs_edit: Boolean(production.needs_edit),
+    reel_ideas: Boolean(production.reel_ideas),
+    content_archive: Boolean(production.content_archive),
+    audio_published: Boolean(production.audio_published),
+    archived: Boolean(production.archived),
+    note: day.note || ''
+  };
+  const baseline = productionPatchFrom(values, production);
+
+  const fields = [
+    { name: 'weekday', label: 'اليوم', type: 'select', options: WEEKDAYS.map((name) => ({ value: name, label: name })) },
+    { name: 'day_no', label: 'رقم اليوم', type: 'number', min: 1, step: 1 },
+    { name: 'status', label: 'حالة اليوم', type: 'select', options: [{ value: HAS_YES, label: HAS_YES }, { value: HAS_NO, label: HAS_NO }], help: '«لا يوجد درس» يوقف مراحل المونتاج ويلغي تعليمها.' },
+    { name: 'editor', label: 'المونتير', type: 'select', options: editorOptions(values.editor) },
+    { name: 'publisher', label: 'الناشر', type: 'select', options: editorOptions(values.publisher) },
+    { name: 'archive_location', label: 'موقع الأرشفة', type: 'text', placeholder: 'الهارد الأسود', datalist: archiveOptions() },
+    { name: 'content_link', label: 'رابط المحتوى', type: 'url', placeholder: 'https://' },
+    { name: 'needs_edit', label: 'بحاجة مونتاج', type: 'switch' },
+    { name: 'reel_ideas', label: 'أفكار ريلز', type: 'switch' },
+    { name: 'content_archive', label: 'أرشفة المحتوى', type: 'switch' },
+    { name: 'audio_published', label: 'نُشر الصوت', type: 'switch' },
+    { name: 'archived', label: 'مؤرشف', type: 'switch' },
+    { name: 'note', label: 'الملاحظة', type: 'textarea', rows: 3, placeholder: 'ملاحظة عن هذا اليوم…' }
+  ];
+
+  openForm({
+    ctx,
+    title: `تعديل اليوم · ${ctx.store.formatDate(iso)}`,
+    subtitle: `${values.weekday || ''} · اليوم ${ctx.fmt(day.day_no)} — كل الحقول قابلة للتعديل.`,
+    fields,
+    values,
+    submitLabel: 'حفظ التعديلات',
+    wide: true,
+    onSubmit: (data) => {
+      const nextPatch = productionPatchFrom(data, production);
+      if (nextPatch.content_link && !safeLink(nextPatch.content_link)) {
+        ctx.toast('الرابط يجب أن يبدأ بـ http أو https', 'error');
+        return false;
+      }
+      const dayNo = Number(data.day_no);
+      if (!Number.isFinite(dayNo) || dayNo < 1) {
+        ctx.toast('رقم اليوم غير صالح', 'error');
+        return false;
+      }
+      const note = String(data.note || '');
+      const dayChanged = data.weekday !== values.weekday || dayNo !== Number(values.day_no) || note !== values.note;
+      const productionChanged = JSON.stringify(nextPatch) !== JSON.stringify(baseline);
+      if (!dayChanged && !productionChanged) {
+        ctx.toast('لا توجد تغييرات لحفظها');
+        return true;
+      }
+      write(() => {
+        if (dayChanged) ctx.store.updateDay(iso, { weekday: data.weekday, day_no: dayNo, note });
+        if (productionChanged) ctx.store.updateProduction(iso, nextPatch);
+      });
+      syncRowByIso(iso);
+      updateStats();
+      ctx.toast('تم حفظ تعديلات اليوم', 'ok');
+      return true;
+    }
+  });
+}
+
+function openAddDayForm() {
+  const fields = [
+    { name: 'date', label: 'التاريخ', type: 'date', required: true, help: 'تاريخ اليوم الجديد في المتابعة.' },
+    { name: 'weekday', label: 'اليوم', type: 'select', options: WEEKDAYS.map((name) => ({ value: name, label: name })), placeholder: 'يُحسب من التاريخ', help: 'اتركه فارغًا ليُحسب من التاريخ تلقائيًا.' },
+    { name: 'day_no', label: 'رقم اليوم', type: 'number', min: 1, step: 1, placeholder: 'تلقائي' },
+    { name: 'has_lesson', label: 'يوجد درس في هذا اليوم', type: 'switch', help: 'يُفعّل مراحل المونتاج والرفع والنشر.' },
+    { name: 'note', label: 'ملاحظة', type: 'textarea', rows: 3, placeholder: 'اختياري…' }
+  ];
+
+  openForm({
+    ctx,
+    title: 'إضافة يوم',
+    subtitle: 'أضف يومًا إلى متابعة الإنتاج، ثم عدّله أو أضف دروسه.',
+    fields,
+    values: { date: '', weekday: '', day_no: '', has_lesson: true, note: '' },
+    submitLabel: 'إضافة اليوم',
+    onSubmit: (data) => {
+      const iso = String(data.date || '').trim();
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) {
+        ctx.toast('تاريخ غير صالح', 'error');
+        return false;
+      }
+      if (ctx.store.getDay(iso)) {
+        ctx.toast('يوجد يوم بهذا التاريخ مسبقًا', 'error');
+        return false;
+      }
+      let created = null;
+      write(() => {
+        created = ctx.store.addDay({ date: iso, weekday: data.weekday || '', day_no: data.day_no, note: data.note || '' });
+        if (created) ctx.store.updateProduction(iso, { has_lesson: data.has_lesson !== false });
+      });
+      if (!created) {
+        ctx.toast('تعذّر إضافة اليوم', 'error');
+        return false;
+      }
+      revealDay(iso);
+      ctx.toast(`تمت إضافة ${ctx.store.formatDate(iso)}`, 'ok');
+      return true;
+    }
+  });
+}
+
+function openLessonForm(iso, lesson) {
+  const editing = Boolean(lesson);
+  const values = {
+    subject: editing ? lesson.subject : '',
+    no: editing ? lesson.no : '',
+    book: editing ? lesson.book || '' : '',
+    topic: editing ? lesson.topic || '' : '',
+    reciter: editing ? lesson.reciter || '' : ''
+  };
+  const fields = [
+    { name: 'subject', label: 'المادة', type: 'select', required: true, options: ctx.store.subjects.map((subject) => ({ value: subject.key, label: subject.name })) },
+    { name: 'no', label: 'رقم الدرس', type: 'number', min: 0, step: 1 },
+    { name: 'book', label: 'الكتاب', type: 'text' },
+    { name: 'topic', label: 'الموضوع', type: 'text' },
+    { name: 'reciter', label: 'القارئ', type: 'text' }
+  ];
+
+  openForm({
+    ctx,
+    title: editing ? 'تعديل الدرس' : 'إضافة درس',
+    subtitle: ctx.store.formatDate(iso),
+    fields,
+    values,
+    submitLabel: editing ? 'حفظ الدرس' : 'إضافة الدرس',
+    onSubmit: (data) => {
+      const subject = String(data.subject || '').trim();
+      if (!subject) {
+        ctx.toast('اختر المادة', 'error');
+        return false;
+      }
+      const patch = {
+        subject,
+        no: data.no === '' ? null : data.no,
+        book: String(data.book || '').trim(),
+        topic: String(data.topic || '').trim(),
+        reciter: String(data.reciter || '').trim()
+      };
+      if (editing) {
+        write(() => ctx.store.updateLesson(lesson.id, patch));
+        renderList();
+        updateStats();
+        ctx.toast('تم حفظ الدرس', 'ok');
+        return true;
+      }
+      let created = null;
+      write(() => {
+        created = ctx.store.addLesson({ date: iso, ...patch });
+        if (created) ctx.store.updateProduction(iso, { has_lesson: true });
+      });
+      if (!created) {
+        ctx.toast('تعذّر إضافة الدرس', 'error');
+        return false;
+      }
+      state.expanded.add(iso);
+      renderList();
+      updateStats();
+      ctx.toast('تمت إضافة الدرس', 'ok');
+      return true;
+    }
+  });
+}
+
+function subjectName(key) {
+  const subject = ctx.store.subject(key);
+  return subject ? subject.name : (key || '—');
+}
+
+async function removeDay(iso) {
+  const day = ctx.store.getDay(iso);
+  if (!day) return;
+  const ok = await confirmDelete({
+    ctx,
+    title: 'حذف اليوم',
+    message: `سيتم حذف يوم ${ctx.store.formatDate(iso)} من متابعة الإنتاج.`,
+    detail: `${ctx.fmt(day.lessons.length)} دروس · ${day.weekday || ''} · اليوم ${ctx.fmt(day.day_no)}`,
+    onConfirm: () => {
+      write(() => ctx.store.deleteDay(iso));
+    }
+  });
+  if (!ok) return;
+  renderList();
+  updateStats();
+  toastUndo(ctx, `تم حذف ${ctx.store.formatDate(iso)}`, () => {
+    write(() => ctx.store.undo());
+    renderList();
+    updateStats();
+  });
+}
+
+async function removeLesson(iso, lesson) {
+  const ok = await confirmDelete({
+    ctx,
+    title: 'حذف الدرس',
+    message: `حذف درس ${subjectName(lesson.subject)} رقم ${ctx.fmt(lesson.no)}؟`,
+    detail: `${ctx.store.formatDate(iso)}`,
+    onConfirm: () => {
+      write(() => ctx.store.deleteLesson(lesson.id));
+    }
+  });
+  if (!ok) return;
+  renderList();
+  updateStats();
+  toastUndo(ctx, 'تم حذف الدرس', () => {
+    write(() => ctx.store.undo());
+    renderList();
+    updateStats();
+  });
 }
 
 /* ---------- row builders ---------- */
@@ -739,77 +1069,122 @@ function peopleSelect(iso, key, label) {
   return select;
 }
 
-function paintStatus(badge, status) {
-  badge.textContent = STATUS_LABEL[status] || STATUS_LABEL.pending;
-  badge.className = 'badge pd-status';
-  if (status === 'progress') badge.classList.add('badge--gold');
-  if (status === 'pending') badge.classList.add('badge--muted');
-  badge.dataset.status = status;
+function resolveSlotIndex(day, lesson) {
+  const slots = day && Array.isArray(day.slots) ? day.slots : [];
+  const pair = slots.findIndex((slot) => slot && slot.subject === lesson.subject && Number(slot.no) === Number(lesson.no));
+  if (pair !== -1) return pair;
+  const bySubject = slots.findIndex((slot) => slot && slot.subject === lesson.subject);
+  if (bySubject !== -1) return bySubject;
+  const position = day && Array.isArray(day.lessons) ? day.lessons.indexOf(lesson) : -1;
+  return position !== -1 ? position : slots.length;
 }
 
-function buildSlots(iso) {
-  const day = ctx.store.getDay(iso);
-  const slots = day && Array.isArray(day.slots) ? day.slots : [];
+function buildLessons(iso) {
   const node = el('div', { class: 'pd-slots' });
   const summary = el('span', { class: 'pd-slots__summary' });
+  const addBtn = el('button', { class: 'btn btn-ghost btn-xs pd-addlesson', type: 'button' }, icon('i-plus'), el('span', null, 'إضافة درس'));
+  addBtn.addEventListener('click', () => openLessonForm(iso, null));
+
   const head = el('div', { class: 'pd-slots__head' },
-    el('span', { class: 'pd-slots__title' }, 'تفصيل الدروس'),
-    summary
+    el('span', { class: 'pd-slots__title' }, 'دروس اليوم'),
+    el('div', { class: 'pd-slots__tools' }, summary, addBtn)
   );
   node.append(head);
 
-  if (!slots.length) {
-    node.append(el('p', { class: 'muted small' }, 'لا توجد دروس مفصّلة لهذا اليوم.'));
-    return { node, sync() {} };
+  const list = el('ul', { class: 'pd-slots__list' });
+  const emptyNode = el('p', { class: 'muted small pd-slots__empty' }, 'لا توجد دروس مسجّلة لهذا اليوم — أضف الدرس الأول من زر «إضافة درس».');
+  node.append(list, emptyNode);
+
+  const chipMap = new Map();
+
+  const day = ctx.store.getDay(iso);
+  const lessons = day && Array.isArray(day.lessons) ? day.lessons : [];
+
+  if (!lessons.length) {
+    list.hidden = true;
+    emptyNode.hidden = false;
+  } else {
+    emptyNode.hidden = true;
+    lessons.forEach((lesson) => {
+      const index = resolveSlotIndex(day, lesson);
+      const name = el('span', { class: 'pd-slot__name' },
+        el('span', null, subjectName(lesson.subject)),
+        el('span', { class: 'pd-slot__no' }, `· ${ctx.fmt(lesson.no === null || lesson.no === undefined ? '—' : lesson.no)}`)
+      );
+      if (lesson.topic) name.append(el('span', { class: 'pd-slot__no pd-slot__topic' }, `· ${lesson.topic}`));
+
+      const toggles = el('div', { class: 'pd-slot__toggles' });
+      const chips = {};
+      STAGES.forEach((stage) => {
+        const chip = el('button', {
+          class: 'chip pd-chip pd-chip--xs',
+          type: 'button',
+          'aria-label': `${stage.label} — ${subjectName(lesson.subject)} ${lesson.no}`,
+          'aria-pressed': 'false'
+        }, el('span', { class: 'pd-dot', 'aria-hidden': 'true' }), el('span', null, stage.label));
+        chip.addEventListener('click', () => {
+          if (!ctx.store.production(iso).has_lesson) return;
+          const next = !ctx.store.slot(iso, index)[stage.key];
+          write(() => ctx.store.setSlot(iso, index, { [stage.key]: next }));
+          syncRowByIso(iso);
+          toastSaved();
+        });
+        chips[stage.key] = chip;
+        toggles.append(chip);
+      });
+      chipMap.set(lesson.id, chips);
+
+      const editBtn = el('button', {
+        class: 'btn btn-ghost btn-xs',
+        type: 'button',
+        'aria-label': `تعديل درس ${subjectName(lesson.subject)}`,
+        title: 'تعديل الدرس'
+      }, icon('i-edit'));
+      editBtn.addEventListener('click', () => openLessonForm(iso, lesson));
+
+      const delBtn = el('button', {
+        class: 'btn btn-ghost btn-xs is-danger',
+        type: 'button',
+        'aria-label': `حذف درس ${subjectName(lesson.subject)}`,
+        title: 'حذف الدرس'
+      }, icon('i-trash'));
+      delBtn.addEventListener('click', () => { removeLesson(iso, lesson); });
+
+      const actions = el('div', { class: 'pd-slot__actions' }, editBtn, delBtn);
+      list.append(el('li', { class: 'pd-slot' }, name, toggles, actions));
+    });
   }
 
-  const list = el('ul', { class: 'pd-slots__list' });
-  const chipMap = [];
-
-  slots.forEach((slot, index) => {
-    const subject = ctx.store.subject(slot.subject);
-    const name = el('span', { class: 'pd-slot__name' },
-      el('span', null, subject ? subject.name : (slot.subject || '—')),
-      el('span', { class: 'pd-slot__no' }, `· ${ctx.fmt(slot.no === null || slot.no === undefined ? '—' : slot.no)}`)
-    );
-    const toggles = el('div', { class: 'pd-slot__toggles' });
-    const chips = {};
-    STAGES.forEach((stage) => {
-      const chip = el('button', {
-        class: 'chip pd-chip pd-chip--xs',
-        type: 'button',
-        'aria-label': `${stage.label} — الدرس ${slot.no}`,
-        'aria-pressed': 'false'
-      }, el('span', { class: 'pd-dot', 'aria-hidden': 'true' }), el('span', null, stage.label));
-      chip.addEventListener('click', () => {
-        const next = !ctx.store.slot(iso, index)[stage.key];
-        write(() => ctx.store.setSlot(iso, index, { [stage.key]: next }));
-        syncRowByIso(iso);
-        toastSaved();
-      });
-      chips[stage.key] = chip;
-      toggles.append(chip);
-    });
-    chipMap[index] = chips;
-    list.append(el('li', { class: 'pd-slot' }, name, toggles));
-  });
-
-  node.append(list);
+  let disabled = false;
 
   function sync() {
+    const current = ctx.store.getDay(iso);
+    const currentLessons = current && Array.isArray(current.lessons) ? current.lessons : [];
     let done = 0;
-    slots.forEach((slot, index) => {
+    currentLessons.forEach((lesson) => {
+      const index = resolveSlotIndex(current, lesson);
       const merged = ctx.store.slot(iso, index);
-      STAGES.forEach((stage) => {
-        chipMap[index][stage.key].setAttribute('aria-pressed', String(Boolean(merged[stage.key])));
-      });
+      const chips = chipMap.get(lesson.id);
+      if (chips) {
+        STAGES.forEach((stage) => {
+          chips[stage.key].setAttribute('aria-pressed', String(Boolean(merged[stage.key])));
+          chips[stage.key].disabled = disabled;
+        });
+      }
       if (merged.edited && merged.uploaded && merged.published) done += 1;
     });
-    summary.textContent = `${ctx.fmt(done)}/${ctx.fmt(slots.length)} مكتمل`;
+    summary.textContent = currentLessons.length ? `${ctx.fmt(done)}/${ctx.fmt(currentLessons.length)} مكتمل` : '';
   }
+
+  function setDisabled(off) {
+    disabled = Boolean(off);
+    node.classList.toggle('is-off', disabled);
+    sync();
+  }
+
   sync();
 
-  return { node, sync };
+  return { node, sync, setDisabled };
 }
 
 function buildDetail(iso) {
@@ -867,7 +1242,7 @@ function buildDetail(iso) {
       type: 'button',
       'aria-pressed': String(Boolean(ctx.store.production(iso)[flag.key]))
     }, el('span', { class: 'pd-dot', 'aria-hidden': 'true' }), el('span', null, flag.label));
-    chip.addEventListener('click', () => toggleFlag(iso, flag.key, chip));
+    chip.addEventListener('click', () => toggleFlag(iso, flag.key));
     flagChips[flag.key] = chip;
     flagsRow.append(chip);
   });
@@ -877,25 +1252,25 @@ function buildDetail(iso) {
   );
 
   const noteText = el('p', { class: 'pd-note' });
-  const noteEdit = el('button', { class: 'btn btn-ghost btn-xs', type: 'button' }, 'تحرير الملاحظة');
-  noteEdit.addEventListener('click', () => openNote(iso));
+  const noteEdit = el('button', { class: 'btn btn-ghost btn-xs', type: 'button' }, 'تحرير اليوم والملاحظة');
+  noteEdit.addEventListener('click', () => openDayForm(iso));
   const noteField = el('div', { class: 'pd-field' },
     el('span', { class: 'pd-field__label' }, 'الملاحظة'),
     noteText,
     noteEdit
   );
 
-  const grid = el('div', { class: 'pd-detail__grid' }, linkField, flagsField, noteField);
-
-  const slots = buildSlots(iso);
-  grid.append(slots.node);
+  const lessons = buildLessons(iso);
+  const grid = el('div', { class: 'pd-detail__grid' }, linkField, flagsField, noteField, lessons.node);
 
   const thumb = el('a', {
     class: 'btn btn-ghost btn-xs',
     href: `#/thumbs?date=${iso}`,
     title: 'فتح الصورة المصغرة لهذا اليوم'
   }, icon('i-thumbs'), el('span', null, 'الصورة المصغرة'));
-  const foot = el('div', { class: 'pd-detail__foot' }, thumb);
+  const editDay = el('button', { class: 'btn btn-ghost btn-xs', type: 'button' }, icon('i-edit'), el('span', null, 'تعديل اليوم'));
+  editDay.addEventListener('click', () => openDayForm(iso));
+  const foot = el('div', { class: 'pd-detail__foot' }, thumb, editDay);
 
   wrap.append(grid, foot);
 
@@ -909,34 +1284,60 @@ function buildDetail(iso) {
     const text = ctx.store.note(iso) || '';
     noteText.textContent = text || 'لا توجد ملاحظة لهذا اليوم.';
     noteText.classList.toggle('is-empty', !text);
-    slots.sync();
+    lessons.sync();
   }
   sync();
 
-  return { node: wrap, sync };
+  return {
+    node: wrap,
+    sync,
+    setDisabled(off) {
+      lessons.setDisabled(off);
+    }
+  };
 }
 
 function buildRow(day) {
   const iso = day.date;
   const fullDate = ctx.store.formatDate(iso);
   const shortDate = fullDate.replace(/\s*\d{4}$/, '');
-  const lessonCount = (day.lessons || []).length;
   const node = el('li', { class: 'pd-day', dataset: { date: iso } });
   node.id = `production-day-${iso}`;
 
-  const statusBadge = el('span', { class: 'badge pd-status' });
-  const badges = el('div', { class: 'pd-badges' },
-    statusBadge,
-    el('span', { class: 'badge badge--muted' }, `${ctx.fmt(lessonCount)} دروس`)
-  );
+  const lessonBadge = el('span', { class: 'badge badge--muted' }, `${ctx.fmt((day.lessons || []).length)} دروس`);
+  const badges = el('div', { class: 'pd-badges' }, lessonBadge);
   if (iso === ctx.store.todayISO()) badges.append(el('span', { class: 'badge badge--gold' }, 'اليوم'));
 
+  const dateMeta = el('span', { class: 'pd-date__meta' });
   const dateCell = el('div', { class: 'pd-cell pd-cell--date' },
     el('span', { class: 'pd-date__value' }, shortDate),
-    el('span', { class: 'pd-date__meta' }, `${day.weekday || ctx.store.weekday(iso)} · اليوم ${ctx.fmt(day.day_no)}`),
+    dateMeta,
     badges
   );
 
+  /* has-lesson switch */
+  const switchId = `pd-has-${iso}`;
+  const switchInput = el('input', {
+    class: 'pd-switch__input',
+    type: 'checkbox',
+    role: 'switch',
+    id: switchId
+  });
+  const switchText = el('span', { class: 'pd-switch__text' }, HAS_YES);
+  const switchLabel = el('label', { class: 'pd-switch', for: switchId },
+    switchInput,
+    el('span', { class: 'pd-switch__track', 'aria-hidden': 'true' }),
+    switchText
+  );
+  const offChip = el('span', { class: 'badge badge--muted pd-statuschip' }, HAS_NO);
+  const offHint = el('span', { class: 'pd-togglebar__hint' }, 'المراحل متوقفة');
+  const togglebar = el('div', { class: 'pd-togglebar' },
+    switchLabel,
+    el('div', { class: 'pd-togglebar__side' }, offChip, offHint)
+  );
+  switchInput.addEventListener('change', () => setHasLesson(iso, switchInput.checked));
+
+  /* stages */
   const chipEls = {};
   const stagesCell = el('div', { class: 'pd-cell pd-cell--stages' });
   STAGES.forEach((stage) => {
@@ -964,16 +1365,6 @@ function buildRow(day) {
   blurOnEnter(archiveInput);
   archiveInput.addEventListener('change', () => saveField(iso, 'archive_location', archiveInput.value.trim()));
 
-  const statusInput = el('input', {
-    class: 'input pd-input',
-    type: 'text',
-    placeholder: 'يوجد درس',
-    'aria-label': `حالة يوم ${fullDate}`
-  });
-  statusInput.value = ctx.store.production(iso).status || '';
-  blurOnEnter(statusInput);
-  statusInput.addEventListener('change', () => saveField(iso, 'status', statusInput.value.trim()));
-
   const doneBtn = el('button', {
     class: 'btn btn-ghost btn-xs pd-bulk',
     type: 'button',
@@ -981,12 +1372,21 @@ function buildRow(day) {
   }, icon('i-check'), el('span', null, 'تم مونتاج اليوم'));
   doneBtn.addEventListener('click', () => markDayDone(iso));
 
-  const noteBtn = el('button', {
+  const editBtn = el('button', {
     class: 'btn btn-ghost btn-xs pd-iconbtn',
     type: 'button',
-    'aria-label': 'إضافة ملاحظة'
-  }, icon('i-file'));
-  noteBtn.addEventListener('click', () => openNote(iso));
+    'aria-label': 'تعديل اليوم',
+    title: 'تعديل اليوم'
+  }, icon('i-edit'));
+  editBtn.addEventListener('click', () => openDayForm(iso));
+
+  const deleteBtn = el('button', {
+    class: 'btn btn-ghost btn-xs pd-iconbtn is-danger',
+    type: 'button',
+    'aria-label': 'حذف اليوم',
+    title: 'حذف اليوم'
+  }, icon('i-trash'));
+  deleteBtn.addEventListener('click', () => { removeDay(iso); });
 
   const detailId = `pd-detail-${iso}`;
   const detailLabel = el('span', null, 'تفاصيل');
@@ -997,7 +1397,7 @@ function buildRow(day) {
     'aria-controls': detailId
   }, detailLabel);
 
-  const actionsRow = el('div', { class: 'pd-actions__row' }, noteBtn, detailBtn);
+  const actionsRow = el('div', { class: 'pd-actions__row' }, editBtn, detailBtn, deleteBtn);
   const actionsCell = el('div', { class: 'pd-cell pd-cell--actions' }, doneBtn, actionsRow);
 
   const grid = el('div', { class: 'pd-grid' },
@@ -1006,7 +1406,6 @@ function buildRow(day) {
     el('div', { class: 'pd-cell', dataset: { label: 'المونتير' } }, editorSelect),
     el('div', { class: 'pd-cell', dataset: { label: 'الناشر' } }, publisherSelect),
     el('div', { class: 'pd-cell', dataset: { label: 'الأرشفة' } }, archiveInput),
-    el('div', { class: 'pd-cell', dataset: { label: 'الحالة' } }, statusInput),
     actionsCell
   );
 
@@ -1014,7 +1413,7 @@ function buildRow(day) {
   detail.node.id = detailId;
   detail.node.hidden = true;
 
-  node.append(grid, detail.node);
+  node.append(togglebar, grid, detail.node);
 
   function setExpanded(open) {
     const expanded = Boolean(open);
@@ -1031,18 +1430,32 @@ function buildRow(day) {
     node,
     sync() {
       const p = ctx.store.production(iso);
+      const current = ctx.store.getDay(iso) || day;
+      const has = Boolean(p.has_lesson);
+
+      switchInput.checked = has;
+      switchText.textContent = has ? HAS_YES : HAS_NO;
+      switchLabel.classList.toggle('is-off', !has);
+      offChip.hidden = has;
+      offHint.hidden = has;
+      node.dataset.hasLesson = has ? '1' : '0';
+      node.classList.toggle('is-off', !has);
+
       STAGES.forEach((stage) => {
         chipEls[stage.key].setAttribute('aria-pressed', String(Boolean(p[stage.key])));
+        chipEls[stage.key].disabled = !has;
+        chipEls[stage.key].setAttribute('aria-disabled', String(!has));
       });
-      paintStatus(statusBadge, classify(iso, p));
+      doneBtn.disabled = !has;
+
+      lessonBadge.textContent = `${ctx.fmt((current.lessons || []).length)} دروس`;
+      dateMeta.textContent = `${current.weekday || ctx.store.weekday(iso)} · اليوم ${ctx.fmt(current.day_no)}`;
+
       if (document.activeElement !== editorSelect) editorSelect.value = p.editor || '';
       if (document.activeElement !== publisherSelect) publisherSelect.value = p.publisher || '';
       if (document.activeElement !== archiveInput) archiveInput.value = p.archive_location || '';
-      if (document.activeElement !== statusInput) statusInput.value = p.status || '';
-      const hasNote = Boolean(ctx.store.note(iso));
-      noteBtn.classList.toggle('has-note', hasNote);
-      noteBtn.title = hasNote ? 'تعديل ملاحظة اليوم' : 'إضافة ملاحظة';
-      noteBtn.setAttribute('aria-label', noteBtn.title);
+
+      detail.setDisabled(!has);
       detail.sync();
     }
   };
@@ -1059,14 +1472,21 @@ function buildHeader() {
   const head = el('header', { class: 'pd-head' });
   const intro = el('div', { class: 'pd-head__intro' },
     el('h1', null, 'الإنتاج'),
-    el('p', { class: 'muted' }, 'متابعة المونتاج والرفع والنشر لكل يوم، مع جدول المتأخرات وحالة الأرشفة.')
+    el('p', { class: 'muted' }, 'متابعة المونتاج والرفع والنشر لكل يوم، مع مفتاح «يوجد درس» وجدول المتأخرات وحالة الأرشفة.')
   );
 
   const hint = el('p', { class: 'pd-savehint' },
     icon('i-info'),
     el('span', null, 'يُحفظ في هذا الجهاز — صدّر نسخة احتياطية')
   );
-  const exportBtn = el('button', { class: 'btn btn-primary btn-sm', type: 'button' },
+
+  const addBtn = el('button', { class: 'btn btn-primary btn-sm', type: 'button' },
+    icon('i-plus'),
+    el('span', null, 'إضافة يوم')
+  );
+  addBtn.addEventListener('click', openAddDayForm);
+
+  const exportBtn = el('button', { class: 'btn btn-ghost btn-sm', type: 'button' },
     icon('i-download'),
     el('span', null, 'تصدير التقدم')
   );
@@ -1079,7 +1499,7 @@ function buildHeader() {
 
   const actions = el('div', { class: 'pd-head__actions' },
     hint,
-    el('div', { class: 'pd-head__buttons' }, exportBtn, importLink)
+    el('div', { class: 'pd-head__buttons' }, addBtn, exportBtn, importLink)
   );
 
   head.append(intro, actions);
@@ -1120,8 +1540,8 @@ function buildFilters() {
   const wrap = el('div', { class: 'pd-filters card' });
 
   const monthSelect = el('select', { class: 'select', id: 'pd-month', 'aria-label': 'الشهر' });
-  monthSelect.append(el('option', { value: '' }, 'كل الشهور'));
   monthKeys().forEach((key) => monthSelect.append(el('option', { value: key }, monthLabel(key))));
+  monthSelect.prepend(el('option', { value: '' }, 'كل الشهور'));
   monthSelect.value = state.month;
   monthSelect.addEventListener('change', () => {
     state.month = monthSelect.value;
@@ -1188,7 +1608,7 @@ function buildLate() {
   const card = el('section', { class: 'pd-late card', 'aria-labelledby': 'pd-late-title' });
   const headTitle = el('div', null,
     el('h2', { class: 'pd-late__title', id: 'pd-late-title' }, 'متأخرات حسب المونتير'),
-    el('p', { class: 'pd-late__hint muted' }, 'اضغط على اسم المونتير لتصفية الأيام. «المنجز» = أيام نُشرت.')
+    el('p', { class: 'pd-late__hint muted' }, 'اضغط على اسم المونتير لتصفية الأيام. «المنجز» = أيام نُشرت، وتُحتسب أيام «يوجد درس» فقط.')
   );
   const head = el('div', { class: 'pd-late__head' }, headTitle);
 
@@ -1207,7 +1627,7 @@ function buildLate() {
   card.append(
     head,
     table,
-    el('p', { class: 'pd-late__foot' }, 'الأيام بلا مونتير لا تظهر في هذا الجدول، لكنها محسوبة في المؤشرات.')
+    el('p', { class: 'pd-late__foot' }, 'الأيام بلا مونتير لا تظهر في هذا الجدول، لكنها محسوبة في المؤشرات. الأيام بلا درس لا تُحتسب.')
   );
   return card;
 }
@@ -1230,7 +1650,7 @@ function renderLate(stats) {
     .sort((a, b) => b.pending - a.pending || b.done - a.done || a.name.localeCompare(b.name, 'ar'));
 
   if (!list.length) {
-    lateBody.append(el('tr', null, el('td', { colspan: '4', class: 'muted' }, 'لا توجد أيام نشطة بعد.')));
+    lateBody.append(el('tr', null, el('td', { colspan: '4', class: 'muted' }, 'لا توجد أيام بدروس بعد.')));
     return;
   }
 
@@ -1257,24 +1677,30 @@ function renderLate(stats) {
 function buildListSection() {
   const wrap = el('section', { class: 'pd-listwrap', 'aria-labelledby': 'pd-list-title' });
   const head = el('div', { class: 'pd-listhead' });
+
+  const addBtn = el('button', { class: 'btn btn-ghost btn-xs', type: 'button' }, icon('i-plus'), el('span', null, 'إضافة يوم'));
+  addBtn.addEventListener('click', openAddDayForm);
+
   head.append(
     el('h2', { class: 'section-title', id: 'pd-list-title' }, 'متابعة الأيام'),
-    nodes.count = el('span', { class: 'pd-count' })
+    el('div', { class: 'pd-listhead__side' }, nodes.count = el('span', { class: 'pd-count' }), addBtn)
   );
 
   nodes.cols = el('div', { class: 'pd-cols', 'aria-hidden': 'true' });
-  ['التاريخ', 'المراحل', 'المونتير', 'الناشر', 'الأرشفة', 'الحالة', 'إجراءات']
+  ['التاريخ', 'المراحل', 'المونتير', 'الناشر', 'الأرشفة', 'إجراءات']
     .forEach((label) => nodes.cols.append(el('span', null, label)));
 
   nodes.list = el('ul', { class: 'pd-list' });
 
   const reset = el('button', { class: 'btn btn-ghost btn-sm', type: 'button' }, 'إزالة الفلاتر');
   reset.addEventListener('click', resetFilters);
+  const emptyAdd = el('button', { class: 'btn btn-primary btn-sm', type: 'button' }, icon('i-plus'), el('span', null, 'إضافة يوم'));
+  emptyAdd.addEventListener('click', openAddDayForm);
   nodes.empty = el('div', { class: 'empty' },
     icon('i-production'),
     el('h3', null, 'لا توجد أيام مطابقة'),
-    el('p', null, 'جرّب تغيير الشهر أو المونتير أو حالة العمل، أو امسح كلمة البحث.'),
-    reset
+    el('p', null, 'جرّب تغيير الشهر أو المونتير أو حالة العمل، أو امسح كلمة البحث. يمكنك أيضًا إضافة يوم جديد.'),
+    el('div', { class: 'pd-emptyactions' }, emptyAdd, reset)
   );
   nodes.empty.hidden = true;
 
@@ -1303,12 +1729,7 @@ function buildShell() {
   shell.append(buildListSection());
 
   const archiveList = el('datalist', { id: 'pd-archive-list' });
-  const seen = new Set(['الهارد الأسود']);
-  ctx.store.days.forEach((day) => {
-    const value = day.production && day.production.archive_location;
-    if (value) seen.add(value);
-  });
-  seen.forEach((value) => archiveList.append(el('option', { value })));
+  archiveOptions().forEach((value) => archiveList.append(el('option', { value })));
   shell.append(archiveList);
 
   rootNode.append(shell);
@@ -1404,7 +1825,7 @@ function readInitialState() {
   let date = params.get('date') || '';
   if (date) {
     const day = ctx.store.getDay(date);
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !day || !day.active) date = '';
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !day) date = '';
   }
   state.focus = date;
 
@@ -1422,7 +1843,7 @@ function readInitialState() {
   state.editor = ctx.store.editors.includes(editor) ? editor : '';
 
   const status = params.get('status') || '';
-  state.status = STATUS_LABEL[status] ? status : '';
+  state.status = STATUS_OPTIONS.some((option) => option.value === status && status) ? status : '';
 }
 
 function syncURL() {
@@ -1461,6 +1882,37 @@ function resetFilters() {
   renderList();
   syncURL();
   updateStats();
+}
+
+function refreshMonthOptions() {
+  const select = nodes.month;
+  if (!select) return;
+  const keys = monthKeys();
+  if (state.month && !keys.includes(state.month)) keys.unshift(state.month);
+  select.replaceChildren(el('option', { value: '' }, 'كل الشهور'));
+  keys.forEach((key) => select.append(el('option', { value: key }, monthLabel(key))));
+  select.value = state.month;
+}
+
+function revealDay(iso) {
+  state.editor = '';
+  state.status = '';
+  state.q = '';
+  if (nodes.editor) nodes.editor.value = '';
+  if (nodes.status) nodes.status.value = '';
+  if (nodes.search) nodes.search.value = '';
+  state.month = iso.slice(0, 7);
+  refreshMonthOptions();
+  const all = visibleDays();
+  const index = all.findIndex((day) => day.date === iso);
+  state.limit = Math.max(PAGE, Math.min(all.length, index + 1));
+  state.focus = iso;
+  state.expanded.add(iso);
+  renderList();
+  syncURL();
+  updateStats();
+  if (focusTimer) clearTimeout(focusTimer);
+  focusTimer = setTimeout(scrollToFocus, 60);
 }
 
 function scrollToFocus() {

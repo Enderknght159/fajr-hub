@@ -11,6 +11,7 @@ const NAV = [
   { id: 'lessons', label: 'الدروس', icon: 'i-lessons' },
   { id: 'production', label: 'الإنتاج', icon: 'i-production' },
   { id: 'media', label: 'الخطب والفتاوى', icon: 'i-media' },
+  { id: 'rules', label: 'القواعد', icon: 'i-edit' },
   { id: 'thumbs', label: 'الصور المصغرة', icon: 'i-thumbs' },
   { id: 'data', label: 'البيانات', icon: 'i-data' }
 ];

@@ -263,6 +263,7 @@ export function confirmDialog(message) {
 const ROUTES = {
   today: { title: 'اليوم' },
   schedule: { title: 'الجدول' },
+  rules: { title: 'القواعد' },
   lessons: { title: 'الدروس' },
   production: { title: 'الإنتاج' },
   media: { title: 'الخطب والفتاوى' },
@@ -270,7 +271,7 @@ const ROUTES = {
   data: { title: 'البيانات' }
 };
 
-const MORE_ROUTES = new Set(['thumbs', 'data']);
+const MORE_ROUTES = new Set(['rules', 'thumbs', 'data']);
 const routeListeners = new Set();
 let currentId = null;
 let currentView = null;
